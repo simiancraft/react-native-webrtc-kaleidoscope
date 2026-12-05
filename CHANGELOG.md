@@ -1,3 +1,12 @@
+## [2.8.5](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.4...v2.8.5) (2026-12-05)
+
+
+### Bug Fixes
+
+* **android:** keep Flogger under R8 optimization ([c3732ec](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/c3732ec71ba5ced40064a59bc1cf2339a588dd08))
+* **android:** ship consumer R8 keep rules for MediaPipe ([c148fcc](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/c148fcc42fc0aa0d8a4c03edd7f1bb60922e5cf7))
+* **ios:** merge conditional OTHER_LDFLAGS in the Podfile post_install hook ([0615550](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/0615550b86028529c2525c34adb7ad6847585d59))
+
 ## [2.8.4](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.3...v2.8.4) (2026-11-28)
 
 ## [2.8.3](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.2...v2.8.3) (2026-11-20)
