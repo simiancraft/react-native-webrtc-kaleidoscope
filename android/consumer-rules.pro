@@ -42,3 +42,13 @@
 -keepclassmembers class * extends com.google.protobuf.GeneratedMessageLite {
   <fields>;
 }
+
+# MediaPipe logs through Flogger (com.google.mediapipe.framework.Graph creates
+# its logger in a static initializer). Flogger names the logging class by
+# walking the stack for its own frames and loads its platform classes by name,
+# and neither survives R8 with optimization on (proguard-android-optimize.txt,
+# the Expo SDK 58 template default): Graph fails to initialize with "no caller
+# found on the stack" and segmentation never starts. Keeping only
+# FluentLogger#forEnclosingClass was tried and is not enough. Flogger ships no
+# rules of its own; the package is small (under 80 classes).
+-keep class com.google.common.flogger.** { *; }
