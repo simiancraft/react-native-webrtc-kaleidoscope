@@ -545,6 +545,7 @@
     "dist",
     "android/src/main",
     "android/build.gradle",
+    "android/consumer-rules.pro",
     "ios",
     "app.plugin.js",
     "app.plugin.d.ts",

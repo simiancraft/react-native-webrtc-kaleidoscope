@@ -40,6 +40,8 @@ android {
   defaultConfig {
     minSdkVersion safeExtGet('minSdkVersion', 24)
     targetSdkVersion safeExtGet('targetSdkVersion', 34)
+    // Keep rules for apps that minify (R8); see the file for what and why.
+    consumerProguardFiles 'consumer-rules.pro'
   }
 
   compileOptions {
