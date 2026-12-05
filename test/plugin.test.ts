@@ -281,6 +281,84 @@ describe('withKaleidoscope Podfile modular-headers patch', () => {
   });
 });
 
+// The Expo template's hook shape: a `post_install do |installer|` nested in the
+// app target, with statements of its own.
+const POST_INSTALL_PODFILE = `platform :ios, '15.1'
+
+target 'Demo' do
+  post_install do |installer|
+    react_native_post_install(installer)
+  end
+end
+`;
+
+const LDFLAGS_BEGIN =
+  '# react-native-webrtc-kaleidoscope: merge conditional OTHER_LDFLAGS (managed, begin)';
+const LDFLAGS_END =
+  '# react-native-webrtc-kaleidoscope: merge conditional OTHER_LDFLAGS (managed, end)';
+
+describe('withKaleidoscope Podfile linker-flags patch', () => {
+  const patchAndRead = async (podfile: string, packages: string[] = ['react-native-webrtc']) => {
+    const proj = makeProject(packages);
+    fs.writeFileSync(path.join(proj.iosDir, 'Podfile'), podfile);
+    fs.writeFileSync(path.join(proj.iosDir, 'Podfile.properties.json'), '{}\n');
+    try {
+      await runMod(proj.root, proj.iosDir);
+      const once = fs.readFileSync(path.join(proj.iosDir, 'Podfile'), 'utf8');
+      await runMod(proj.root, proj.iosDir);
+      const twice = fs.readFileSync(path.join(proj.iosDir, 'Podfile'), 'utf8');
+      return { once, twice };
+    } finally {
+      proj.cleanup();
+    }
+  };
+
+  test('inserts the merge block as the first statement of post_install', async () => {
+    const { once } = await patchAndRead(POST_INSTALL_PODFILE);
+    const lines = once.split('\n');
+    const hook = lines.findIndex((line) => line.includes('post_install do |installer|'));
+    expect(lines[hook + 1]).toBe(`    ${LDFLAGS_BEGIN}`);
+    expect(lines[hook + 2]).toBe('    installer.aggregate_targets.each do |aggregate|');
+    expect(once).toContain("key.start_with?('OTHER_LDFLAGS[sdk=')");
+    expect(once).toContain(`    ${LDFLAGS_END}\n    react_native_post_install(installer)`);
+  });
+
+  test('is idempotent: a second prebuild leaves the Podfile byte-identical', async () => {
+    const { once, twice } = await patchAndRead(POST_INSTALL_PODFILE);
+    expect(twice).toBe(once);
+    expect(once.split(LDFLAGS_BEGIN).length - 1).toBe(1);
+  });
+
+  test("uses the hook's own argument name", async () => {
+    const { once } = await patchAndRead(
+      POST_INSTALL_PODFILE.replace('|installer|', '|pi|').replace('(installer)', '(pi)'),
+    );
+    expect(once).toContain('    pi.aggregate_targets.each do |aggregate|');
+  });
+
+  test('replaces a stale managed block in place', async () => {
+    const stale = POST_INSTALL_PODFILE.replace(
+      '    react_native_post_install(installer)',
+      `    react_native_post_install(installer)\n    ${LDFLAGS_BEGIN}\n    old_code\n    ${LDFLAGS_END}`,
+    );
+    const { once } = await patchAndRead(stale);
+    expect(once).not.toContain('old_code');
+    expect(once.split(LDFLAGS_BEGIN).length - 1).toBe(1);
+  });
+
+  test('applies when no react-native-webrtc fork is installed', async () => {
+    const { once } = await patchAndRead(POST_INSTALL_PODFILE, []);
+    expect(once).toContain(LDFLAGS_BEGIN);
+    expect(once).not.toContain(':modular_headers => true');
+  });
+
+  test('leaves a Podfile without a post_install hook unpatched for linker flags', async () => {
+    const { once } = await patchAndRead(STUB_PODFILE);
+    expect(once).not.toContain(LDFLAGS_BEGIN);
+    expect(once).toContain(':modular_headers => true');
+  });
+});
+
 describe('withKaleidoscope resilience', () => {
   test('creates Podfile.properties.json when it is absent', async () => {
     const proj = makeProject(['react-native-webrtc']);

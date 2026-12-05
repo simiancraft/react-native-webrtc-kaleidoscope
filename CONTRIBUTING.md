@@ -7,7 +7,7 @@ Thanks for considering a contribution. This is a native Expo Module wrapping `re
 - [Bun](https://bun.sh) 1.3+ (package manager + test runner)
 - Node.js 20+ (only required for `semantic-release` in CI; Bun runs the TypeScript sources directly during development)
 - For native development:
-  - **iOS:** Xcode 15+, CocoaPods, an iOS 15+ device or simulator
+  - **iOS:** Xcode 26+ (Expo SDK 58's `expo-modules-jsi` declares Swift tools 6.2), CocoaPods, an iOS 16.4+ device or simulator for the demo
   - **Android:** Android Studio, JDK 17, an API-31+ emulator or device
 - For the in-repo `demo/`: an Expo-compatible camera (real device strongly recommended; simulators have limited camera support)
 
