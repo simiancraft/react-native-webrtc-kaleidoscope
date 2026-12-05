@@ -19,35 +19,24 @@ const constants_1 = require('../lib/constants');
 const mods_1 = require('../lib/mods');
 const assets_1 = require('./assets');
 const deployment_target_1 = require('./deployment-target');
+const linker_flags_1 = require('./linker-flags');
 const pods_1 = require('./pods');
 /**
  * iOS prebuild patches, registered as a chained dangerous mod (see
  * registerDangerousPatch). All idempotent and non-fatal:
  *   1. declare react-native-webrtc with `:modular_headers => true` in the Podfile,
- *   2. raise ios.deploymentTarget so autolinking doesn't drop the pod,
- *   3. copy every referenced image + composite thumbnail into the app target.
+ *   2. merge the conditional OTHER_LDFLAGS that MediaPipe and other pods set
+ *      (see linker-flags.ts), in the Podfile's post_install hook,
+ *   3. raise ios.deploymentTarget so autolinking doesn't drop the pod,
+ *   4. copy every referenced image + composite thumbnail into the app target.
  */
 function withKaleidoscopeIos(config) {
   return (0, mods_1.registerDangerousPatch)(
     config,
     'ios',
     ({ projectRoot, platformProjectRoot }) => {
-      const pod = (0, pods_1.resolveWebrtcPod)(projectRoot);
-      if (platformProjectRoot && pod) {
-        // Read and write are guarded together: a failure of either falls back to a
-        // logged manual instruction rather than throwing out of prebuild.
-        const podfilePath = node_path_1.default.join(platformProjectRoot, 'Podfile');
-        try {
-          const original = node_fs_1.default.readFileSync(podfilePath, 'utf8');
-          const patched = (0, pods_1.patchPodfile)(original, pod);
-          if (patched !== original) node_fs_1.default.writeFileSync(podfilePath, patched);
-        } catch (error) {
-          const manualLine = `pod '${pod.podName}', :path => '../node_modules/${pod.packageDir}', :modular_headers => true`;
-          console.warn(
-            `${constants_1.LOG_TAG} Could not patch the Podfile to build ${pod.podName} with modular headers; add "${manualLine}" inside your app target manually. ${String(error)}`,
-          );
-        }
-      }
+      if (platformProjectRoot)
+        patchPodfileOnDisk(node_path_1.default.join(platformProjectRoot, 'Podfile'), projectRoot);
       if (platformProjectRoot) (0, deployment_target_1.bumpDeploymentTarget)(platformProjectRoot);
       if (projectRoot && platformProjectRoot) {
         try {
@@ -60,4 +49,40 @@ function withKaleidoscopeIos(config) {
       }
     },
   );
+}
+/**
+ * Apply both Podfile patches in one read and one write. Each patch is guarded on
+ * its own: a failure falls back to a logged manual instruction rather than
+ * throwing out of prebuild, and never blocks the other patch.
+ */
+function patchPodfileOnDisk(podfilePath, projectRoot) {
+  const pod = (0, pods_1.resolveWebrtcPod)(projectRoot);
+  let original;
+  try {
+    original = node_fs_1.default.readFileSync(podfilePath, 'utf8');
+  } catch (error) {
+    const manualLine = pod
+      ? ` Add "pod '${pod.podName}', :path => '../node_modules/${pod.packageDir}', :modular_headers => true" inside your app target manually.`
+      : '';
+    console.warn(
+      `${constants_1.LOG_TAG} Could not read the Podfile, so it was not patched.${manualLine} ${String(error)}`,
+    );
+    return;
+  }
+  let patched = original;
+  if (pod) patched = (0, pods_1.patchPodfile)(patched, pod);
+  const withLinkerFlags = (0, linker_flags_1.patchPodfileLinkerFlags)(patched);
+  if (withLinkerFlags === null) {
+    console.warn(
+      `${constants_1.LOG_TAG} The Podfile has no post_install hook to extend, so the conditional OTHER_LDFLAGS merge was not added. If the iOS link fails on undefined "mediapipe::" symbols, see "iOS linker flags" in the README.`,
+    );
+  } else {
+    patched = withLinkerFlags;
+  }
+  if (patched === original) return;
+  try {
+    node_fs_1.default.writeFileSync(podfilePath, patched);
+  } catch (error) {
+    console.warn(`${constants_1.LOG_TAG} Could not write the patched Podfile. ${String(error)}`);
+  }
 }
