@@ -35,58 +35,66 @@
 //       gl_Position.y (see MetalRenderer header). That is a RENDER-PASS-COUNT
 //       parity property, independent of the camera. The composite samples the
 //       original directly in its single pass, so a single-pass effect's
-//       foreground lands correct with no V term; blur's background travels
+//       foreground lands correct with no V term of its own (the ingest's
+//       pre-flip, below, accounts for that one pass); blur's background travels
 //       through extra ping-pong passes (odd parity) and so still needs its own
-//       V term in the blur layer pass. The ingest is a CoreImage render, not a Metal
-//       pass, so it does NOT participate in (2): it must not add a V-flip to
-//       "fix" a downstream pass-parity issue. If a screenshot is upside-down,
-//       decide which concern it is before touching anything.
+//       V term in the blur layer pass.
 //
-// ===== Calibration (device verifies; may need one literal edit) =====
+// The ingest is a CoreImage render, not a Metal pass, but it is NOT outside (2):
+// the first Metal pass that samples the "original" flips it vertically like any
+// other pass, so a single-pass effect emits the ingest's output upside down
+// unless the ingest allows for it. The ingest therefore pre-flips V
+// (INGEST_V_FLIP). That is the one V term the ingest owns; it must not grow
+// another to patch a later pass.
 //
-// ROTATION_DIRECTION below is the single sign that decides whether the display
-// rotation is applied as +R or -R about the image center. If the person /
-// background comes out rotated the wrong way (e.g. 90 off, or upside down on a
-// 180 device), flip this sign. Nothing else in the orientation story should
-// ever need touching. INGEST_V_FLIP is provided ONLY as an escape hatch in case
-// the CoreImage render orientation differs from expectation on device; it should
-// stay `false` (the per-pass V parity is handled downstream, not here).
+// ===== Calibration: it must hold at EVERY rotation, not only portrait =====
+//
+// The two knobs are ROTATION_DIRECTION (-1) and INGEST_V_FLIP (true). A phone in
+// portrait only ever delivers rotation 90 or 270, and at those two rotations
+// this pair is the SAME affine as the pair it replaced (ROTATION_DIRECTION +1
+// with a screen-horizontal mirror): the two differ by exactly a half turn, and
+// a rotation sign error is also a half turn at 90/270, so they cancel. At
+// rotation 0 and 180 nothing cancels, and the old pair rendered the frame
+// rotated 180 degrees. Rotation 0 is not exotic:
+//   - every processor after the first in a chain ingests the previous stage's
+//     output, which is a rotation-0 BGRA frame (a transform op after a
+//     composite read its input rotated 180 degrees, so flip-x showed as a
+//     vertical flip and rotate-cw as counter-clockwise);
+//   - a file or screen source delivers rotation 0;
+//   - a device held in landscape delivers rotation 0 or 180.
+// The old mirror was explained as undoing a selfie-mirrored front-camera
+// buffer. It was compensating the rotation sign, not the camera: this pair has
+// no mirror and produces the identical portrait frame, and a rotation-0 source
+// with no mirror in it came out rotated 180 degrees under the old pair.
+//
+// So when judging a change here, check a rotation-0 source AND a portrait
+// camera. Portrait alone cannot tell this pair from the wrong one.
 
 import CoreGraphics
 import CoreVideo
 import Foundation
 
 enum Ingest {
-    /// The ONE orientation calibration knob. +1 applies the display rotation as
-    /// +frame.rotation about the image center (CoreImage's CCW-positive
-    /// convention). Flip to -1 if a portrait-device screenshot shows the whole
-    /// frame rotated the wrong way. This is the only place orientation direction
-    /// is decided. (Android's analogue is Ingest.ROTATION_DIRECTION.)
-    static let ROTATION_DIRECTION: CGFloat = 1.0
+    /// The rotation sign: the display rotation is applied as
+    /// ROTATION_DIRECTION * frame.rotation about the image center, in CoreImage's
+    /// CCW-positive convention. -1 is the direction that is right at all four
+    /// rotations; see "Calibration" in the header before changing it. (Android's
+    /// analogue is Ingest.ROTATION_DIRECTION.)
+    static let ROTATION_DIRECTION: CGFloat = -1.0
 
-    /// De-mirror knob. The front camera delivers a HORIZONTALLY MIRRORED buffer
-    /// (its CVPixelBuffer is selfie-mirrored), so a pure-rotation ingest produces a
-    /// mirrored "original": Flip X cancels to a no-op, Flip Y reads as a 180, and
-    /// the debug-grid text reads BACKWARDS. Android (MLKit, no mirror) and the web
-    /// reference both have a NON-mirrored canonical frame. Setting this true folds a
-    /// single screen-horizontal flip into the ingest so the canonical "original" is
-    /// NON-mirrored, matching web/Android. Applied in DISPLAY space, AFTER the rotate
-    /// and origin-snap (see uprightTransform step 3), so it is a true screen-
-    /// horizontal mirror (negate U) regardless of frame.rotation. It must NOT be
-    /// folded into the rotate via scaledBy: a source-space horizontal flip composed
-    /// with a 90/270 rotation is a diagonal reflection that swaps the U/V axes and
-    /// transposes flip-x with flip-y downstream.
-    /// Defaults to true (front-camera selfie mirror is the shipping case); flip to
-    /// false if a future rear-camera/source path is already un-mirrored. This is the
-    /// single mirror knob, the analogue of ROTATION_DIRECTION for the U axis.
-    static let INGEST_MIRROR_X = true
+    /// Screen-horizontal mirror, applied in DISPLAY space after the rotate and
+    /// origin-snap (see uprightTransform step 3). False: the ingest does not
+    /// mirror. It must NOT be folded into the rotate via scaledBy if it is ever
+    /// needed: a source-space horizontal flip composed with a 90/270 rotation is a
+    /// diagonal reflection that swaps the U/V axes and transposes flip-x with
+    /// flip-y downstream.
+    static let INGEST_MIRROR_X = false
 
-    /// Escape hatch only. The ingest is a CoreImage render, not a Metal pass, so it
-    /// does NOT incur the module's per-Metal-pass V-flip; this should stay false.
-    /// Set true ONLY if device testing shows the CoreImage ingest itself lands the
-    /// frame vertically inverted (in which case the per-pass parity story upstream
-    /// is wrong and should be re-derived, not patched here).
-    static let INGEST_V_FLIP = false
+    /// Vertical flip, applied in DISPLAY space with the mirror. True: it cancels
+    /// the vertical flip of the first Metal pass that samples the "original" (see
+    /// concern (2) in the header), so a single-pass effect emits an upright frame
+    /// at every rotation.
+    static let INGEST_V_FLIP = true
 
     /// Normalize a frame rotation to {0, 90, 180, 270}.
     static func normalize(_ degrees: Int) -> Int {
@@ -114,7 +122,7 @@ enum Ingest {
     /// display dims. The pipeline, in the order the pixels experience it:
     ///   1. rotate about the SOURCE center by ROTATION_DIRECTION * frameRotation,
     ///   2. snap the rotated bbox to the origin (now the upright DISPLAY rect),
-    ///   3. THEN, in that display frame, fold in the de-mirror / V escape hatch.
+    ///   3. THEN, in that display frame, fold in the V pre-flip / mirror.
     ///
     /// The mirror/V MUST be applied in display space (step 3), not folded into the
     /// rotate via `scaledBy` (step 1). `CGAffineTransform`'s builder methods PREPEND
@@ -150,9 +158,9 @@ enum Ingest {
             CGAffineTransform(translationX: -rotatedBounds.origin.x, y: -rotatedBounds.origin.y)
         )
 
-        // Step 3: de-mirror / V escape hatch, IN DISPLAY SPACE. The upright content
-        // now spans (0,0)..(displayW, displayH); reflect about the display center so
-        // the mirror is a true screen-horizontal flip (negate U) regardless of
+        // Step 3: the V pre-flip (and the mirror, if enabled), IN DISPLAY SPACE. The
+        // upright content now spans (0,0)..(displayW, displayH); reflect about the
+        // display center so each is a true screen-axis flip regardless of
         // frame.rotation. Concatenated AFTER `t` (point order: rotate+snap first,
         // then this reflection), so it acts on the already-upright display frame.
         if INGEST_MIRROR_X || INGEST_V_FLIP {
