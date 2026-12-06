@@ -1,3 +1,10 @@
+## [2.8.6](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.5...v2.8.6) (2026-12-06)
+
+
+### Bug Fixes
+
+* **picker:** fill the tile with a bundled-asset thumbnail ([4287977](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/42879774b36d6f8cca52f60d22b07d772b643b19))
+
 ## [2.8.5](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.4...v2.8.5) (2026-12-05)
 
 
