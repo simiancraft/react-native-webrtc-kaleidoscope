@@ -46,15 +46,22 @@ export type ResetLayerUniforms = () => void;
 
 // Decompose an absolute transform into the discrete ops the pipeline already
 // runs (reused on web and native). Flips first, then rotation; rotation snaps to
-// the nearest 90°. 180° is two CW steps; 270° is one CCW step.
+// the nearest 90°. 270° is one CCW step.
+//
+// 180° is NOT two CW steps: it is both flips, folded into the requested flips
+// (a flip asked for twice cancels). An op name must never repeat in the list.
+// On iOS every name resolves to one shared processor instance that returns its
+// previous completed frame (one frame of pipelining), so a repeated name runs
+// that instance twice per frame and the second pass's work is discarded: two
+// `rotate-cw` rendered as a single quarter turn.
 const decomposeTransform = (t?: TransformInput): EffectSpec[] => {
   if (!t) return [];
-  const names: TransformName[] = [];
-  if (t.flip?.x) names.push('flip-x');
-  if (t.flip?.y) names.push('flip-y');
   const deg = (((Math.round((t.rotate ?? 0) / 90) * 90) % 360) + 360) % 360;
+  const half = deg === 180;
+  const names: TransformName[] = [];
+  if (Boolean(t.flip?.x) !== half) names.push('flip-x');
+  if (Boolean(t.flip?.y) !== half) names.push('flip-y');
   if (deg === 90) names.push('rotate-cw');
-  else if (deg === 180) names.push('rotate-cw', 'rotate-cw');
   else if (deg === 270) names.push('rotate-ccw');
   return names.map((name) => ({ name }));
 };

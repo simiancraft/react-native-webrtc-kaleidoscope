@@ -222,7 +222,7 @@ describe('transform (geometry verb)', () => {
   test('decomposes 90/180/270 into the discrete rotate ops', () => {
     const cases: Array<[number, EffectSpec[]]> = [
       [90, [{ name: 'rotate-cw' }]],
-      [180, [{ name: 'rotate-cw' }, { name: 'rotate-cw' }]],
+      [180, [{ name: 'flip-x' }, { name: 'flip-y' }]],
       [270, [{ name: 'rotate-ccw' }]],
       [360, []],
       [0, []],
@@ -250,6 +250,32 @@ describe('transform (geometry verb)', () => {
     const h = makeHarness();
     h.controls.transform({ flip: { x: true, y: true }, rotate: 90 });
     expect(opsFor(h)).toEqual([{ name: 'flip-x' }, { name: 'flip-y' }, { name: 'rotate-cw' }]);
+  });
+
+  test('180 folds into the flips, so a requested flip cancels against it', () => {
+    const cases: Array<[{ x?: boolean; y?: boolean }, EffectSpec[]]> = [
+      [{ x: true }, [{ name: 'flip-y' }]],
+      [{ y: true }, [{ name: 'flip-x' }]],
+      [{ x: true, y: true }, []],
+    ];
+    for (const [flip, expected] of cases) {
+      const h = makeHarness();
+      h.controls.transform({ flip, rotate: 180 });
+      expect(opsFor(h)).toEqual(expected);
+    }
+  });
+
+  test('no op name repeats for any flip and rotation combination', () => {
+    for (const rotate of [0, 90, 180, 270]) {
+      for (const x of [false, true]) {
+        for (const y of [false, true]) {
+          const h = makeHarness();
+          h.controls.transform({ flip: { x, y }, rotate });
+          const names = opsFor(h)?.map((spec) => spec.name) ?? [];
+          expect(new Set(names).size).toBe(names.length);
+        }
+      }
+    }
   });
 
   test('no-arg transform resets geometry to identity', () => {
