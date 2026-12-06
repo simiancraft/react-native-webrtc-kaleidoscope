@@ -1,3 +1,10 @@
+## [2.8.7](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.6...v2.8.7) (2026-12-06)
+
+
+### Bug Fixes
+
+* **transform:** express a 180 degree rotation as both flips ([ecd4454](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/ecd445466c930b305d7e9249cffade2dd9f9cab0))
+
 ## [2.8.6](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.5...v2.8.6) (2026-12-06)
 
 
