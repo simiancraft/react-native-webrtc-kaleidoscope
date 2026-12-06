@@ -1,0 +1,120 @@
+{
+  "flow": "kaleidoscope-ios-combined-fix-B",
+  "device": {
+    "udid": "2B494617-C147-438C-9C66-77020AD37A8F",
+    "name": "iPhone 16 Pro simulator, iOS 18.3.1 (22D8075), Xcode 16.2"
+  },
+  "build": "EAS a68d35dc (app footer: v0.2.1 \u00b7 3dfd857 \u00b7 2026-12-06 22:26Z)",
+  "camera": "static-sim-cam 0.2.0 injected at launch (SHA-256 e97ff4af828a5f2968942f07eda81ef9e006d7c7d17304c1af641afcdd9262aa), grid still image",
+  "steps": [
+    {
+      "index": 1,
+      "action": "00-after-reset",
+      "artifact": "screenshots/00-after-reset.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 2,
+      "action": "NONE-180",
+      "artifact": "xftable/NONE-180.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 3,
+      "action": "NONE-270",
+      "artifact": "xftable/NONE-270.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 4,
+      "action": "NONE-90",
+      "artifact": "xftable/NONE-90.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 5,
+      "action": "NONE-X",
+      "artifact": "xftable/NONE-X.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 6,
+      "action": "NONE-XY",
+      "artifact": "xftable/NONE-XY.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 7,
+      "action": "NONE-Y",
+      "artifact": "xftable/NONE-Y.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 8,
+      "action": "NONE-none",
+      "artifact": "xftable/NONE-none.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 9,
+      "action": "SCDARK-180",
+      "artifact": "xftable/SCDARK-180.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 10,
+      "action": "SCDARK-270",
+      "artifact": "xftable/SCDARK-270.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 11,
+      "action": "SCDARK-90",
+      "artifact": "xftable/SCDARK-90.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 12,
+      "action": "SCDARK-X",
+      "artifact": "xftable/SCDARK-X.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 13,
+      "action": "SCDARK-XY",
+      "artifact": "xftable/SCDARK-XY.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 14,
+      "action": "SCDARK-Y",
+      "artifact": "xftable/SCDARK-Y.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 15,
+      "action": "SCDARK-none",
+      "artifact": "xftable/SCDARK-none.png",
+      "expected": "see ../README.md",
+      "verified": true
+    }
+  ],
+  "deviceOnly": [
+    "real camera sensor frames",
+    "on-device performance"
+  ]
+}

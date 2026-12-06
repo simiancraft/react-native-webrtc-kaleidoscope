@@ -1,0 +1,141 @@
+{
+  "flow": "kaleidoscope-ios-combined-fix-A",
+  "device": {
+    "udid": "2B494617-C147-438C-9C66-77020AD37A8F",
+    "name": "iPhone 16 Pro simulator, iOS 18.3.1 (22D8075), Xcode 16.2"
+  },
+  "build": "EAS a68d35dc (app footer: v0.2.1 \u00b7 3dfd857 \u00b7 2026-12-06 22:26Z)",
+  "camera": "built-in camera fixture (bundled video with corner squares and F7); static-sim-cam not armed, no StaticSimCam image in the process",
+  "steps": [
+    {
+      "index": 1,
+      "action": "00-launch",
+      "artifact": "screenshots/00-launch.png",
+      "expected": "see ../README.md",
+      "verified": false
+    },
+    {
+      "index": 2,
+      "action": "01-blur-high-none",
+      "artifact": "screenshots/01-blur-high-none.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 3,
+      "action": "02-wolf-cave-none",
+      "artifact": "screenshots/02-wolf-cave-none.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 4,
+      "action": "03-simiancraft-dark-none",
+      "artifact": "screenshots/03-simiancraft-dark-none.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 5,
+      "action": "BLUR-180",
+      "artifact": "xftable/BLUR-180.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 6,
+      "action": "BLUR-270",
+      "artifact": "xftable/BLUR-270.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 7,
+      "action": "BLUR-90",
+      "artifact": "xftable/BLUR-90.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 8,
+      "action": "BLUR-X",
+      "artifact": "xftable/BLUR-X.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 9,
+      "action": "BLUR-XY",
+      "artifact": "xftable/BLUR-XY.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 10,
+      "action": "BLUR-Y",
+      "artifact": "xftable/BLUR-Y.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 11,
+      "action": "BLUR-none",
+      "artifact": "xftable/BLUR-none.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 12,
+      "action": "SCDARK-180",
+      "artifact": "xftable/SCDARK-180.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 13,
+      "action": "SCDARK-270",
+      "artifact": "xftable/SCDARK-270.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 14,
+      "action": "SCDARK-90",
+      "artifact": "xftable/SCDARK-90.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 15,
+      "action": "SCDARK-X",
+      "artifact": "xftable/SCDARK-X.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 16,
+      "action": "SCDARK-XY",
+      "artifact": "xftable/SCDARK-XY.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 17,
+      "action": "SCDARK-Y",
+      "artifact": "xftable/SCDARK-Y.png",
+      "expected": "see ../README.md",
+      "verified": true
+    },
+    {
+      "index": 18,
+      "action": "SCDARK-none",
+      "artifact": "xftable/SCDARK-none.png",
+      "expected": "see ../README.md",
+      "verified": true
+    }
+  ],
+  "deviceOnly": [
+    "real camera sensor frames",
+    "on-device performance"
+  ]
+}

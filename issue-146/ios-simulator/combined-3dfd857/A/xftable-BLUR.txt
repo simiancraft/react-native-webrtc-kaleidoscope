@@ -1,0 +1,7 @@
+BLUR none: red=top-left(n=5436) green=top-right(n=5719) blue=bottom-left(n=5764) yellow=bottom-right(n=5690)
+BLUR X: red=top-right(n=5436) green=top-left(n=5719) blue=bottom-right(n=5764) yellow=bottom-left(n=5690)
+BLUR Y: red=bottom-left(n=5436) green=bottom-right(n=5719) blue=top-left(n=5764) yellow=top-right(n=5690)
+BLUR XY: red=bottom-right(n=5436) green=bottom-left(n=5719) blue=top-right(n=5764) yellow=top-left(n=5690)
+BLUR 90: red=top-right(n=9628) green=bottom-right(n=10363) blue=top-left(n=10276) yellow=bottom-left(n=9900)
+BLUR 180: red=bottom-right(n=5436) green=bottom-left(n=5719) blue=top-right(n=5764) yellow=top-left(n=5690)
+BLUR 270: red=bottom-left(n=9628) green=top-left(n=10363) blue=bottom-right(n=10277) yellow=top-right(n=9900)
