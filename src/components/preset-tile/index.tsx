@@ -134,7 +134,12 @@ const styles = StyleSheet.create({
   recessed: { backgroundColor: '#242424', borderColor: '#333' },
   selected: { borderColor: '#4a8f3f' },
   disabled: { opacity: 0.5 },
-  thumb: { ...fill },
+  // Explicit width and height, not insets alone: React Native gives an <Image>
+  // whose source is a bundled asset (a `require()` number) that asset's
+  // intrinsic size as a default style, and a default width beats left + right
+  // insets. Without these the image lays out at 320 x 180 and the tile clips
+  // it to its top-left corner.
+  thumb: { ...fill, width: '100%', height: '100%' },
   scrim: { ...fill, backgroundColor: 'rgba(0, 0, 0, 0.35)' },
   badge: {
     position: 'absolute',
