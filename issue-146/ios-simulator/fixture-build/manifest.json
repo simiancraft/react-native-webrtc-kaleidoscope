@@ -1,0 +1,171 @@
+{
+  "flow": "kaleidoscope-ios-fixture-build",
+  "device": {
+    "udid": "2B494617-C147-438C-9C66-77020AD37A8F",
+    "name": "iPhone 16 Pro simulator, iOS 18.3.1 (22D8075), Xcode 16.2"
+  },
+  "build": "EAS c39ef037 (app footer: v0.2.1 \u00b7 2975daf \u00b7 2026-12-06 18:55Z)",
+  "camera": "built-in camera fixture (bundled kld_sim_camera.mp4, 720x1280, identity transform); static-sim-cam NOT used (not armed; no StaticSimCam image in the process)",
+  "steps": [
+    {
+      "index": 1,
+      "action": "launch",
+      "artifact": "screenshots/launch/00-launch.png",
+      "expected": "frames from the bundled video, person upright",
+      "verified": false
+    },
+    {
+      "index": 2,
+      "action": "-launch-plus-60s",
+      "artifact": "screenshots/launch/00b-launch-plus-60s.png",
+      "expected": "frames from the bundled video, person upright",
+      "verified": false
+    },
+    {
+      "index": 3,
+      "action": "simiancraft-dark",
+      "artifact": "screenshots/launch/01-simiancraft-dark.png",
+      "expected": "frames from the bundled video, person upright",
+      "verified": false
+    },
+    {
+      "index": 4,
+      "action": "starting-state-last-preset",
+      "artifact": "screenshots/phase3/01-starting-state-last-preset.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 5,
+      "action": "catalog-image-simiancraft-dark",
+      "artifact": "screenshots/phase3/02-catalog-image-simiancraft-dark.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 6,
+      "action": "user-image-wolf-cave",
+      "artifact": "screenshots/phase3/03-user-image-wolf-cave.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 7,
+      "action": "image-world-wizard-tower",
+      "artifact": "screenshots/phase3/04-image-world-wizard-tower.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 8,
+      "action": "blur-high",
+      "artifact": "screenshots/phase3/05-blur-high.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 9,
+      "action": "image-world-fairy-grotto",
+      "artifact": "screenshots/phase3/06-image-world-fairy-grotto.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 10,
+      "action": "image-world-fairy-hollow",
+      "artifact": "screenshots/phase3/07-image-world-fairy-hollow.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 11,
+      "action": "plasma-fast-t0",
+      "artifact": "screenshots/phase3/08-plasma-fast-t0.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 12,
+      "action": "plasma-fast-t1.5s",
+      "artifact": "screenshots/phase3/09-plasma-fast-t1.5s.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 13,
+      "action": "clouds-t0",
+      "artifact": "screenshots/phase3/10-clouds-t0.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 14,
+      "action": "clouds-t1.5s",
+      "artifact": "screenshots/phase3/11-clouds-t1.5s.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 15,
+      "action": "simiancraft-dark-control-t0",
+      "artifact": "screenshots/phase3/12-simiancraft-dark-control-t0.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 16,
+      "action": "simiancraft-dark-control-t1.5s",
+      "artifact": "screenshots/phase3/13-simiancraft-dark-control-t1.5s.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 17,
+      "action": "transform-flip-x",
+      "artifact": "screenshots/phase3/14-transform-flip-x.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 18,
+      "action": "transform-flip-y",
+      "artifact": "screenshots/phase3/15-transform-flip-y.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 19,
+      "action": "transform-rotate-90",
+      "artifact": "screenshots/phase3/16-transform-rotate-90.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 20,
+      "action": "transform-rotate-180",
+      "artifact": "screenshots/phase3/17-transform-rotate-180.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 21,
+      "action": "transform-rotate-270",
+      "artifact": "screenshots/phase3/18-transform-rotate-270.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    },
+    {
+      "index": 22,
+      "action": "transform-restored-identity",
+      "artifact": "screenshots/phase3/19-transform-restored-identity.png",
+      "expected": "person kept and upright, background replaced",
+      "verified": false
+    }
+  ],
+  "video": "video/plasma-fast.mp4",
+  "deviceOnly": [
+    "real camera sensor frames (frames came from a still image or a bundled video)",
+    "on-device Metal and Neural Engine performance",
+    "frame rate and thermal behaviour"
+  ]
+}

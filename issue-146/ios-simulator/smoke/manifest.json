@@ -1,0 +1,639 @@
+{
+  "flow": "kaleidoscope-ios-phase2-smoke",
+  "device": {
+    "udid": "2B494617-C147-438C-9C66-77020AD37A8F",
+    "name": "iPhone 16 Pro simulator, iOS 18.3.1 (22D8075), Xcode 16.2"
+  },
+  "build": "EAS c9b0b497 (app footer: v0.2.0 \u00b7 ab6f669 \u00b7 2026-12-05 01:24Z)",
+  "camera": "static-sim-cam 0.2.0 (github.com/adcaudill/static-sim-cam), tarball SHA-256 e97ff4af828a5f2968942f07eda81ef9e006d7c7d17304c1af641afcdd9262aa, notarized Developer ID Adam Caudill (2QZH4ZXY32); libStaticSimCam.dylib injected at launch via SIMCTL_CHILD_DYLD_INSERT_LIBRARIES by `static-sim-cam launch <bundle> --grant-camera --device <udid>`; frames from one still image (person on a grid with red/green/blue/yellow corner squares), 1920x1440, 30 fps",
+  "steps": [
+    {
+      "index": 1,
+      "action": "open picker category backgrounds-debug",
+      "artifact": "screenshots/tiles-backgrounds-debug.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 2,
+      "action": "open picker category backgrounds-home",
+      "artifact": "screenshots/tiles-backgrounds-home.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 3,
+      "action": "open picker category backgrounds-nature",
+      "artifact": "screenshots/tiles-backgrounds-nature.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 4,
+      "action": "open picker category backgrounds-oceanscape",
+      "artifact": "screenshots/tiles-backgrounds-oceanscape.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 5,
+      "action": "open picker category backgrounds-office",
+      "artifact": "screenshots/tiles-backgrounds-office.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 6,
+      "action": "open picker category backgrounds-sci-fi",
+      "artifact": "screenshots/tiles-backgrounds-sci-fi.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 7,
+      "action": "open picker category backgrounds-simiancraft",
+      "artifact": "screenshots/tiles-backgrounds-simiancraft.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 8,
+      "action": "open picker category backgrounds-user",
+      "artifact": "screenshots/tiles-backgrounds-user.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 9,
+      "action": "open picker category effects-blur",
+      "artifact": "screenshots/tiles-effects-blur.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 10,
+      "action": "open picker category shaders-aurora",
+      "artifact": "screenshots/tiles-shaders-aurora.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 11,
+      "action": "open picker category shaders-data-mesh",
+      "artifact": "screenshots/tiles-shaders-data-mesh.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 12,
+      "action": "open picker category shaders-halftone",
+      "artifact": "screenshots/tiles-shaders-halftone.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 13,
+      "action": "open picker category shaders-kaleidoscope",
+      "artifact": "screenshots/tiles-shaders-kaleidoscope.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 14,
+      "action": "open picker category shaders-nebula",
+      "artifact": "screenshots/tiles-shaders-nebula.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 15,
+      "action": "open picker category shaders-neo-memphis",
+      "artifact": "screenshots/tiles-shaders-neo-memphis.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 16,
+      "action": "open picker category shaders-outrun",
+      "artifact": "screenshots/tiles-shaders-outrun.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 17,
+      "action": "open picker category shaders-plasma",
+      "artifact": "screenshots/tiles-shaders-plasma.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 18,
+      "action": "open picker category shaders-simianlights",
+      "artifact": "screenshots/tiles-shaders-simianlights.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 19,
+      "action": "open picker category shaders-sky",
+      "artifact": "screenshots/tiles-shaders-sky.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 20,
+      "action": "open picker category worlds-corporate",
+      "artifact": "screenshots/tiles-worlds-corporate.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 21,
+      "action": "open picker category worlds-fairy-cave",
+      "artifact": "screenshots/tiles-worlds-fairy-cave.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 22,
+      "action": "open picker category worlds-interior",
+      "artifact": "screenshots/tiles-worlds-interior.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 23,
+      "action": "open picker category worlds-ocean",
+      "artifact": "screenshots/tiles-worlds-ocean.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 24,
+      "action": "open picker category worlds-spaceship",
+      "artifact": "screenshots/tiles-worlds-spaceship.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 25,
+      "action": "open picker category worlds-wizard-tower",
+      "artifact": "screenshots/tiles-worlds-wizard-tower.png",
+      "expected": "every preset tile of the category is listed (ids in inventory.json)",
+      "verified": true
+    },
+    {
+      "index": 26,
+      "action": "tap preset tile simiancraft-light; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-simiancraft-light.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 27,
+      "action": "tap preset tile simiancraft-dark; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-simiancraft-dark.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 28,
+      "action": "tap preset tile office-dark; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-office-dark.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 29,
+      "action": "tap preset tile office-light; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-office-light.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 30,
+      "action": "tap preset tile landscape-light; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-landscape-light.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 31,
+      "action": "tap preset tile landscape-dark; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-landscape-dark.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 32,
+      "action": "tap preset tile home-light; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-home-light.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 33,
+      "action": "tap preset tile home-dark; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-home-dark.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 34,
+      "action": "tap preset tile sci-fi-light; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-sci-fi-light.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 35,
+      "action": "tap preset tile oceanscape-dark; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-oceanscape-dark.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 36,
+      "action": "tap preset tile debug-resolutions; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-debug-resolutions.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 37,
+      "action": "tap preset tile wolf-cave; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-wolf-cave.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 38,
+      "action": "tap preset tile blur-low; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-blur-low.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 39,
+      "action": "tap preset tile blur-medium; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-blur-medium.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 40,
+      "action": "tap preset tile blur-high; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-blur-high.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 41,
+      "action": "tap preset tile clouds; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-clouds.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 42,
+      "action": "tap preset tile clouds-dawn; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-clouds-dawn.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 43,
+      "action": "tap preset tile clouds-dusk; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-clouds-dusk.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 44,
+      "action": "tap preset tile clouds-night; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-clouds-night.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 45,
+      "action": "tap preset tile clouds-otherworld; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-clouds-otherworld.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 46,
+      "action": "tap preset tile plasma-ocean; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-plasma-ocean.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 47,
+      "action": "tap preset tile plasma-sunset; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-plasma-sunset.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 48,
+      "action": "tap preset tile plasma-mint; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-plasma-mint.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 49,
+      "action": "tap preset tile plasma-fast; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-plasma-fast.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 50,
+      "action": "tap preset tile kaleidoscope-stained-glass; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-kaleidoscope-stained-glass.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 51,
+      "action": "tap preset tile kaleidoscope-mandala; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-kaleidoscope-mandala.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 52,
+      "action": "tap preset tile kaleidoscope-prism; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-kaleidoscope-prism.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 53,
+      "action": "tap preset tile neo-memphis-jazz-cup; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-neo-memphis-jazz-cup.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 54,
+      "action": "tap preset tile neo-memphis-bauhaus; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-neo-memphis-bauhaus.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 55,
+      "action": "tap preset tile neo-memphis-confetti; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-neo-memphis-confetti.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 56,
+      "action": "tap preset tile halftone-boardroom; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-halftone-boardroom.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 57,
+      "action": "tap preset tile halftone-press; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-halftone-press.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 58,
+      "action": "tap preset tile halftone-ripple; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-halftone-ripple.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 59,
+      "action": "tap preset tile aurora-corporate-silk; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-aurora-corporate-silk.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 60,
+      "action": "tap preset tile aurora-dusk; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-aurora-dusk.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 61,
+      "action": "tap preset tile aurora-polar; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-aurora-polar.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 62,
+      "action": "tap preset tile outrun-classic; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-outrun-classic.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 63,
+      "action": "tap preset tile outrun-miami; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-outrun-miami.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 64,
+      "action": "tap preset tile outrun-circuit; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-outrun-circuit.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 65,
+      "action": "tap preset tile outrun-acid; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-outrun-acid.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 66,
+      "action": "tap preset tile outrun-vapor; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-outrun-vapor.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 67,
+      "action": "tap preset tile nebula; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-nebula.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 68,
+      "action": "tap preset tile nebula-ember; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-nebula-ember.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 69,
+      "action": "tap preset tile nebula-drift; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-nebula-drift.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 70,
+      "action": "tap preset tile simianlights; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-simianlights.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 71,
+      "action": "tap preset tile simianlights-glacier; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-simianlights-glacier.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 72,
+      "action": "tap preset tile simianlights-hearth; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-simianlights-hearth.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 73,
+      "action": "tap preset tile data-mesh-datafield; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-data-mesh-datafield.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 74,
+      "action": "tap preset tile data-mesh-boardroom; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-data-mesh-boardroom.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 75,
+      "action": "tap preset tile data-mesh-acid; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-data-mesh-acid.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 76,
+      "action": "tap preset tile data-mesh-cobalt; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-data-mesh-cobalt.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 77,
+      "action": "tap preset tile data-mesh-slate; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-data-mesh-slate.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 78,
+      "action": "tap preset tile wizard-tower; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-wizard-tower.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 79,
+      "action": "tap preset tile wizard-tower-night; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-wizard-tower-night.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 80,
+      "action": "tap preset tile observation-deck; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-observation-deck.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 81,
+      "action": "tap preset tile fairy-cave; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-fairy-cave.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 82,
+      "action": "tap preset tile fairy-grotto; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-fairy-grotto.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 83,
+      "action": "tap preset tile fairy-hollow; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-fairy-hollow.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 84,
+      "action": "tap preset tile underwater; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-underwater.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 85,
+      "action": "tap preset tile corporate-blobs; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-corporate-blobs.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 86,
+      "action": "tap preset tile interior-home; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-interior-home.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 87,
+      "action": "tap preset tile interior-office; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-interior-office.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 88,
+      "action": "tap preset tile interior-ab-shaft; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-interior-ab-shaft.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    },
+    {
+      "index": 89,
+      "action": "tap preset tile interior-ab-3beam; drive each of its sliders to max then min",
+      "artifact": "screenshots/preset-interior-ab-3beam.png",
+      "expected": "tile checked, app alive, every slider reaches both ends",
+      "verified": true
+    }
+  ],
+  "deviceOnly": [
+    "real camera sensor frames (frames came from a still image or a bundled video)",
+    "on-device Metal and Neural Engine performance",
+    "frame rate and thermal behaviour"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "flow": "kaleidoscope-ios-phase3-vision",
+  "device": {
+    "udid": "2B494617-C147-438C-9C66-77020AD37A8F",
+    "name": "iPhone 16 Pro simulator, iOS 18.3.1 (22D8075), Xcode 16.2"
+  },
+  "build": "EAS c9b0b497 (v0.2.0 \u00b7 ab6f669)",
+  "camera": "static-sim-cam 0.2.0 (github.com/adcaudill/static-sim-cam), tarball SHA-256 e97ff4af828a5f2968942f07eda81ef9e006d7c7d17304c1af641afcdd9262aa, notarized Developer ID Adam Caudill (2QZH4ZXY32); libStaticSimCam.dylib injected at launch via SIMCTL_CHILD_DYLD_INSERT_LIBRARIES by `static-sim-cam launch <bundle> --grant-camera --device <udid>`; frames from one still image (person on a grid with red/green/blue/yellow corner squares), 1920x1440, 30 fps",
+  "steps": [
+    {
+      "index": 1,
+      "action": "starting-state-last-preset",
+      "artifact": "screenshots/01-starting-state-last-preset.png",
+      "expected": "state after Reset (mask 0.60/0.75)",
+      "verified": true
+    },
+    {
+      "index": 2,
+      "action": "catalog-image-simiancraft-dark",
+      "artifact": "screenshots/02-catalog-image-simiancraft-dark.png",
+      "expected": "person kept, background replaced by the catalog image",
+      "verified": true
+    },
+    {
+      "index": 3,
+      "action": "user-image-wolf-cave",
+      "artifact": "screenshots/03-user-image-wolf-cave.png",
+      "expected": "person kept, background replaced by the demo-owned image",
+      "verified": true
+    },
+    {
+      "index": 4,
+      "action": "image-world-wizard-tower",
+      "artifact": "screenshots/04-image-world-wizard-tower.png",
+      "expected": "person kept, world composite behind",
+      "verified": true
+    },
+    {
+      "index": 5,
+      "action": "blur-high",
+      "artifact": "screenshots/05-blur-high.png",
+      "expected": "person sharp, camera background blurred",
+      "verified": true
+    },
+    {
+      "index": 6,
+      "action": "image-world-fairy-grotto",
+      "artifact": "screenshots/06-image-world-fairy-grotto.png",
+      "expected": "person kept; note what shows through the cave mouth",
+      "verified": true
+    },
+    {
+      "index": 7,
+      "action": "image-world-fairy-hollow",
+      "artifact": "screenshots/07-image-world-fairy-hollow.png",
+      "expected": "person kept; note what shows through the cave mouth",
+      "verified": true
+    },
+    {
+      "index": 8,
+      "action": "plasma-fast-t0",
+      "artifact": "screenshots/08-plasma-fast-t0.png",
+      "expected": "generative shader animates between t0 and t+1.5s",
+      "verified": true
+    },
+    {
+      "index": 9,
+      "action": "plasma-fast-t1.5s",
+      "artifact": "screenshots/09-plasma-fast-t1.5s.png",
+      "expected": "generative shader animates between t0 and t+1.5s",
+      "verified": true
+    },
+    {
+      "index": 10,
+      "action": "clouds-t0",
+      "artifact": "screenshots/10-clouds-t0.png",
+      "expected": "generative shader animates between t0 and t+1.5s",
+      "verified": true
+    },
+    {
+      "index": 11,
+      "action": "clouds-t1.5s",
+      "artifact": "screenshots/11-clouds-t1.5s.png",
+      "expected": "generative shader animates between t0 and t+1.5s",
+      "verified": true
+    },
+    {
+      "index": 12,
+      "action": "simiancraft-dark-control-t0",
+      "artifact": "screenshots/12-simiancraft-dark-control-t0.png",
+      "expected": "static composite does not change (control)",
+      "verified": true
+    },
+    {
+      "index": 13,
+      "action": "simiancraft-dark-control-t1.5s",
+      "artifact": "screenshots/13-simiancraft-dark-control-t1.5s.png",
+      "expected": "static composite does not change (control)",
+      "verified": true
+    },
+    {
+      "index": 14,
+      "action": "transform-flip-x",
+      "artifact": "screenshots/14-transform-flip-x.png",
+      "expected": "transform applied from identity; see README for what each one showed",
+      "verified": false
+    },
+    {
+      "index": 15,
+      "action": "transform-flip-y",
+      "artifact": "screenshots/15-transform-flip-y.png",
+      "expected": "transform applied from identity; see README for what each one showed",
+      "verified": false
+    },
+    {
+      "index": 16,
+      "action": "transform-rotate-90",
+      "artifact": "screenshots/16-transform-rotate-90.png",
+      "expected": "transform applied from identity; see README for what each one showed",
+      "verified": true
+    },
+    {
+      "index": 17,
+      "action": "transform-rotate-180",
+      "artifact": "screenshots/17-transform-rotate-180.png",
+      "expected": "transform applied from identity; see README for what each one showed",
+      "verified": false
+    },
+    {
+      "index": 18,
+      "action": "transform-rotate-270",
+      "artifact": "screenshots/18-transform-rotate-270.png",
+      "expected": "transform applied from identity; see README for what each one showed",
+      "verified": true
+    },
+    {
+      "index": 19,
+      "action": "transform-restored-identity",
+      "artifact": "screenshots/19-transform-restored-identity.png",
+      "expected": "transform applied from identity; see README for what each one showed",
+      "verified": true
+    }
+  ],
+  "video": "video/plasma-fast.mp4",
+  "deviceOnly": [
+    "real camera sensor frames (frames came from a still image or a bundled video)",
+    "on-device Metal and Neural Engine performance",
+    "frame rate and thermal behaviour"
+  ]
+}

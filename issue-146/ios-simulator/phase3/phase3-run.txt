@@ -1,0 +1,33 @@
+preview rect: 16 150 370 278
+screenshots/01-starting-state-last-preset.png
+simiancraft-dark tile: radio button, checked
+screenshots/02-catalog-image-simiancraft-dark.png
+wolf-cave tile: radio button, checked
+screenshots/03-user-image-wolf-cave.png
+wizard-tower tile: radio button, checked
+screenshots/04-image-world-wizard-tower.png
+blur-high tile: radio button, checked
+screenshots/05-blur-high.png
+fairy-grotto tile: radio button, checked
+screenshots/06-image-world-fairy-grotto.png
+fairy-hollow tile: radio button, checked
+screenshots/07-image-world-fairy-hollow.png
+plasma-fast tile: radio button, checked
+screenshots/08-plasma-fast-t0.png
+screenshots/09-plasma-fast-t1.5s.png
+plasma-fast animation: mean_abs_diff=12.31 changed_frac=0.379
+clouds tile: radio button, checked
+screenshots/10-clouds-t0.png
+screenshots/11-clouds-t1.5s.png
+clouds animation: mean_abs_diff=6.74 changed_frac=0.296
+simiancraft-dark tile: radio button, checked
+screenshots/12-simiancraft-dark-control-t0.png
+screenshots/13-simiancraft-dark-control-t1.5s.png
+simiancraft-dark (static control): mean_abs_diff=0.00 changed_frac=0.000
+screenshots/14-transform-flip-x.png
+screenshots/15-transform-flip-y.png
+screenshots/16-transform-rotate-90.png
+screenshots/17-transform-rotate-180.png
+screenshots/18-transform-rotate-270.png
+screenshots/19-transform-restored-identity.png
+plasma-fast tile: radio button, checked

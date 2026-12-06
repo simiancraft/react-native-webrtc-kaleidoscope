@@ -1,0 +1,7 @@
+NONE none: red=top-left(n=6006) green=top-right(n=6084) blue=bottom-left(n=5929) yellow=bottom-right(n=6005)
+NONE X: red=top-right(n=6084) green=top-left(n=6084) blue=bottom-right(n=6006) yellow=bottom-left(n=6005)
+NONE Y: red=bottom-left(n=6006) green=bottom-right(n=6006) blue=top-left(n=6084) yellow=top-right(n=6083)
+NONE XY: red=top-left(n=6084) green=top-right(n=6084) blue=bottom-left(n=6006) yellow=bottom-right(n=6005)
+NONE 90: red=top-right(n=10594) green=bottom-right(n=10515) blue=top-left(n=10594) yellow=bottom-left(n=10515)
+NONE 180: red=top-right(n=10594) green=bottom-right(n=10515) blue=top-left(n=10594) yellow=bottom-left(n=10515)
+NONE 270: red=bottom-left(n=10515) green=top-left(n=10594) blue=bottom-right(n=10515) yellow=top-right(n=10594)

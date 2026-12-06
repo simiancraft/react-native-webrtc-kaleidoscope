@@ -1,0 +1,7 @@
+SCDARK none: red=not-visible green=not-visible blue=bottom-right(n=848) yellow=not-visible
+SCDARK X: red=not-visible green=not-visible blue=top-right(n=848) yellow=not-visible
+SCDARK Y: red=not-visible green=not-visible blue=bottom-left(n=848) yellow=not-visible
+SCDARK XY: red=not-visible green=not-visible blue=top-left(n=848) yellow=not-visible
+SCDARK 90: red=not-visible green=not-visible blue=top-right(n=1484) yellow=not-visible
+SCDARK 180: red=not-visible green=not-visible blue=top-right(n=1484) yellow=not-visible
+SCDARK 270: red=not-visible green=not-visible blue=bottom-left(n=1484) yellow=not-visible

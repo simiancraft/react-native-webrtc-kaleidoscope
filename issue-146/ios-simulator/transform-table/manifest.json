@@ -1,0 +1,114 @@
+{
+  "flow": "kaleidoscope-ios-transform-table",
+  "device": {
+    "udid": "2B494617-C147-438C-9C66-77020AD37A8F",
+    "name": "iPhone 16 Pro simulator, iOS 18.3.1 (22D8075), Xcode 16.2"
+  },
+  "build": "EAS 29252d97 (app footer: v0.2.1 \u00b7 4287977 \u00b7 2026-12-06 22:05Z)",
+  "camera": "static-sim-cam 0.2.0 (github.com/adcaudill/static-sim-cam), tarball SHA-256 e97ff4af828a5f2968942f07eda81ef9e006d7c7d17304c1af641afcdd9262aa, notarized Developer ID Adam Caudill (2QZH4ZXY32); libStaticSimCam.dylib injected at launch via SIMCTL_CHILD_DYLD_INSERT_LIBRARIES by `static-sim-cam launch <bundle> --grant-camera --device <udid>`; frames from one still image (person on a grid with red/green/blue/yellow corner squares), 1920x1440, 30 fps",
+  "steps": [
+    {
+      "index": 1,
+      "action": "NONE-180",
+      "artifact": "screenshots/NONE-180.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 2,
+      "action": "NONE-270",
+      "artifact": "screenshots/NONE-270.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 3,
+      "action": "NONE-90",
+      "artifact": "screenshots/NONE-90.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 4,
+      "action": "NONE-X",
+      "artifact": "screenshots/NONE-X.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 5,
+      "action": "NONE-XY",
+      "artifact": "screenshots/NONE-XY.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 6,
+      "action": "NONE-Y",
+      "artifact": "screenshots/NONE-Y.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 7,
+      "action": "NONE-none",
+      "artifact": "screenshots/NONE-none.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 8,
+      "action": "SCDARK-180",
+      "artifact": "screenshots/SCDARK-180.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 9,
+      "action": "SCDARK-270",
+      "artifact": "screenshots/SCDARK-270.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 10,
+      "action": "SCDARK-90",
+      "artifact": "screenshots/SCDARK-90.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 11,
+      "action": "SCDARK-X",
+      "artifact": "screenshots/SCDARK-X.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 12,
+      "action": "SCDARK-XY",
+      "artifact": "screenshots/SCDARK-XY.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 13,
+      "action": "SCDARK-Y",
+      "artifact": "screenshots/SCDARK-Y.png",
+      "expected": "see table.md",
+      "verified": true
+    },
+    {
+      "index": 14,
+      "action": "SCDARK-none",
+      "artifact": "screenshots/SCDARK-none.png",
+      "expected": "see table.md",
+      "verified": true
+    }
+  ],
+  "deviceOnly": [
+    "real camera sensor frames (frames came from a still image or a bundled video)",
+    "on-device Metal and Neural Engine performance",
+    "frame rate and thermal behaviour"
+  ]
+}

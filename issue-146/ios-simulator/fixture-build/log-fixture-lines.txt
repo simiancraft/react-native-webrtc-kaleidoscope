@@ -1,0 +1,1 @@
+2026-12-06 16:06:42.542 Df KaleidoscopeDemo[41051:1c0e13] [kld-sim-camera-fixture] starting the bundled video as the camera

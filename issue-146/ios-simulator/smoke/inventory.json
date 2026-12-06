@@ -1,0 +1,124 @@
+{
+ "backgrounds": {
+  "simiancraft": [
+   "simiancraft-light",
+   "simiancraft-dark"
+  ],
+  "office": [
+   "office-dark",
+   "office-light"
+  ],
+  "nature": [
+   "landscape-light",
+   "landscape-dark"
+  ],
+  "home": [
+   "home-light",
+   "home-dark"
+  ],
+  "sci-fi": [
+   "sci-fi-light"
+  ],
+  "oceanscape": [
+   "oceanscape-dark"
+  ],
+  "debug": [
+   "debug-resolutions"
+  ],
+  "user": [
+   "wolf-cave"
+  ]
+ },
+ "effects": {
+  "blur": [
+   "blur-low",
+   "blur-medium",
+   "blur-high"
+  ]
+ },
+ "shaders": {
+  "sky": [
+   "clouds",
+   "clouds-dawn",
+   "clouds-dusk",
+   "clouds-night",
+   "clouds-otherworld"
+  ],
+  "plasma": [
+   "plasma-ocean",
+   "plasma-sunset",
+   "plasma-mint",
+   "plasma-fast"
+  ],
+  "kaleidoscope": [
+   "kaleidoscope-stained-glass",
+   "kaleidoscope-mandala",
+   "kaleidoscope-prism"
+  ],
+  "neo-memphis": [
+   "neo-memphis-jazz-cup",
+   "neo-memphis-bauhaus",
+   "neo-memphis-confetti"
+  ],
+  "halftone": [
+   "halftone-boardroom",
+   "halftone-press",
+   "halftone-ripple"
+  ],
+  "aurora": [
+   "aurora-corporate-silk",
+   "aurora-dusk",
+   "aurora-polar"
+  ],
+  "outrun": [
+   "outrun-classic",
+   "outrun-miami",
+   "outrun-circuit",
+   "outrun-acid",
+   "outrun-vapor"
+  ],
+  "nebula": [
+   "nebula",
+   "nebula-ember",
+   "nebula-drift"
+  ],
+  "simianlights": [
+   "simianlights",
+   "simianlights-glacier",
+   "simianlights-hearth"
+  ],
+  "data-mesh": [
+   "data-mesh-datafield",
+   "data-mesh-boardroom",
+   "data-mesh-acid",
+   "data-mesh-cobalt",
+   "data-mesh-slate"
+  ]
+ },
+ "worlds": {
+  "wizard-tower": [
+   "wizard-tower",
+   "wizard-tower-night"
+  ],
+  "spaceship": [
+   "observation-deck"
+  ],
+  "fairy-cave": [
+   "fairy-cave",
+   "fairy-grotto",
+   "fairy-hollow"
+  ],
+  "ocean": [
+   "underwater"
+  ],
+  "corporate": [
+   "corporate-blobs"
+  ],
+  "interior": [
+   "interior-home",
+   "interior-office",
+   "interior-ab-shaft",
+   "interior-ab-3beam"
+  ]
+ }
+}
