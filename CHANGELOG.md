@@ -1,3 +1,10 @@
+## [2.8.8](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.7...v2.8.8) (2026-12-06)
+
+
+### Bug Fixes
+
+* **ios:** orient the ingest correctly at frame rotation 0 and 180 ([c8b34ab](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/c8b34ab0098d4f1d13967aead5a053ff78fd09f3))
+
 ## [2.8.7](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.6...v2.8.7) (2026-12-06)
 
 
