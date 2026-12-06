@@ -17,17 +17,32 @@ mock.module('react-native', () => ({
 const { PresetTile } = await import('../src/components/preset-tile');
 
 type AnyProps = Record<string, unknown>;
-type RenderChildren = (state: { pressed: boolean }) => ReactElement<{ children: ReactNode }>;
+type PressState = { pressed: boolean; hovered?: boolean };
+type RenderChildren = (state: PressState) => ReactElement<{ children: ReactNode }>;
+
+// What the tile draws inside its Pressable for a given press state.
+function contentsOf(
+  props: { uri?: string | number; badge?: string },
+  state: PressState = { pressed: false },
+): ReactElement<AnyProps>[] {
+  const tile = PresetTile({
+    label: 'Tile',
+    uri: props.uri,
+    badge: props.badge,
+    selected: false,
+    onPress: () => {},
+  });
+  const children = (tile as ReactElement<{ children: RenderChildren }>).props.children;
+  const rendered = children(state).props.children;
+  const nodes = (Array.isArray(rendered) ? rendered : [rendered]) as ReactNode[];
+  return nodes.filter(
+    (node): node is ReactElement<AnyProps> =>
+      typeof node === 'object' && node !== null && 'type' in node,
+  );
+}
 
 function thumbnailOf(uri: string | number | undefined): ReactElement<AnyProps> | undefined {
-  const tile = PresetTile({ label: 'Tile', uri, selected: false, onPress: () => {} });
-  const children = (tile as ReactElement<{ children: RenderChildren }>).props.children;
-  const rendered = children({ pressed: false }).props.children;
-  const nodes = (Array.isArray(rendered) ? rendered : [rendered]) as ReactNode[];
-  return nodes.find(
-    (node): node is ReactElement<AnyProps> =>
-      typeof node === 'object' && node !== null && 'type' in node && node.type === 'Image',
-  );
+  return contentsOf(uri === undefined ? {} : { uri }).find((node) => node.type === 'Image');
 }
 
 describe('PresetTile thumbnail', () => {
@@ -52,5 +67,20 @@ describe('PresetTile thumbnail', () => {
 
   test('renders no image when there is no thumbnail', () => {
     expect(thumbnailOf(undefined)).toBeUndefined();
+  });
+});
+
+describe('PresetTile chrome', () => {
+  const texts = (nodes: ReactElement<AnyProps>[]): string => JSON.stringify(nodes);
+
+  test('shows the badge only when one is given', () => {
+    expect(texts(contentsOf({ badge: 'demo-owned' }))).toContain('demo-owned');
+    expect(contentsOf({})).toHaveLength(1);
+  });
+
+  test('adds the highlight sheet while hovered or pressed, and not at rest', () => {
+    const atRest = contentsOf({ uri: 7 }).length;
+    expect(contentsOf({ uri: 7 }, { pressed: false, hovered: true })).toHaveLength(atRest + 1);
+    expect(contentsOf({ uri: 7 }, { pressed: true })).toHaveLength(atRest + 1);
   });
 });
