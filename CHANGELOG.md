@@ -1,3 +1,5 @@
+## [2.8.9](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.8...v2.8.9) (2026-12-14)
+
 ## [2.8.8](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.7...v2.8.8) (2026-12-06)
 
 
