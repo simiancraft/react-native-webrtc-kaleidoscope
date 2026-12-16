@@ -62,7 +62,9 @@ export default {
 };
 ```
 
-Do **not** add `'react-native-webrtc'` to `plugins`: upstream 124.x ships no config plugin and prebuild fails to resolve it. (If you are on a fork that adds one, add it explicitly, before the kaleidoscope plugin.)
+Do **not** add `'react-native-webrtc'` to `plugins`: upstream react-native-webrtc ships no config plugin and prebuild fails to resolve it. (If you are on a fork that adds one, add it explicitly, before the kaleidoscope plugin.)
+
+`npx react-native-webrtc-kaleidoscope init` writes a starter `kaleidoscope.preset-book.ts` and, when the config is `app.json`, adds the kaleidoscope plugin entry; it never overwrites an existing book and never edits `app.config.ts` / `app.config.js` (it prints the entry instead).
 
 The kaleidoscope plugin itself handles the rest at prebuild: it patches the iOS Podfile so `react-native-webrtc` builds with modular headers, raises the Pods deployment target, and copies the images your preset book references into the native bundle.
 
@@ -543,7 +545,7 @@ Each preset supplies its editor as a `controls` component on the book entry: pac
 
 ## LiveKit
 
-`@livekit/react-native` pulls in `@livekit/react-native-webrtc`, a fork that preserves the same `videoEffects` native classes; kaleidoscope works against either fork (pick one, never both), including LiveKit's prefixed WebRTC build in `@livekit/react-native-webrtc` 144.2.0 and later, detected at build time. On native, bind to the local track's underlying `MediaStreamTrack`:
+`@livekit/react-native` pulls in `@livekit/react-native-webrtc`, a fork that keeps the same frame-processor API; kaleidoscope works against either fork (pick one, never both), including LiveKit's prefixed WebRTC build in `@livekit/react-native-webrtc` 144.2.0 and later and its renamed processor API in 150.2.0 and later, both detected at build time. On native, bind to the local track's underlying `MediaStreamTrack`:
 
 ```ts
 const { kaleidoscope } = bindKaleidoscope(localCameraTrack.mediaStreamTrack, { presets });

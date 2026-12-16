@@ -99,6 +99,7 @@ Tests sit beside what they prove, so a test's path names the entry point it cove
 - `src/**/<module>.test.ts(x)` next to the module (runtime, components, lib, persistence, and the `livekit` / `nativewind` subpaths). The `files` negations in `package.json` and the `**/*.test.*` excludes in `tsconfig.json` / `tsconfig.build.json` keep them out of the npm package and `dist/`.
 - `plugin/test/` for the prebuild (with its `fixtures/`). It sits outside `plugin/tsconfig.json`'s `src` root, so nothing in it compiles into the committed `plugin/build`; the tests load the plugin through `app.plugin.js`, as Expo does.
 - `web-driver/test/` for the web driver.
+- `cli/<module>.test.ts` beside the `init` bin's source, and `scripts/<module>.test.ts` beside a build script with logic worth testing (the shader-contract drift gate).
 - `test/` only for cross-cutting invariants: `registry-parity` (Android and iOS register the same effects and expose the same Expo Functions; the generative-shader catalog agrees across Android, iOS, and web) and `browser-field-targets` (the `package.json` browser remap points at real source files).
 
 ## Conventions
