@@ -54,6 +54,7 @@
     "fast-uri": "3.1.4",
     "js-yaml@3": "3.15.0",
     "js-yaml@4": "4.3.2",
+    "minimatch@10": "11.0.13",
     "postcss": "8.5.26",
     "send": "0.19.2",
     "shell-quote": "1.12.0",
