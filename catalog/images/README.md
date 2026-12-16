@@ -40,19 +40,19 @@ The `<leaf>` is the image id. It is **globally unique** across all categories
 because it doubles as both the native bundle basename (`assets/images/<leaf>.webp`)
 and the `image` layer's `id`. The categories that ship today:
 
-| Category | Images |
-|----------|--------|
-| `office` | `office-dark`, `office-light` |
-| `home` | `home-dark`, `home-light` |
-| `nature` | `landscape-dark`, `landscape-light` |
-| `sci-fi` | `sci-fi-light` |
-| `underwater` | `oceanscape-dark` |
-| `simiancraft` | `simiancraft-light`, `simiancraft-dark`, `simiancraft-light-transparency`, `simiancraft-dark-transparency` |
-| `corporate` | `corporate-logo` |
-| `debug` | `debug-resolutions` (a viewport/resolution calibration grid) |
-| `fairy-caves` | `grotto`, `hollow`, `treehouse`, `treehouse-2`, `treehouse-3` |
-| `spaceship` | `observation-deck` |
-| `wizard-tower` | `wizard-tower-1`, `wizard-tower-2`, `wizard-tower-night` |
+| Category       | Images                                                                                                     |
+| -------------- | ---------------------------------------------------------------------------------------------------------- |
+| `office`       | `office-dark`, `office-light`                                                                              |
+| `home`         | `home-dark`, `home-light`                                                                                  |
+| `nature`       | `landscape-dark`, `landscape-light`                                                                        |
+| `sci-fi`       | `sci-fi-light`                                                                                             |
+| `underwater`   | `oceanscape-dark`                                                                                          |
+| `simiancraft`  | `simiancraft-light`, `simiancraft-dark`, `simiancraft-light-transparency`, `simiancraft-dark-transparency` |
+| `corporate`    | `corporate-logo`                                                                                           |
+| `debug`        | `debug-resolutions` (a viewport/resolution calibration grid)                                               |
+| `fairy-caves`  | `grotto`, `hollow`, `treehouse`, `treehouse-2`, `treehouse-3`                                              |
+| `spaceship`    | `observation-deck`                                                                                         |
+| `wizard-tower` | `wizard-tower-1`, `wizard-tower-2`, `wizard-tower-night`                                                   |
 
 `image-ids.ts` lists the standalone images as `CATALOG_IMAGE_IDS` (the
 `office`/`home`/`nature`/`sci-fi`/`underwater`/`simiancraft`/`corporate`/`debug`

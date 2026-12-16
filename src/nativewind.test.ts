@@ -12,9 +12,9 @@ import { readFileSync } from 'node:fs';
 
 const read = (rel: string): string => readFileSync(new URL(rel, import.meta.url), 'utf8');
 
-const uiIndex = read('../src/components/preset-book-menu/index.tsx');
-const controlsPrimitives = read('../src/components/ui/index.ts');
-const nativewind = read('../src/nativewind.ts');
+const uiIndex = read('./components/preset-book-menu/index.tsx');
+const controlsPrimitives = read('./components/ui/index.ts');
+const nativewind = read('./nativewind.ts');
 
 // Value (non-type) named exports from a barrel: both `export { ... } from`
 // re-export blocks (skipping `export type { ... }` and inline `type X` members)

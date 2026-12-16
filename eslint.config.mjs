@@ -1,6 +1,6 @@
 // ESLint exists here for ONE purpose: the `react-compiler/react-compiler` rule,
 // run against the library's own React components. Biome owns all general
-// lint+format (see biome.json); this config does not duplicate any of that.
+// lint+format (see biome.jsonc); this config does not duplicate any of that.
 //
 // Why: the library ships SOURCE (Metro resolves the `react-native` condition to
 // src/), so a consumer with React Compiler enabled compiles these components in

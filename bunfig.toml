@@ -1,4 +1,4 @@
 [test]
-coveragePathIgnorePatterns = ["**/dist/**", "dist/**", "**/dist/*", "**/plugin/build/**", "**/demo/**"]
+coveragePathIgnorePatterns = ["**/dist/**", "dist/**", "**/dist/*", "**/plugin/build/**", "**/demo/**", "**/shader-contracts-*/**"]
 coverageThreshold = 1.0
 coverageSkipTestFiles = true

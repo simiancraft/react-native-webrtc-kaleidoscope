@@ -90,7 +90,17 @@ plugin/                      # point #4 prebuild: plugin/src/{android,ios,lib} c
 app.plugin.js                # one-line shim: module.exports = require('./plugin/build')
 app.plugin.d.ts              # ConfigPlugin type for the entry above
 expo-module.config.json      # Expo Modules autolinking config
+
+cli/                         # the package bin (`npx react-native-webrtc-kaleidoscope init`): scaffolds a consumer's preset book; compiled to dist/cli/ by `bun run build`
 ```
+
+Tests sit beside what they prove, so a test's path names the entry point it covers:
+
+- `src/**/<module>.test.ts(x)` next to the module (runtime, components, lib, persistence, and the `livekit` / `nativewind` subpaths). The `files` negations in `package.json` and the `**/*.test.*` excludes in `tsconfig.json` / `tsconfig.build.json` keep them out of the npm package and `dist/`.
+- `plugin/test/` for the prebuild (with its `fixtures/`). It sits outside `plugin/tsconfig.json`'s `src` root, so nothing in it compiles into the committed `plugin/build`; the tests load the plugin through `app.plugin.js`, as Expo does.
+- `web-driver/test/` for the web driver.
+- `cli/<module>.test.ts` beside the `init` bin's source, and `scripts/<module>.test.ts` beside a build script with logic worth testing (the shader-contract drift gate).
+- `test/` only for cross-cutting invariants: `registry-parity` (Android and iOS register the same effects and expose the same Expo Functions; the generative-shader catalog agrees across Android, iOS, and web) and `browser-field-targets` (the `package.json` browser remap points at real source files).
 
 ## Conventions
 
@@ -122,7 +132,7 @@ bun run check                # full local-pre-push gate (lint:fix, typecheck var
 bun run lint                 # biome check
 bun run lint:fix             # biome check --write
 bun run typecheck            # tsc --noEmit on src/
-bun run typecheck:test       # tsc --noEmit on src + test against tsconfig.test.json
+bun run typecheck:test       # tsc --noEmit on src, web-driver, and every test, against tsconfig.test.json
 bun run typecheck:demo       # tsc --noEmit on demo/
 bun run build                # emit dist/ (tsc -p tsconfig.build.json) then copy:assets
 bun test                     # bun's test runner; smoke test for the plugin

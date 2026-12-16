@@ -13,7 +13,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 
-const livekitSource = readFileSync(new URL('../src/livekit.ts', import.meta.url), 'utf8');
+const livekitSource = readFileSync(new URL('./livekit.ts', import.meta.url), 'utf8');
 
 describe('livekit subpath mask surface (wiring)', () => {
   test('re-exports setMaskTuning from the web tuning module', () => {

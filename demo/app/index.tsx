@@ -33,9 +33,12 @@ import {
   TransformControlPanel,
 } from 'react-native-webrtc-kaleidoscope/preset-control-panel';
 import { type PresetId, presets } from '../kaleidoscope.preset-book';
+import { enableDebugInstrumentation } from '../src/debug-instrumentation';
 import { readDeepLink, writeDeepLink } from '../src/deep-link';
 import { presetToParams, resolvePreset } from '../src/deep-link-resolve';
 import { Footer } from '../src/footer';
+import { useLoopbackCall } from '../src/use-loopback-call';
+import type { LoopbackCall } from '../src/use-loopback-call.types';
 import { useLoopbackStream } from '../src/use-loopback-stream';
 import { VideoPreview } from '../src/video-preview';
 
@@ -70,6 +73,19 @@ const BUILD = (Constants.expoConfig?.extra?.build ?? {}) as { gitSha?: string; b
 const GIT_SHA = (BUILD.gitSha ?? 'local').slice(0, 7);
 const BUILT_AT = BUILD.builtAt ? `${BUILD.builtAt.replace('T', ' ').slice(0, 16)}Z` : 'dev';
 const BUILD_LINE = `v${VERSION} · ${GIT_SHA} · ${BUILT_AT}`;
+
+const callStatusLine = (call: LoopbackCall): string => {
+  switch (call.status) {
+    case 'off':
+      return 'call: off';
+    case 'connecting':
+      return 'call: connecting…';
+    case 'connected':
+      return 'call: connected; the frames below were encoded, sent, and decoded in-process';
+    case 'error':
+      return `call error: ${call.error.message}`;
+  }
+};
 
 const Section = ({
   title,
@@ -106,11 +122,17 @@ export default function DemoScreen() {
   const [flipY, setFlipY] = useState(false);
   const [rotate, setRotate] = useState(0);
   const [displayTrack, setDisplayTrack] = useState<MediaStreamTrack | null>(null);
+  const [callOn, setCallOn] = useState(false);
+  const [facing, setFacing] = useState<'user' | 'environment'>('user');
   const [controls, setControls] = useState<KaleidoscopeBinding<typeof presets> | null>(null);
   // Deep link: resolve the URL params to a preset id once at mount (null = no
   // params; on native there is no URL, so always null). Applied after hydration.
   const [deepLinkId] = useState(() => resolvePreset(presets, readDeepLink()));
   const deepLinkApplied = useRef(false);
+
+  useEffect(() => {
+    enableDebugInstrumentation();
+  }, []);
 
   const sourceTrack = useMemo<MediaStreamTrack | null>(() => {
     if (stream.status !== 'ready') return null;
@@ -158,6 +180,9 @@ export default function DemoScreen() {
   }, [controls, mask]);
 
   const disabled = !sourceTrack;
+  // The loopback call sends what the preview shows: the effect output on web
+  // (a generated track), the source track with effects applied in place on native.
+  const call = useLoopbackCall(displayTrack ?? sourceTrack, callOn);
   const onReset = () => {
     reset();
     setFlipX(false);
@@ -194,6 +219,50 @@ export default function DemoScreen() {
           <Text style={styles.buildLine}>{BUILD_LINE}</Text>
 
           <VideoPreview track={displayTrack ?? sourceTrack} />
+
+          <View style={styles.callRow}>
+            <Pressable
+              testID="demo-loopback-call"
+              accessibilityRole="switch"
+              accessibilityState={{ checked: callOn, disabled }}
+              disabled={disabled}
+              onPress={() => setCallOn((on) => !on)}
+              style={styles.resetBtn}
+            >
+              <Text style={styles.resetText}>
+                {callOn ? 'End loopback call' : 'Start loopback call'}
+              </Text>
+            </Pressable>
+            {Platform.OS !== 'web' && (
+              <Pressable
+                testID="demo-switch-camera"
+                accessibilityRole="button"
+                disabled={disabled}
+                onPress={() => {
+                  // Same track, other camera: the bound effects stay on the track.
+                  const next = facing === 'user' ? 'environment' : 'user';
+                  sourceTrack?.applyConstraints({ facingMode: next }).then(
+                    () => setFacing(next),
+                    (err: unknown) => console.warn('kaleidoscope demo: camera switch failed', err),
+                  );
+                }}
+                style={styles.resetBtn}
+              >
+                <Text style={styles.resetText}>
+                  {facing === 'user' ? 'Use back camera' : 'Use front camera'}
+                </Text>
+              </Pressable>
+            )}
+            <Text testID="demo-loopback-status" style={styles.statusLine}>
+              {callStatusLine(call)}
+            </Text>
+          </View>
+          {call.status === 'connected' && (
+            <View style={styles.received}>
+              <Text style={styles.sectionTitle}>received by the peer</Text>
+              <VideoPreview track={call.received} />
+            </View>
+          )}
 
           {stream.status === 'pending' && (
             <Text style={styles.statusLine}>requesting camera permission…</Text>
@@ -265,6 +334,8 @@ const styles = StyleSheet.create({
     fontFamily: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
   },
   statusLine: { color: '#888', fontSize: 12 },
+  callRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 12 },
+  received: { gap: 8 },
   errorLine: { color: '#ff6666', fontSize: 12 },
   sections: { flexDirection: 'row', flexWrap: 'wrap', gap: 24, marginTop: 8 },
   section: { minWidth: 240, gap: 8 },

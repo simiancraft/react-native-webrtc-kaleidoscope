@@ -50,12 +50,13 @@ internal object EffectTuning {
         }
 
     /**
-     * Debug GPU timing. When true, the GLES effect factories log per-frame
+     * Debug instrumentation. When true, the GLES effect factories log per-frame
      * GPU-completion latency under the "Perf" logcat tag (read a frame late via
-     * the frame-pipeline fence). Off by default; toggled from JS via the Expo
-     * Module's setDebugTiming so a tester can capture ground-truth numbers on a
-     * device build without rebuilding. Mirrors the iOS timing flag being added
-     * in parallel.
+     * the frame-pipeline fence), and the output-frame ledger logs where output
+     * frames are released and a periodic created/deleted/live summary under
+     * "Kaleidoscope.Frames" (see FrameLedger). Off by default; toggled from JS via
+     * the Expo Module's setDebugTiming so a tester can capture ground-truth
+     * numbers on a device build without rebuilding. Mirrors the iOS timing flag.
      */
     @Volatile
     var debugTiming: Boolean = false

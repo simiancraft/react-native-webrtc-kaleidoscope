@@ -30,7 +30,18 @@
     "catalog/shaders/**/*.ts",
     "catalog/images/**/*.ts",
     "catalog/composites/**/*.ts",
-    "catalog/composites/**/*.tsx"
+    "catalog/composites/**/*.tsx",
+    "cli/**/*.ts"
   ],
-  "exclude": ["node_modules", "dist", "plugin", "demo", "android", "ios", "web-driver/test"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "plugin",
+    "demo",
+    "android",
+    "ios",
+    "web-driver/test",
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ]
 }

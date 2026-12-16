@@ -43,16 +43,27 @@ const nwConfig = withNativeWind(config, { input: './global.css' });
 // The local dev tree carries react / react-native in BOTH the demo and the
 // workspace-root node_modules (the lib's dev deps), so force just those to the
 // demo's single copy or two React instances throw "null useState" on the first
-// hook. NativeWind and its react-native-css-interop runtime are deliberately NOT
-// forced: NativeWind's own Metro resolver resolves its jsx-runtime relative to
-// the importing file, and overriding the origin breaks that on EAS (the
-// `react-native-css-interop/jsx-runtime` "unable to resolve module" build
-// failure). They dedupe to a single copy on their own.
+// hook.
+//
+// The bare `nativewind` specifier is forced too. The library's `./nativewind`
+// subpath imports `cssInterop` from 'nativewind', which from the library's real
+// path (the repo root) resolves to the root copy. Its registrations then land in
+// a different react-native-css-interop instance from the one the demo's JSX
+// runtime reads, so `className` on the library components is dropped. EAS has no
+// root node_modules, so this only bit local builds (Android, web).
+//
+// Subpaths such as `nativewind/jsx-runtime` and `react-native-css-interop/...`
+// are deliberately NOT forced: NativeWind's own Metro resolver resolves its
+// jsx-runtime relative to the importing file, and overriding that origin broke
+// EAS builds ("Unable to resolve module react-native-css-interop/jsx-runtime").
 const FORCE_SINGLE = ['react', 'react-dom', 'react-native'];
+const FORCE_EXACT = ['nativewind'];
 const upstreamResolveRequest = nwConfig.resolver.resolveRequest;
 nwConfig.resolver.resolveRequest = (context, moduleName, platform) => {
   const resolve = upstreamResolveRequest ?? context.resolveRequest;
-  const forced = FORCE_SINGLE.some((p) => moduleName === p || moduleName.startsWith(`${p}/`));
+  const forced =
+    FORCE_EXACT.includes(moduleName) ||
+    FORCE_SINGLE.some((p) => moduleName === p || moduleName.startsWith(`${p}/`));
   const ctx = forced
     ? { ...context, originModulePath: path.join(projectRoot, 'index.js') }
     : context;

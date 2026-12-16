@@ -57,7 +57,7 @@ Scopes are optional but helpful (e.g. `fix(android): ...`, `feat(blur): ...`, `f
 
 - Open a PR against `main`. CI must be green before review.
 - Keep the diff focused. One logical change per PR.
-- Add or update tests for any behavior change. Coverage is tracked; reductions are scrutinized.
+- Add or update tests for any behavior change, beside the module they cover (`src/**/<module>.test.ts`, `plugin/test/`, `web-driver/test/`; root `test/` holds only cross-driver and package-manifest checks). Coverage is tracked; reductions are scrutinized.
 - Update the README or JSDoc if you change a public API surface.
 - Merge strategy: merge-commits (preserves individual commit semantics for semantic-release).
 

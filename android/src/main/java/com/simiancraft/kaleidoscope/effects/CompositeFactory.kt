@@ -22,8 +22,12 @@
 //      then a masked-composite pass multiplies it by the mask alpha. The base
 //      layer draws opaque (blend off); later layers use premultiplied "over"
 //      (normal) or additive, per the layer's blend.
-//   4. Detach + free the output FBO; fence the texture through FramePipeline and
-//      hand the previous GPU-complete frame downstream.
+//   4. Hand the output target to EffectOutput, which fences it through the
+//      one-frame FramePipeline and returns the previous GPU-complete frame; the
+//      frame's release posts its target home to this GL thread for reuse.
+//
+// GPU resources are created on demand and freed by IdleRelease once frames stop
+// (upstream replaces a processor on every effect-set change with no teardown).
 //
 // This is the one art compositor (registered "composite"); blur, background
 // images, and generative shaders are all layers here, folding the former
@@ -41,26 +45,26 @@ import android.graphics.Matrix
 import android.opengl.GLES30
 import android.opengl.GLUtils
 import android.util.Log
-import com.oney.WebRTCModule.videoEffects.VideoFrameProcessor
-import com.oney.WebRTCModule.videoEffects.VideoFrameProcessorFactoryInterface
 import com.simiancraft.kaleidoscope.CompositeLayer
 import com.simiancraft.kaleidoscope.CompositeLayers
 import com.simiancraft.kaleidoscope.EffectTuning
+import com.simiancraft.kaleidoscope.gpu.ChainedFrames
+import com.simiancraft.kaleidoscope.gpu.EffectOutput
 import com.simiancraft.kaleidoscope.gpu.Egl
 import com.simiancraft.kaleidoscope.gpu.Fbo
-import com.simiancraft.kaleidoscope.gpu.FramePipeline
 import com.simiancraft.kaleidoscope.gpu.GlDebug
 import com.simiancraft.kaleidoscope.gpu.GlProgram
+import com.simiancraft.kaleidoscope.gpu.IdleRelease
 import com.simiancraft.kaleidoscope.gpu.Ingest
 import com.simiancraft.kaleidoscope.gpu.Shaders
 import com.simiancraft.kaleidoscope.segmentation.Mask
 import com.simiancraft.kaleidoscope.segmentation.MaskTuning
 import com.simiancraft.kaleidoscope.webrtc.SurfaceTextureHelper
 import com.simiancraft.kaleidoscope.webrtc.TextureBuffer
-import com.simiancraft.kaleidoscope.webrtc.TextureBufferImpl
 import com.simiancraft.kaleidoscope.webrtc.TextureBufferType
 import com.simiancraft.kaleidoscope.webrtc.VideoFrame
-import com.simiancraft.kaleidoscope.webrtc.YuvConverter
+import com.simiancraft.kaleidoscope.webrtc.VideoFrameProcessor
+import com.simiancraft.kaleidoscope.webrtc.VideoFrameProcessorFactoryInterface
 
 /**
  * @param context held for Mask (segmentation) and to read bundled image assets.
@@ -106,8 +110,8 @@ private class CompositeProcessor(
     private val missingImages = HashSet<String>() // ids whose asset load failed (don't retry per frame)
 
     private val mask = Mask(context)
-    private var yuvConverter: YuvConverter? = null
-    private val pipeline = FramePipeline()
+    private val output = EffectOutput(TAG)
+    private val idle = IdleRelease { synchronized(lock) { releaseGpuResources() } }
 
     private var startNanos: Long = 0L
 
@@ -149,9 +153,13 @@ private class CompositeProcessor(
             Log.w(TAG, "textureHelper is null; falling through.")
             return null
         }
+        idle.touch(textureHelper.handler)
         val inputBuffer = frame.buffer
         if (inputBuffer !is TextureBuffer) return null
         if (inputBuffer.type != TextureBufferType.OES) {
+            // A chained input (another effect's output). Forwarded, but make sure
+            // the chain releases it; see ChainedFrames.
+            ChainedFrames.settleAfterChain(inputBuffer, textureHelper.handler)
             Log.w(TAG, "TextureBuffer type is ${inputBuffer.type}; expected OES. Forwarding.")
             return null
         }
@@ -173,8 +181,7 @@ private class CompositeProcessor(
 
         GlDebug.check("composite entry")
         val saved = Egl.save()
-        var outputTextureId = 0
-        var outputFboHandle = 0
+        var outputTarget: Fbo? = null
         return try {
             ensureCorePrograms()
             ensureIntermediates(width, height)
@@ -205,10 +212,9 @@ private class CompositeProcessor(
                 // frame (the rest of the composite still composites).
             }
 
-            // ===== Composite all layers into a fresh output texture =====
-            val outputFbo = Fbo(width, height)
-            outputTextureId = outputFbo.texture
-            outputFboHandle = outputFbo.framebuffer
+            // ===== Composite all layers into this frame's output target =====
+            val outputFbo = output.target(width, height)
+            outputTarget = outputFbo
 
             outputFbo.bind()
             // Clear to opaque black so a non-covering base or a fully-transparent
@@ -238,72 +244,16 @@ private class CompositeProcessor(
             }
             GlDebug.check("composite layers")
 
-            // Detach + free the output FBO; the texture survives with the VideoFrame.
-            GLES30.glFramebufferTexture2D(
-                GLES30.GL_FRAMEBUFFER,
-                GLES30.GL_COLOR_ATTACHMENT0,
-                GLES30.GL_TEXTURE_2D,
-                0,
-                0,
-            )
+            // Unbind; the target keeps its framebuffer for reuse (OutputTargets).
             GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, 0)
-            GLES30.glDeleteFramebuffers(1, intArrayOf(outputFboHandle), 0)
-            outputFboHandle = 0
             // Leave blend disabled so we hand GL state back near the save() baseline.
             GLES30.glDisable(GLES30.GL_BLEND)
             GlDebug.check("composite output cleanup")
 
-            val ready =
-                pipeline.enqueue(
-                    outputTextureId,
-                    width,
-                    height,
-                    0,
-                    frame.timestampNs,
-                    EffectTuning.debugTiming,
-                    TAG,
-                )
-            outputTextureId = 0
-            ready ?: return null
-
-            val yc =
-                yuvConverter ?: run {
-                    val c = YuvConverter()
-                    yuvConverter = c
-                    c
-                }
-
-            val readyTextureId = ready.textureId
-            val outputBuffer =
-                TextureBufferImpl(
-                    ready.width,
-                    ready.height,
-                    TextureBufferType.RGB,
-                    readyTextureId,
-                    Matrix(),
-                    textureHelper.handler,
-                    yc,
-                    Runnable {
-                        GLES30.glDeleteTextures(1, intArrayOf(readyTextureId), 0)
-                    },
-                )
-
-            VideoFrame(outputBuffer, ready.rotation, ready.timestampNs)
+            outputTarget = null
+            output.handoff(outputFbo, frame.timestampNs, textureHelper)
         } catch (t: Throwable) {
-            if (outputTextureId != 0) {
-                try {
-                    GLES30.glDeleteTextures(1, intArrayOf(outputTextureId), 0)
-                } catch (delErr: Throwable) {
-                    Log.w(TAG, "failed to free orphan texture $outputTextureId", delErr)
-                }
-            }
-            if (outputFboHandle != 0) {
-                try {
-                    GLES30.glDeleteFramebuffers(1, intArrayOf(outputFboHandle), 0)
-                } catch (delErr: Throwable) {
-                    Log.w(TAG, "failed to free orphan FBO $outputFboHandle", delErr)
-                }
-            }
+            outputTarget?.let(output::discard)
             throw t
         } finally {
             Egl.restore(saved)
@@ -580,6 +530,41 @@ private class CompositeProcessor(
             1f to (imgAspect / outAspect)
         } else {
             (outAspect / imgAspect) to 1f
+        }
+    }
+
+    // Free everything this processor holds on the GPU. IdleRelease calls this once
+    // frames stop; each resource is recreated on demand if they resume. GL thread.
+    private fun releaseGpuResources() {
+        try {
+            output.release()
+            mask.release()
+            listOfNotNull(oesToTwoD, imageProgram, subjectProgram, cameraProgram, blurProgram, maskedProgram)
+                .forEach(GlProgram::delete)
+            oesToTwoD = null
+            imageProgram = null
+            subjectProgram = null
+            cameraProgram = null
+            blurProgram = null
+            maskedProgram = null
+            shaderPrograms.values.forEach(GlProgram::delete)
+            shaderPrograms.clear()
+            listOfNotNull(cameraFbo, scratchA, scratchB).forEach(Fbo::delete)
+            cameraFbo = null
+            scratchA = null
+            scratchB = null
+            cachedWidth = 0
+            cachedHeight = 0
+            if (imageTextures.isNotEmpty()) {
+                val ids = imageTextures.values.map { it.textureId }.toIntArray()
+                GLES30.glDeleteTextures(ids.size, ids, 0)
+            }
+            imageTextures.clear()
+            missingImages.clear()
+            GlDebug.check("composite release")
+            Log.i(TAG, "frames stopped; released this processor's GPU resources")
+        } catch (t: Throwable) {
+            Log.w(TAG, "releasing GPU resources failed; some may leak", t)
         }
     }
 

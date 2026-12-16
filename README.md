@@ -80,7 +80,7 @@ The demo book ships the gallery below; **every tile is a live link**, so click o
 
 ## Quick start
 
-Two paths to a working integration: hand it to a coding agent, or wire it yourself. Either way the shape is the same: install, add the config plugin, declare a preset book, bind a track.
+Two paths to a working integration: hand it to a coding agent, or wire it yourself (the `init` command scaffolds the middle two steps). Either way the shape is the same: install, add the config plugin, declare a preset book, bind a track.
 
 ### With an agent
 
@@ -91,6 +91,16 @@ Read https://raw.githubusercontent.com/simiancraft/react-native-webrtc-kaleidosc
 and integrate react-native-webrtc-kaleidoscope into this Expo app: add the config
 plugin, create a starter preset book, and show the PresetBookMenu over my camera track.
 ```
+
+### Scaffold with `init`
+
+With the package installed, one command writes the preset book and wires the config plugin. Run it from your project root, beside `package.json`:
+
+```sh
+npx react-native-webrtc-kaleidoscope init
+```
+
+It writes `kaleidoscope.preset-book.ts`, pre-populated with the shipped presets (blur, every packaged composite, the bundled backgrounds, and two plasma shaders); delete the entries you do not want. If your config is `app.json`, it appends `"react-native-webrtc-kaleidoscope"` to `expo.plugins`. An `app.config.ts` or `app.config.js` is code, so `init` never edits it and prints the entry for you to add instead. Re-running is safe: it never overwrites an existing preset book and never adds the plugin twice. Then run `bunx expo prebuild` and [bind a track](#manually).
 
 ### Manually
 
@@ -175,7 +185,7 @@ Want the selection, live tweaks, and mask edge to survive a reload? Wrap your ap
 
 ### Using LiveKit
 
-If your project uses `@livekit/react-native` it pulls in `@livekit/react-native-webrtc`, a fork that preserves the same `videoEffects` native classes and `_setVideoEffects` JS API. Kaleidoscope works against either fork; the Android Gradle script picks whichever one autolinking surfaced. That includes `@livekit/react-native-webrtc` 144.2.0 and later (required by `@livekit/react-native` 3), which link LiveKit's prefixed WebRTC build (`livekit.org.webrtc` on Android, `LiveKitWebRTC` on iOS); kaleidoscope detects it at build time. Pick **one** fork, never both, or the native classes collide.
+If your project uses `@livekit/react-native` it pulls in `@livekit/react-native-webrtc`, a fork that keeps the same frame-processor API and `_setVideoEffects` JS API. Kaleidoscope works against either fork; the Android Gradle script picks whichever one autolinking surfaced. That includes `@livekit/react-native-webrtc` 144.2.0 and later (required by `@livekit/react-native` 3), which link LiveKit's prefixed WebRTC build (`livekit.org.webrtc` on Android, `LiveKitWebRTC` on iOS), and 150.2.0 and later, which also move the processor API to `io.livekit.reactnative.webrtc.videoEffects` on Android and prefix it `LKRN` on iOS; kaleidoscope detects both at build time. Pick **one** fork, never both, or the native classes collide.
 
 ```sh
 bun add @livekit/react-native @livekit/react-native-webrtc react-native-webrtc-kaleidoscope
@@ -305,6 +315,8 @@ import { registerKaleidoscopeNativeWind } from 'react-native-webrtc-kaleidoscope
 registerKaleidoscopeNativeWind();
 ```
 
+The registration and your app's JSX must reach the same `nativewind` copy. If `className` has no effect on the picker while it works on core components, the app resolves two copies (common in monorepos and with `file:` or linked installs); dedupe `nativewind` so one copy is installed, or point Metro's resolution of the bare `nativewind` import at your app's copy.
+
 ### Live controls (the editor)
 
 For a tuning or admin panel, `react-native-webrtc-kaleidoscope/preset-control-panel` ships a headless editor that reads the active preset and renders a control per tunable uniform, plus the mask and transform panels:
@@ -351,6 +363,21 @@ useEffect(() => {
 ```
 
 Route the picker's `onSelect` into `setPreset`, the editor's `onPatch` into `setPatch(presetId, patch)`, and the mask panel into `setMask`; every write persists. The default store is [`@react-native-async-storage/async-storage`](https://github.com/react-native-async-storage/async-storage) (an optional peer; localStorage-backed on web). Back it with anything else (MMKV, a server) by passing a `{ load, save }` pair as the `store` prop; the stored shape is versioned and parses tolerantly, so a malformed payload reads as empty rather than throwing.
+
+## Self-view mirroring
+
+Kaleidoscope does not mirror the frame unless you ask it to (`transform({ flip: { x: true } })`). The frame it emits is the frame your peers receive, so a background image with text in it reads correctly on their side.
+
+A self-view that reads backwards is mirrored by the view that renders the local track, not by the effect:
+
+| Renderer | Mirrored by default? | Turn it off |
+|---|---|---|
+| `RTCView` (`react-native-webrtc`) | no | leave `mirror` unset, or pass `mirror={false}` |
+| `VideoTrack` / `VideoView` (`@livekit/react-native`) | no | leave `mirror` unset, or pass `mirror={false}` |
+| LiveKit web components (`@livekit/components-styles`) | yes, the local front-camera tile and the prejoin preview (`transform: rotateY(180deg)`) | override that `transform` for the local tile |
+| A plain `<video>` on web | no, unless your CSS flips it | remove the `scaleX(-1)` or `rotateY(180deg)` |
+
+Mirroring is per view, so a self-view can stay mirrored (the familiar "looking in a mirror" feel) while another view of the same track shows what peers see. Mirroring flips everything in the frame, the background included; with a background that carries text, an unmirrored self-view is the one that matches the call.
 
 ## Performance
 

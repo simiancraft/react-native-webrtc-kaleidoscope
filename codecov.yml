@@ -36,6 +36,8 @@ ignore:
   - 'ios/**/*'
   - 'scripts/**/*'
   - 'test/**/*'
+  - '**/*.test.ts'
+  - '**/*.test.tsx'
   - '*.config.*'
 
 comment:

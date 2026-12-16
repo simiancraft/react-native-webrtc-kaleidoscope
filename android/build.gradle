@@ -14,7 +14,7 @@ if (expoModulesCorePlugin.exists()) {
   applyKotlinExpoModulesCorePlugin()
 }
 
-// Two forks ship the same classes under `com.oney.WebRTCModule.videoEffects.*`:
+// Two forks ship the frame-processor API:
 //   - react-native-webrtc/react-native-webrtc (upstream)
 //   - livekit/react-native-webrtc (LiveKit fork, required by @livekit/react-native)
 // Pick whichever the consumer's autolinking surfaced; throw if neither is present.
@@ -32,6 +32,15 @@ if (rnWebrtcProject == null) {
 // livekit.org.webrtc. Read the fork's build script, which is known before it is
 // evaluated, and compile the matching aliases in src/main/webrtc/.
 def rnWebrtcPrefixed = rootProject.project(rnWebrtcProject).buildFile.text.contains('android-prefixed')
+
+// @livekit/react-native-webrtc 150.2.0 and later move the processor API from
+// com.oney.WebRTCModule.videoEffects to io.livekit.reactnative.webrtc.videoEffects.
+// The fork's source tree says which one it ships; compile the matching aliases
+// in src/main/video-effects/.
+def rnWebrtcLivekitEffects = new File(
+  rootProject.project(rnWebrtcProject).projectDir,
+  'src/main/java/io/livekit/reactnative/webrtc/videoEffects'
+).isDirectory()
 
 android {
   namespace 'com.simiancraft.kaleidoscope'
@@ -61,6 +70,7 @@ android {
   sourceSets {
     main {
       java.srcDirs += rnWebrtcPrefixed ? 'src/main/webrtc/prefixed' : 'src/main/webrtc/unprefixed'
+      java.srcDirs += rnWebrtcLivekitEffects ? 'src/main/video-effects/livekit' : 'src/main/video-effects/oney'
     }
   }
 }

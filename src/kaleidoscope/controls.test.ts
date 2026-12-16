@@ -8,12 +8,9 @@
 // whole machine is exercised here with spies and no DOM/GL/native bridge.
 
 import { describe, expect, test } from 'bun:test';
-import { createControls } from '../src/kaleidoscope/controls';
-import type { EffectSpec } from '../src/kaleidoscope/effect.types';
-import type {
-  KaleidoscopePreset,
-  KaleidoscopePresetBook,
-} from '../src/kaleidoscope.preset-book.types';
+import type { KaleidoscopePreset, KaleidoscopePresetBook } from '../kaleidoscope.preset-book.types';
+import { createControls } from './controls';
+import type { EffectSpec } from './effect.types';
 
 // --- Fixtures -------------------------------------------------------------
 
