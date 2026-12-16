@@ -39,8 +39,6 @@ package com.simiancraft.kaleidoscope.effects
 
 import android.opengl.GLES30
 import android.util.Log
-import com.oney.WebRTCModule.videoEffects.VideoFrameProcessor
-import com.oney.WebRTCModule.videoEffects.VideoFrameProcessorFactoryInterface
 import com.simiancraft.kaleidoscope.gpu.ChainedFrames
 import com.simiancraft.kaleidoscope.gpu.EffectOutput
 import com.simiancraft.kaleidoscope.gpu.Egl
@@ -55,6 +53,8 @@ import com.simiancraft.kaleidoscope.webrtc.SurfaceTextureHelper
 import com.simiancraft.kaleidoscope.webrtc.TextureBuffer
 import com.simiancraft.kaleidoscope.webrtc.TextureBufferType
 import com.simiancraft.kaleidoscope.webrtc.VideoFrame
+import com.simiancraft.kaleidoscope.webrtc.VideoFrameProcessor
+import com.simiancraft.kaleidoscope.webrtc.VideoFrameProcessorFactoryInterface
 
 /**
  * @param op Which screen-space reorientation this factory's processor applies.

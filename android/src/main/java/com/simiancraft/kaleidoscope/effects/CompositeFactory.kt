@@ -45,8 +45,6 @@ import android.graphics.Matrix
 import android.opengl.GLES30
 import android.opengl.GLUtils
 import android.util.Log
-import com.oney.WebRTCModule.videoEffects.VideoFrameProcessor
-import com.oney.WebRTCModule.videoEffects.VideoFrameProcessorFactoryInterface
 import com.simiancraft.kaleidoscope.CompositeLayer
 import com.simiancraft.kaleidoscope.CompositeLayers
 import com.simiancraft.kaleidoscope.EffectTuning
@@ -65,6 +63,8 @@ import com.simiancraft.kaleidoscope.webrtc.SurfaceTextureHelper
 import com.simiancraft.kaleidoscope.webrtc.TextureBuffer
 import com.simiancraft.kaleidoscope.webrtc.TextureBufferType
 import com.simiancraft.kaleidoscope.webrtc.VideoFrame
+import com.simiancraft.kaleidoscope.webrtc.VideoFrameProcessor
+import com.simiancraft.kaleidoscope.webrtc.VideoFrameProcessorFactoryInterface
 
 /**
  * @param context held for Mask (segmentation) and to read bundled image assets.
