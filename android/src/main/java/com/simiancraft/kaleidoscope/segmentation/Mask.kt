@@ -19,14 +19,12 @@
 // the bottom-up orientation the upload/composite expects (the engine segmented
 // an upright copy), quantizes to 8-bit, and stages the result for upload.
 //
-// RESIDUAL LEAK (bounded, documented): because upstream rebuilds the processor
-// per effect switch with no teardown hook, the dropped processor's GL resources
-// are not freed until the EGL context is destroyed (camera stop). That includes
-// this Mask's texture/FBO/program AND the dropped processor's own state (the
-// blur ping-pong FBOs/programs, the YuvConverter). All of it is bounded by the
-// number of switches in a session and small per item; the unbounded thread/
-// segmenter accumulation that would actually OOM is gone (it moved to the
-// process-lived SegmentationEngine).
+// Teardown: upstream rebuilds the processor per effect-set change with no
+// teardown hook, so the owning processor calls release() once its frames stop
+// (IdleRelease), freeing this Mask's texture/FBO/program on the GL thread along
+// with the processor's own state. produce() recreates them on demand if frames
+// resume. The thread and segmenter, which would actually OOM if multiplied, are
+// process-lived in SegmentationEngine and never per-Mask.
 //
 // All failure paths log under Kaleidoscope.Mask and return -1 (or a stale
 // mask if one was previously computed).
@@ -131,9 +129,8 @@ internal class Mask(
     /**
      * Release this Mask's GL resources. Call from the GL thread. Does NOT touch
      * the SegmentationEngine's worker thread or segmenter (those are process-
-     * lived and shared). Not currently invoked by any caller because
-     * VideoFrameProcessor has no explicit teardown hook; see the file header on
-     * the bounded GL leak this implies.
+     * lived and shared). The owning processor calls this once its frames stop;
+     * produce() recreates what it needs if they resume.
      */
     fun release() {
         try {

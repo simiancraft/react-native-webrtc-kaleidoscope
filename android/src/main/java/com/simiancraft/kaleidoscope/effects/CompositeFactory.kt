@@ -26,6 +26,9 @@
 //      one-frame FramePipeline and returns the previous GPU-complete frame; the
 //      frame's release posts its target home to this GL thread for reuse.
 //
+// GPU resources are created on demand and freed by IdleRelease once frames stop
+// (upstream replaces a processor on every effect-set change with no teardown).
+//
 // This is the one art compositor (registered "composite"); blur, background
 // images, and generative shaders are all layers here, folding the former
 // BlurFactory / BackgroundImageFactory / ShaderFactory into the layer stack.
@@ -53,6 +56,7 @@ import com.simiancraft.kaleidoscope.gpu.Egl
 import com.simiancraft.kaleidoscope.gpu.Fbo
 import com.simiancraft.kaleidoscope.gpu.GlDebug
 import com.simiancraft.kaleidoscope.gpu.GlProgram
+import com.simiancraft.kaleidoscope.gpu.IdleRelease
 import com.simiancraft.kaleidoscope.gpu.Ingest
 import com.simiancraft.kaleidoscope.gpu.Shaders
 import com.simiancraft.kaleidoscope.segmentation.Mask
@@ -107,6 +111,7 @@ private class CompositeProcessor(
 
     private val mask = Mask(context)
     private val output = EffectOutput(TAG)
+    private val idle = IdleRelease { synchronized(lock) { releaseGpuResources() } }
 
     private var startNanos: Long = 0L
 
@@ -148,6 +153,7 @@ private class CompositeProcessor(
             Log.w(TAG, "textureHelper is null; falling through.")
             return null
         }
+        idle.touch(textureHelper.handler)
         val inputBuffer = frame.buffer
         if (inputBuffer !is TextureBuffer) return null
         if (inputBuffer.type != TextureBufferType.OES) {
@@ -524,6 +530,41 @@ private class CompositeProcessor(
             1f to (imgAspect / outAspect)
         } else {
             (outAspect / imgAspect) to 1f
+        }
+    }
+
+    // Free everything this processor holds on the GPU. IdleRelease calls this once
+    // frames stop; each resource is recreated on demand if they resume. GL thread.
+    private fun releaseGpuResources() {
+        try {
+            output.release()
+            mask.release()
+            listOfNotNull(oesToTwoD, imageProgram, subjectProgram, cameraProgram, blurProgram, maskedProgram)
+                .forEach(GlProgram::delete)
+            oesToTwoD = null
+            imageProgram = null
+            subjectProgram = null
+            cameraProgram = null
+            blurProgram = null
+            maskedProgram = null
+            shaderPrograms.values.forEach(GlProgram::delete)
+            shaderPrograms.clear()
+            listOfNotNull(cameraFbo, scratchA, scratchB).forEach(Fbo::delete)
+            cameraFbo = null
+            scratchA = null
+            scratchB = null
+            cachedWidth = 0
+            cachedHeight = 0
+            if (imageTextures.isNotEmpty()) {
+                val ids = imageTextures.values.map { it.textureId }.toIntArray()
+                GLES30.glDeleteTextures(ids.size, ids, 0)
+            }
+            imageTextures.clear()
+            missingImages.clear()
+            GlDebug.check("composite release")
+            Log.i(TAG, "frames stopped; released this processor's GPU resources")
+        } catch (t: Throwable) {
+            Log.w(TAG, "releasing GPU resources failed; some may leak", t)
         }
     }
 

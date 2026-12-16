@@ -29,7 +29,7 @@
 //      release posts its target home to this GL thread for reuse.
 //
 // An RGB input is another kaleidoscope effect's output; ChainedFrames makes sure
-// the chain releases it.
+// the chain releases it. GPU resources are freed by IdleRelease once frames stop.
 //
 // Camera orientation lives ONLY in Ingest; the op here is pure screen space and
 // never consults frame.rotation. All failure paths log under
@@ -47,6 +47,7 @@ import com.simiancraft.kaleidoscope.gpu.Egl
 import com.simiancraft.kaleidoscope.gpu.Fbo
 import com.simiancraft.kaleidoscope.gpu.GlDebug
 import com.simiancraft.kaleidoscope.gpu.GlProgram
+import com.simiancraft.kaleidoscope.gpu.IdleRelease
 import com.simiancraft.kaleidoscope.gpu.Ingest
 import com.simiancraft.kaleidoscope.gpu.Orientation
 import com.simiancraft.kaleidoscope.gpu.Shaders
@@ -89,6 +90,7 @@ private class TransformProcessor(
     // glFinish and only changes WHEN a frame is returned, not its orientation),
     // and the handoff downstream.
     private val output = EffectOutput(TAG)
+    private val idle = IdleRelease { synchronized(lock) { releaseGpuResources() } }
 
     override fun process(
         frame: VideoFrame,
@@ -123,6 +125,7 @@ private class TransformProcessor(
             Log.w(TAG, "textureHelper is null; falling through.")
             return null
         }
+        idle.touch(textureHelper.handler)
         val inputBuffer = frame.buffer
         if (inputBuffer !is TextureBuffer) {
             // Chained after a CPU effect emitting I420; silently forward.
@@ -230,6 +233,26 @@ private class TransformProcessor(
             throw t
         } finally {
             Egl.restore(saved)
+        }
+    }
+
+    // Free everything this processor holds on the GPU. IdleRelease calls this once
+    // frames stop; each resource is recreated on demand if they resume. GL thread.
+    private fun releaseGpuResources() {
+        try {
+            output.release()
+            listOfNotNull(oesToTwoD, twoDToTwoD, transformProgram).forEach(GlProgram::delete)
+            oesToTwoD = null
+            twoDToTwoD = null
+            transformProgram = null
+            originalFbo?.delete()
+            originalFbo = null
+            cachedWidth = 0
+            cachedHeight = 0
+            GlDebug.check("transform release")
+            Log.i(TAG, "frames stopped; released this processor's GPU resources (op=$op)")
+        } catch (t: Throwable) {
+            Log.w(TAG, "releasing GPU resources failed; some may leak", t)
         }
     }
 
