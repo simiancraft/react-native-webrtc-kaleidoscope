@@ -315,6 +315,8 @@ import { registerKaleidoscopeNativeWind } from 'react-native-webrtc-kaleidoscope
 registerKaleidoscopeNativeWind();
 ```
 
+The registration and your app's JSX must reach the same `nativewind` copy. If `className` has no effect on the picker while it works on core components, the app resolves two copies (common in monorepos and with `file:` or linked installs); dedupe `nativewind` so one copy is installed, or point Metro's resolution of the bare `nativewind` import at your app's copy.
+
 ### Live controls (the editor)
 
 For a tuning or admin panel, `react-native-webrtc-kaleidoscope/preset-control-panel` ships a headless editor that reads the active preset and renders a control per tunable uniform, plus the mask and transform panels:
