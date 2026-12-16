@@ -28,6 +28,9 @@
 //      as a VideoFrame at rotation 0 (pixels are already upright); the frame's
 //      release posts its target home to this GL thread for reuse.
 //
+// An RGB input is another kaleidoscope effect's output; ChainedFrames makes sure
+// the chain releases it.
+//
 // Camera orientation lives ONLY in Ingest; the op here is pure screen space and
 // never consults frame.rotation. All failure paths log under
 // Kaleidoscope.Transform and return null so upstream forwards the original frame.
@@ -38,6 +41,7 @@ import android.opengl.GLES30
 import android.util.Log
 import com.oney.WebRTCModule.videoEffects.VideoFrameProcessor
 import com.oney.WebRTCModule.videoEffects.VideoFrameProcessorFactoryInterface
+import com.simiancraft.kaleidoscope.gpu.ChainedFrames
 import com.simiancraft.kaleidoscope.gpu.EffectOutput
 import com.simiancraft.kaleidoscope.gpu.Egl
 import com.simiancraft.kaleidoscope.gpu.Fbo
@@ -134,6 +138,7 @@ private class TransformProcessor(
         //    copied into the FBO via a plain 2D-sampler passthrough with NO texture
         //    matrix; re-applying Ingest here would double-apply the rotation.
         val isOes = inputBuffer.type == TextureBufferType.OES
+        if (!isOes) ChainedFrames.settleAfterChain(inputBuffer, textureHelper.handler)
         val bufW = inputBuffer.width
         val bufH = inputBuffer.height
         if (bufW <= 0 || bufH <= 0) {

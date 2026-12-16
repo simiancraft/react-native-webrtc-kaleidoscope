@@ -47,6 +47,7 @@ import com.oney.WebRTCModule.videoEffects.VideoFrameProcessorFactoryInterface
 import com.simiancraft.kaleidoscope.CompositeLayer
 import com.simiancraft.kaleidoscope.CompositeLayers
 import com.simiancraft.kaleidoscope.EffectTuning
+import com.simiancraft.kaleidoscope.gpu.ChainedFrames
 import com.simiancraft.kaleidoscope.gpu.EffectOutput
 import com.simiancraft.kaleidoscope.gpu.Egl
 import com.simiancraft.kaleidoscope.gpu.Fbo
@@ -150,6 +151,9 @@ private class CompositeProcessor(
         val inputBuffer = frame.buffer
         if (inputBuffer !is TextureBuffer) return null
         if (inputBuffer.type != TextureBufferType.OES) {
+            // A chained input (another effect's output). Forwarded, but make sure
+            // the chain releases it; see ChainedFrames.
+            ChainedFrames.settleAfterChain(inputBuffer, textureHelper.handler)
             Log.w(TAG, "TextureBuffer type is ${inputBuffer.type}; expected OES. Forwarding.")
             return null
         }

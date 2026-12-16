@@ -54,6 +54,7 @@ internal class EffectOutput(
         val ready = pipeline.enqueue(target, 0, timestampNs, EffectTuning.debugTiming, label) ?: return null
         val converter = yuvConverter ?: YuvConverter().also { yuvConverter = it }
         val glThread = textureHelper.handler
+        val marker = ChainedFrames.Marker()
         val sendHome = targets.releaseCallback(ready.target, glThread, FrameLedger.currentContext())
         val buffer =
             TextureBufferImpl(
@@ -64,8 +65,12 @@ internal class EffectOutput(
                 Matrix(),
                 glThread,
                 converter,
-                sendHome,
+                Runnable {
+                    marker.released = true
+                    sendHome.run()
+                },
             )
+        ChainedFrames.register(buffer, marker)
         return VideoFrame(buffer, ready.rotation, ready.timestampNs)
     }
 

@@ -15,6 +15,7 @@
 //   - none:    EGL_NO_CONTEXT (a thread with no GL at all, such as an encoder's).
 // Since the fix, where a release happens no longer matters for correctness; the
 // classification stays as a record of who holds frames last. It also counts
+// stranded intermediates released on upstream's behalf (ChainedFrames) and
 // targets orphaned because their GL thread was gone (OutputTargets).
 // With EffectTuning.debugTiming on, it logs the first releases and every 300th
 // (thread name + context), plus a summary every five seconds, under
@@ -37,6 +38,7 @@ internal object FrameLedger {
 
     private val created = AtomicLong()
     private val deleted = AtomicLong()
+    private val stranded = AtomicLong()
     private val orphaned = AtomicLong()
     private val releasedHome = AtomicLong()
     private val releasedForeign = AtomicLong()
@@ -55,6 +57,11 @@ internal object FrameLedger {
     /** An output texture was deleted on the GL thread. */
     fun onDeleted() {
         deleted.incrementAndGet()
+    }
+
+    /** A chain intermediate upstream never released was released on its behalf. */
+    fun onStrandedRelease() {
+        stranded.incrementAndGet()
     }
 
     /** A target came home after its GL thread was gone and could not be deleted. */
@@ -113,7 +120,7 @@ internal object FrameLedger {
             TAG,
             "output textures created=$c deleted=$d live=${c - d} " +
                 "frames released=${home + foreign + none} (home=$home foreign=$foreign none=$none) " +
-                "orphaned=${orphaned.get()}",
+                "stranded=${stranded.get()} orphaned=${orphaned.get()}",
         )
     }
 
