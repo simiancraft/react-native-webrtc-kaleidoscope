@@ -1,9 +1,12 @@
 // Frees a processor's GPU resources once its frames stop (issue #154).
 //
 // react-native-webrtc builds a fresh processor on every _setVideoEffects call
-// and drops the old one with no teardown hook, so a replaced processor kept its
-// camera and scratch targets, its programs and images, and its mask until the
-// EGL context died. Each processor now schedules a check on its GL thread; once
+// and drops the old one, so a replaced processor kept its camera and scratch
+// targets, its programs and images, and its mask until the EGL context died.
+// 155.0.2 adds a teardown hook, VideoFrameProcessor.release(), but as a default
+// method these processors cannot override it while they also build against
+// peers that lack it (every LiveKit release so far, and react-native-webrtc
+// before 155.0.2). Each processor instead schedules a check on its GL thread; once
 // no frame has arrived for IDLE_NS, it frees what it holds. A processor that is
 // still in use simply rebuilds lazily on its next frame (its resources are all
 // created on demand), at the cost of a mask warm-up after a long pause.
