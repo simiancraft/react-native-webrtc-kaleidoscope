@@ -1,20 +1,21 @@
 // Output-texture accounting for the GLES effect processors (issue #154).
 //
 // Each processor hands downstream one output texture per frame, wrapped in a
-// TextureBufferImpl whose release callback frees it. WebRTC runs that callback
-// synchronously on whichever thread drops the last reference to the frame: the
-// capture thread, a renderer, or an encoder. A GL delete only works on a thread
-// whose current EGL context shares the texture's context, so WHERE the callback
-// runs decides whether the texture is freed or leaked.
+// TextureBufferImpl. WebRTC runs the frame's release callback synchronously on
+// whichever thread drops the last reference: the capture thread, a renderer, or
+// an encoder. A GL delete there only works if that thread's current EGL context
+// shares the texture's, which is why OutputTargets posts every target home to
+// the GL thread instead of deleting it in the callback.
 //
-// The ledger makes that visible instead of assumed. It counts output textures
-// created and freed across every processor, and classifies each release by the
-// EGL context current on the releasing thread:
+// The ledger makes the lifecycle visible instead of assumed. It counts output
+// textures created and deleted (both on the GL thread), and classifies each
+// release by the EGL context current on the releasing thread:
 //   - home:    the context the texture was created in (the capture thread's).
-//   - foreign: some other context (a renderer or encoder thread); shared or not,
-//              the ledger cannot tell, so the delete may or may not have landed.
-//   - none:    EGL_NO_CONTEXT; a GL delete here is a silent no-op, so the texture
-//              is leaked.
+//   - foreign: some other context (a renderer or encoder thread).
+//   - none:    EGL_NO_CONTEXT (a thread with no GL at all, such as an encoder's).
+// Since the fix, where a release happens no longer matters for correctness; the
+// classification stays as a record of who holds frames last. It also counts
+// targets orphaned because their GL thread was gone (OutputTargets).
 // With EffectTuning.debugTiming on, it logs the first releases and every 300th
 // (thread name + context), plus a summary every five seconds, under
 // Kaleidoscope.Frames. The counters themselves are always maintained (a few
@@ -35,6 +36,8 @@ internal object FrameLedger {
     private const val SAMPLE_EVERY = 300L
 
     private val created = AtomicLong()
+    private val deleted = AtomicLong()
+    private val orphaned = AtomicLong()
     private val releasedHome = AtomicLong()
     private val releasedForeign = AtomicLong()
     private val releasedNoContext = AtomicLong()
@@ -47,6 +50,16 @@ internal object FrameLedger {
     fun onCreated() {
         created.incrementAndGet()
         maybeSummary()
+    }
+
+    /** An output texture was deleted on the GL thread. */
+    fun onDeleted() {
+        deleted.incrementAndGet()
+    }
+
+    /** A target came home after its GL thread was gone and could not be deleted. */
+    fun onOrphaned() {
+        orphaned.incrementAndGet()
     }
 
     /**
@@ -75,6 +88,7 @@ internal object FrameLedger {
                 }
             }
         if (!EffectTuning.debugTiming) return
+        maybeSummary()
         val n = releasedHome.get() + releasedForeign.get() + releasedNoContext.get()
         if (n <= SAMPLE_FIRST || n % SAMPLE_EVERY == 0L) {
             Log.d(
@@ -91,13 +105,15 @@ internal object FrameLedger {
         val last = lastSummaryNanos.get()
         if (now - last < SUMMARY_INTERVAL_NS || !lastSummaryNanos.compareAndSet(last, now)) return
         val c = created.get()
+        val d = deleted.get()
         val home = releasedHome.get()
         val foreign = releasedForeign.get()
         val none = releasedNoContext.get()
         Log.i(
             TAG,
-            "output textures created=$c released=${home + foreign + none} " +
-                "(home=$home foreign=$foreign none=$none) outstanding=${c - home - foreign - none}",
+            "output textures created=$c deleted=$d live=${c - d} " +
+                "frames released=${home + foreign + none} (home=$home foreign=$foreign none=$none) " +
+                "orphaned=${orphaned.get()}",
         )
     }
 

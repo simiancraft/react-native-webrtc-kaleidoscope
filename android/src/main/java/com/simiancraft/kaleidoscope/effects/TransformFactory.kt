@@ -24,8 +24,9 @@
 //   2. Single TRANSFORM_FRAG pass: sample that upright 2D copy through the
 //      uUvTransform mat2 from Orientation.mat2For(op) into a fresh output
 //      texture sized display w x h (flips) or h x w (rotations).
-//   3. Wrap the fresh output texture in a TextureBufferImpl and return a
-//      VideoFrame at rotation 0 (pixels are already upright).
+//   3. Hand the output target to EffectOutput, which returns the previous frame
+//      as a VideoFrame at rotation 0 (pixels are already upright); the frame's
+//      release posts its target home to this GL thread for reuse.
 //
 // Camera orientation lives ONLY in Ingest; the op here is pure screen space and
 // never consults frame.rotation. All failure paths log under
@@ -33,16 +34,13 @@
 
 package com.simiancraft.kaleidoscope.effects
 
-import android.graphics.Matrix
 import android.opengl.GLES30
 import android.util.Log
 import com.oney.WebRTCModule.videoEffects.VideoFrameProcessor
 import com.oney.WebRTCModule.videoEffects.VideoFrameProcessorFactoryInterface
-import com.simiancraft.kaleidoscope.EffectTuning
+import com.simiancraft.kaleidoscope.gpu.EffectOutput
 import com.simiancraft.kaleidoscope.gpu.Egl
 import com.simiancraft.kaleidoscope.gpu.Fbo
-import com.simiancraft.kaleidoscope.gpu.FrameLedger
-import com.simiancraft.kaleidoscope.gpu.FramePipeline
 import com.simiancraft.kaleidoscope.gpu.GlDebug
 import com.simiancraft.kaleidoscope.gpu.GlProgram
 import com.simiancraft.kaleidoscope.gpu.Ingest
@@ -50,10 +48,8 @@ import com.simiancraft.kaleidoscope.gpu.Orientation
 import com.simiancraft.kaleidoscope.gpu.Shaders
 import com.simiancraft.kaleidoscope.webrtc.SurfaceTextureHelper
 import com.simiancraft.kaleidoscope.webrtc.TextureBuffer
-import com.simiancraft.kaleidoscope.webrtc.TextureBufferImpl
 import com.simiancraft.kaleidoscope.webrtc.TextureBufferType
 import com.simiancraft.kaleidoscope.webrtc.VideoFrame
-import com.simiancraft.kaleidoscope.webrtc.YuvConverter
 
 /**
  * @param op Which screen-space reorientation this factory's processor applies.
@@ -85,11 +81,10 @@ private class TransformProcessor(
     private var cachedWidth = 0
     private var cachedHeight = 0
 
-    private var yuvConverter: YuvConverter? = null
-
-    // R3: one-frame GPU pipeline (see FramePipeline). Replaces the per-frame
-    // glFinish; only changes WHEN the frame is returned, not its orientation.
-    private val pipeline = FramePipeline()
+    // Output targets, the R3 one-frame GPU pipeline (which replaced the per-frame
+    // glFinish and only changes WHEN a frame is returned, not its orientation),
+    // and the handoff downstream.
+    private val output = EffectOutput(TAG)
 
     override fun process(
         frame: VideoFrame,
@@ -161,8 +156,7 @@ private class TransformProcessor(
 
         GlDebug.check("transform entry")
         val saved = Egl.save()
-        var outputTextureId = 0
-        var outputFboHandle = 0
+        var outputTarget: Fbo? = null
         return try {
             ensurePrograms()
             ensureIntermediates(width, height)
@@ -198,15 +192,13 @@ private class TransformProcessor(
                 GlDebug.check("transform 2D->2D")
             }
 
-            // ===== Pass 2: geometric reorientation into a fresh output texture =====
+            // ===== Pass 2: geometric reorientation into this frame's output target =====
             // Output FBO is sized for the (possibly swapped) output dims. The
             // uUvTransform mat2 reads the square [0,1] original UV back through the
             // op; rotations map the unit square onto itself, so swapping the FBO's
             // physical dims yields the rotated image with no UV clamping.
-            val outputFbo = Fbo(outWidth, outHeight)
-            FrameLedger.onCreated()
-            outputTextureId = outputFbo.texture
-            outputFboHandle = outputFbo.framebuffer
+            val outputFbo = output.target(outWidth, outHeight)
+            outputTarget = outputFbo
 
             outputFbo.bind()
             transform.use()
@@ -219,78 +211,17 @@ private class TransformProcessor(
             GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4)
             GlDebug.check("transform reorient pass")
 
-            // Detach the texture from the FBO and free the FBO; the texture lives
-            // with the VideoFrame and is deleted in the release callback.
-            GLES30.glFramebufferTexture2D(
-                GLES30.GL_FRAMEBUFFER,
-                GLES30.GL_COLOR_ATTACHMENT0,
-                GLES30.GL_TEXTURE_2D,
-                0,
-                0,
-            )
+            // Unbind; the target keeps its framebuffer for reuse (OutputTargets).
             GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, 0)
-            GLES30.glDeleteFramebuffers(1, intArrayOf(outputFboHandle), 0)
-            outputFboHandle = 0
             GlDebug.check("transform output cleanup")
 
             // R3: fence this frame and hand the previous GPU-complete frame off. The
-            // (possibly swapped) output dims travel with the frame, so the previous
-            // frame's own dims/rotation are wrapped unchanged; orientation behavior
-            // is untouched, only the return is deferred one frame.
-            val ready =
-                pipeline.enqueue(
-                    outputTextureId,
-                    outWidth,
-                    outHeight,
-                    // Pixels are already display-upright after ingest; emit rotation 0.
-                    0,
-                    frame.timestampNs,
-                    EffectTuning.debugTiming,
-                    TAG,
-                )
-            outputTextureId = 0
-            ready ?: return null
-
-            val yc =
-                yuvConverter ?: run {
-                    val c = YuvConverter()
-                    yuvConverter = c
-                    c
-                }
-
-            val readyTextureId = ready.textureId
-            val homeContext = FrameLedger.currentContext()
-            val outputBuffer =
-                TextureBufferImpl(
-                    ready.width,
-                    ready.height,
-                    TextureBufferType.RGB,
-                    readyTextureId,
-                    Matrix(),
-                    textureHelper.handler,
-                    yc,
-                    Runnable {
-                        FrameLedger.onRelease(TAG, homeContext)
-                        GLES30.glDeleteTextures(1, intArrayOf(readyTextureId), 0)
-                    },
-                )
-
-            VideoFrame(outputBuffer, ready.rotation, ready.timestampNs)
+            // (possibly swapped) output dims travel with the target, so orientation
+            // behavior is untouched; only the return is deferred one frame.
+            outputTarget = null
+            output.handoff(outputFbo, frame.timestampNs, textureHelper)
         } catch (t: Throwable) {
-            if (outputTextureId != 0) {
-                try {
-                    GLES30.glDeleteTextures(1, intArrayOf(outputTextureId), 0)
-                } catch (delErr: Throwable) {
-                    Log.w(TAG, "failed to free orphan texture $outputTextureId", delErr)
-                }
-            }
-            if (outputFboHandle != 0) {
-                try {
-                    GLES30.glDeleteFramebuffers(1, intArrayOf(outputFboHandle), 0)
-                } catch (delErr: Throwable) {
-                    Log.w(TAG, "failed to free orphan FBO $outputFboHandle", delErr)
-                }
-            }
+            outputTarget?.let(output::discard)
             throw t
         } finally {
             Egl.restore(saved)

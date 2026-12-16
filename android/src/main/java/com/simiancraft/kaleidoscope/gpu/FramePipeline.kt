@@ -9,9 +9,9 @@
 //
 // THE FIX:
 // Defer the handoff by exactly one frame. Each process() call:
-//   1. Renders frame N into a fresh output texture (caller's job).
-//   2. Hands that texture + a GL fence to enqueue().
-//   3. enqueue() returns frame N-1's texture, whose fence it first waits on.
+//   1. Renders frame N into an output target (caller's job; see OutputTargets).
+//   2. Hands that target + a GL fence to enqueue().
+//   3. enqueue() returns frame N-1's target, whose fence it first waits on.
 //      Because frame N-1's GPU work had a whole frame interval to finish, the
 //      wait is almost always a no-op (GL_ALREADY_SIGNALED); the capture thread
 //      no longer blocks on the just-submitted frame's GPU work.
@@ -23,10 +23,10 @@
 //
 // FENCE LIFECYCLE:
 // One fence per in-flight frame. At steady state the pipeline holds exactly
-// one PendingFrame (one texture, one fence). enqueue() waits on and deletes
-// the predecessor's fence, then stores the successor's. dispose() drains the
-// last pending frame (deleting its texture + fence) for processors that ever
-// get a teardown hook.
+// one PendingFrame (one target, one fence). enqueue() waits on and deletes
+// the predecessor's fence, then stores the successor's. drain() deletes the
+// last pending frame's fence and returns its target to the caller, which owns
+// the target's lifetime (EffectOutput recycles it).
 //
 // glFenceSync / glClientWaitSync / glDeleteSync and the GL_SYNC_* /
 // GL_ALREADY_SIGNALED / GL_CONDITION_SATISFIED constants are all core GLES 3.0
@@ -39,14 +39,11 @@ import android.util.Log
 
 internal class FramePipeline {
     /**
-     * A rendered-but-not-yet-handed-off output texture and the fence that
-     * signals when its GPU work has completed. The caller has already detached
-     * and freed the FBO; only the color texture survives here.
+     * A rendered-but-not-yet-handed-off output target and the fence that
+     * signals when its GPU work has completed.
      */
     private class PendingFrame(
-        val textureId: Int,
-        val width: Int,
-        val height: Int,
+        val target: Fbo,
         val rotation: Int,
         val timestampNs: Long,
         val fence: Long,
@@ -61,19 +58,17 @@ internal class FramePipeline {
 
     /**
      * Insert a sync fence into the GL command stream right after the caller's
-     * final draw, then enqueue the freshly rendered texture and return the
-     * PREVIOUS frame's texture (now GPU-complete) for handoff downstream.
+     * final draw, then enqueue the freshly rendered target and return the
+     * PREVIOUS frame's target (now GPU-complete) for handoff downstream.
      *
-     * Must be called on the GL thread after the output FBO has been detached
-     * and deleted (so only `textureId` remains live).
+     * Must be called on the GL thread after the caller's last draw into
+     * [target], with the framebuffer unbound.
      *
      * @return a [Ready] describing the previous frame to wrap in a
      *   TextureBufferImpl, or null on the first frame (caller forwards original).
      */
     fun enqueue(
-        textureId: Int,
-        width: Int,
-        height: Int,
+        target: Fbo,
         rotation: Int,
         timestampNs: Long,
         debugTiming: Boolean = false,
@@ -87,7 +82,7 @@ internal class FramePipeline {
 
         val submitNanos = if (debugTiming) System.nanoTime() else 0L
         val prev = pending
-        pending = PendingFrame(textureId, width, height, rotation, timestampNs, fence, submitNanos)
+        pending = PendingFrame(target, rotation, timestampNs, fence, submitNanos)
 
         if (prev == null) return null
 
@@ -119,30 +114,23 @@ internal class FramePipeline {
             Log.d(PERF_TAG, "$timingLabel gpu submit->complete ~%.2f ms (nanoTime fallback)".format(elapsedMs))
         }
 
-        return Ready(prev.textureId, prev.width, prev.height, prev.rotation, prev.timestampNs)
+        return Ready(prev.target, prev.rotation, prev.timestampNs)
     }
 
     /**
-     * Free the last un-handed-off frame's texture and fence. Call on the GL
-     * thread from a processor teardown path. (No VideoFrameProcessor teardown
-     * hook exists today, mirroring Mask.release; provided for correctness.)
+     * Drop the un-handed-off frame: delete its fence and return its target to
+     * the caller (null if nothing is pending). GL thread.
      */
-    fun dispose() {
-        val p = pending ?: return
+    fun drain(): Fbo? {
+        val p = pending ?: return null
         pending = null
-        try {
-            GLES30.glDeleteSync(p.fence)
-            GLES30.glDeleteTextures(1, intArrayOf(p.textureId), 0)
-        } catch (t: Throwable) {
-            Log.w(TAG, "dispose encountered an error; resources may leak", t)
-        }
+        GLES30.glDeleteSync(p.fence)
+        return p.target
     }
 
-    /** The previous frame's texture + metadata, ready to wrap downstream. */
+    /** The previous frame's target + metadata, ready to wrap downstream. */
     class Ready(
-        val textureId: Int,
-        val width: Int,
-        val height: Int,
+        val target: Fbo,
         val rotation: Int,
         val timestampNs: Long,
     )

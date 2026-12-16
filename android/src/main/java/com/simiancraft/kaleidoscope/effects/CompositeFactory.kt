@@ -22,8 +22,9 @@
 //      then a masked-composite pass multiplies it by the mask alpha. The base
 //      layer draws opaque (blend off); later layers use premultiplied "over"
 //      (normal) or additive, per the layer's blend.
-//   4. Detach + free the output FBO; fence the texture through FramePipeline and
-//      hand the previous GPU-complete frame downstream.
+//   4. Hand the output target to EffectOutput, which fences it through the
+//      one-frame FramePipeline and returns the previous GPU-complete frame; the
+//      frame's release posts its target home to this GL thread for reuse.
 //
 // This is the one art compositor (registered "composite"); blur, background
 // images, and generative shaders are all layers here, folding the former
@@ -46,10 +47,9 @@ import com.oney.WebRTCModule.videoEffects.VideoFrameProcessorFactoryInterface
 import com.simiancraft.kaleidoscope.CompositeLayer
 import com.simiancraft.kaleidoscope.CompositeLayers
 import com.simiancraft.kaleidoscope.EffectTuning
+import com.simiancraft.kaleidoscope.gpu.EffectOutput
 import com.simiancraft.kaleidoscope.gpu.Egl
 import com.simiancraft.kaleidoscope.gpu.Fbo
-import com.simiancraft.kaleidoscope.gpu.FrameLedger
-import com.simiancraft.kaleidoscope.gpu.FramePipeline
 import com.simiancraft.kaleidoscope.gpu.GlDebug
 import com.simiancraft.kaleidoscope.gpu.GlProgram
 import com.simiancraft.kaleidoscope.gpu.Ingest
@@ -58,10 +58,8 @@ import com.simiancraft.kaleidoscope.segmentation.Mask
 import com.simiancraft.kaleidoscope.segmentation.MaskTuning
 import com.simiancraft.kaleidoscope.webrtc.SurfaceTextureHelper
 import com.simiancraft.kaleidoscope.webrtc.TextureBuffer
-import com.simiancraft.kaleidoscope.webrtc.TextureBufferImpl
 import com.simiancraft.kaleidoscope.webrtc.TextureBufferType
 import com.simiancraft.kaleidoscope.webrtc.VideoFrame
-import com.simiancraft.kaleidoscope.webrtc.YuvConverter
 
 /**
  * @param context held for Mask (segmentation) and to read bundled image assets.
@@ -107,8 +105,7 @@ private class CompositeProcessor(
     private val missingImages = HashSet<String>() // ids whose asset load failed (don't retry per frame)
 
     private val mask = Mask(context)
-    private var yuvConverter: YuvConverter? = null
-    private val pipeline = FramePipeline()
+    private val output = EffectOutput(TAG)
 
     private var startNanos: Long = 0L
 
@@ -174,8 +171,7 @@ private class CompositeProcessor(
 
         GlDebug.check("composite entry")
         val saved = Egl.save()
-        var outputTextureId = 0
-        var outputFboHandle = 0
+        var outputTarget: Fbo? = null
         return try {
             ensureCorePrograms()
             ensureIntermediates(width, height)
@@ -206,11 +202,9 @@ private class CompositeProcessor(
                 // frame (the rest of the composite still composites).
             }
 
-            // ===== Composite all layers into a fresh output texture =====
-            val outputFbo = Fbo(width, height)
-            FrameLedger.onCreated()
-            outputTextureId = outputFbo.texture
-            outputFboHandle = outputFbo.framebuffer
+            // ===== Composite all layers into this frame's output target =====
+            val outputFbo = output.target(width, height)
+            outputTarget = outputFbo
 
             outputFbo.bind()
             // Clear to opaque black so a non-covering base or a fully-transparent
@@ -240,74 +234,16 @@ private class CompositeProcessor(
             }
             GlDebug.check("composite layers")
 
-            // Detach + free the output FBO; the texture survives with the VideoFrame.
-            GLES30.glFramebufferTexture2D(
-                GLES30.GL_FRAMEBUFFER,
-                GLES30.GL_COLOR_ATTACHMENT0,
-                GLES30.GL_TEXTURE_2D,
-                0,
-                0,
-            )
+            // Unbind; the target keeps its framebuffer for reuse (OutputTargets).
             GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, 0)
-            GLES30.glDeleteFramebuffers(1, intArrayOf(outputFboHandle), 0)
-            outputFboHandle = 0
             // Leave blend disabled so we hand GL state back near the save() baseline.
             GLES30.glDisable(GLES30.GL_BLEND)
             GlDebug.check("composite output cleanup")
 
-            val ready =
-                pipeline.enqueue(
-                    outputTextureId,
-                    width,
-                    height,
-                    0,
-                    frame.timestampNs,
-                    EffectTuning.debugTiming,
-                    TAG,
-                )
-            outputTextureId = 0
-            ready ?: return null
-
-            val yc =
-                yuvConverter ?: run {
-                    val c = YuvConverter()
-                    yuvConverter = c
-                    c
-                }
-
-            val readyTextureId = ready.textureId
-            val homeContext = FrameLedger.currentContext()
-            val outputBuffer =
-                TextureBufferImpl(
-                    ready.width,
-                    ready.height,
-                    TextureBufferType.RGB,
-                    readyTextureId,
-                    Matrix(),
-                    textureHelper.handler,
-                    yc,
-                    Runnable {
-                        FrameLedger.onRelease(TAG, homeContext)
-                        GLES30.glDeleteTextures(1, intArrayOf(readyTextureId), 0)
-                    },
-                )
-
-            VideoFrame(outputBuffer, ready.rotation, ready.timestampNs)
+            outputTarget = null
+            output.handoff(outputFbo, frame.timestampNs, textureHelper)
         } catch (t: Throwable) {
-            if (outputTextureId != 0) {
-                try {
-                    GLES30.glDeleteTextures(1, intArrayOf(outputTextureId), 0)
-                } catch (delErr: Throwable) {
-                    Log.w(TAG, "failed to free orphan texture $outputTextureId", delErr)
-                }
-            }
-            if (outputFboHandle != 0) {
-                try {
-                    GLES30.glDeleteFramebuffers(1, intArrayOf(outputFboHandle), 0)
-                } catch (delErr: Throwable) {
-                    Log.w(TAG, "failed to free orphan FBO $outputFboHandle", delErr)
-                }
-            }
+            outputTarget?.let(output::discard)
             throw t
         } finally {
             Egl.restore(saved)
