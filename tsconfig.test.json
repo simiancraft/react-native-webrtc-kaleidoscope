@@ -4,6 +4,14 @@
     "noEmit": true,
     "rootDir": "."
   },
-  "include": ["src/**/*", "web-driver/**/*", "plugin/test/**/*", "test/**/*"],
+  "include": [
+    "src/**/*",
+    "web-driver/**/*",
+    "plugin/test/**/*",
+    "test/**/*",
+    "scripts/shader-contracts.ts",
+    "scripts/shader-contracts.test.ts",
+    "scripts/check-shader-contracts.ts"
+  ],
   "exclude": ["node_modules", "dist"]
 }
