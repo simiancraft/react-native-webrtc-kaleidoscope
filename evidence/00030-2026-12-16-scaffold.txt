@@ -1,4 +1,4 @@
-# A new shader folder holding only ripple-demo.frag:
+# At b0a2070. A new shader folder holding only ripple-demo.frag:
 #   3:uniform float uTime;
 #   4:uniform vec2 uResolution;
 #   5:uniform vec3 uTint;
@@ -10,10 +10,10 @@ exit 0
 
 $ cat catalog/shaders/ripple-demo/ripple-demo.ts
 // ripple-demo layer-shader contract: typed uniforms + control descriptor.
-// Scaffolded from ripple-demo.frag by `bun run scaffold:shader-contract ripple-demo`. The
-// names and types match the shader's uniforms; replace each default, range, and
-// doc with real values. `bun run check:shader-contracts` keeps names and types
-// in step with ripple-demo.frag from here on.
+// Scaffolded from ripple-demo.frag by `bun run scaffold:shader-contract ripple-demo`.
+// The names and types match the shader's uniforms; replace each default, range,
+// and doc with real values. `bun run check:shader-contracts` keeps names and
+// types in step with ripple-demo.frag from here on.
 import type { RGB } from '../../../src/lib/primitives.types';
 import type { UniformControl } from '../_shared/types';
 
@@ -56,4 +56,9 @@ Shader contracts match their GLSL uniforms (17 shaders)
 exit 0
 $ bun run scaffold:shader-contract ripple-demo   # again
 catalog/shaders/ripple-demo/ripple-demo.ts already exists; not overwriting it
+exit 1
+
+# A uniform no contract kind binds:
+$ bun run scaffold:shader-contract ripple-demo
+ripple-demo.frag:3: uniform uCount is int, which no contract kind binds; declare it float, vec3, or vec2[N]
 exit 1

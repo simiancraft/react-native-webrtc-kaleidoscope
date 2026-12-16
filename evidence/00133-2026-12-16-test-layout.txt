@@ -1,4 +1,4 @@
-# Test files at fcced69 (git ls-files), sorted
+# Test files at b0a2070 (git ls-files), sorted
 cli/init.test.ts
 cli/preset-book-template.test.ts
 cli/run.test.ts
@@ -22,24 +22,13 @@ web-driver/test/tuning.test.ts
 test/browser-field-targets.test.ts
 test/registry-parity.test.ts
 
-# bun run check at fcced69 (summary lines)
-$ bun run lint:fix && bun run typecheck && bun run typecheck:test && bun run typecheck:demo && bun run check:react-compiler && bun run check:assets && bun run check:plugin && bun run build && (cd demo && bun run build) && bun run test && bun run check:knip && bun run check:package && bun run check:kotlin && bun run check:swift
-$ biome check --write
-Checked 266 files in 95ms. No fixes applied.
-$ tsc --noEmit
-$ tsc --noEmit --project tsconfig.test.json
-$ bun install --cwd tools/lint --frozen-lockfile --silent && eslint src/components 'catalog/composites/**/*.controls.tsx' 'catalog/shaders/**/*.form.tsx'
-$ bun run scripts/check-book-assets.ts
-$ bun run scripts/build-plugin.ts
-$ bun run clean && tsc -p tsconfig.build.json && bun run copy:assets
-$ rm -rf dist
-$ bun run scripts/copy-assets.ts
-$ expo export -p web
-$ bun test
- 197 pass
+# bun test --coverage at b0a2070 (coverageThreshold = 1.0 in bunfig.toml)
+All files                                                                              |  100.00 |  100.00 |
+ 198 pass
  0 fail
-Ran 197 tests across 18 files. [119.00ms]
-$ knip
-$ publint --strict
-$ bun run scripts/ktlint.ts
-$ bun run scripts/swift.ts
+Ran 198 tests across 18 files. [118.00ms]
+
+# bun run check at b0a2070 (the full local gate: lint, typechecks, react-compiler, assets, plugin drift, build, demo build, tests, knip, package, kotlin, swift)
+exit 0
+ 198 pass
+ 0 fail
