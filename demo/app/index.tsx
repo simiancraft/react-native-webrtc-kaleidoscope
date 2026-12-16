@@ -123,6 +123,7 @@ export default function DemoScreen() {
   const [rotate, setRotate] = useState(0);
   const [displayTrack, setDisplayTrack] = useState<MediaStreamTrack | null>(null);
   const [callOn, setCallOn] = useState(false);
+  const [facing, setFacing] = useState<'user' | 'environment'>('user');
   const [controls, setControls] = useState<KaleidoscopeBinding<typeof presets> | null>(null);
   // Deep link: resolve the URL params to a preset id once at mount (null = no
   // params; on native there is no URL, so always null). Applied after hydration.
@@ -232,6 +233,26 @@ export default function DemoScreen() {
                 {callOn ? 'End loopback call' : 'Start loopback call'}
               </Text>
             </Pressable>
+            {Platform.OS !== 'web' && (
+              <Pressable
+                testID="demo-switch-camera"
+                accessibilityRole="button"
+                disabled={disabled}
+                onPress={() => {
+                  // Same track, other camera: the bound effects stay on the track.
+                  const next = facing === 'user' ? 'environment' : 'user';
+                  sourceTrack?.applyConstraints({ facingMode: next }).then(
+                    () => setFacing(next),
+                    (err: unknown) => console.warn('kaleidoscope demo: camera switch failed', err),
+                  );
+                }}
+                style={styles.resetBtn}
+              >
+                <Text style={styles.resetText}>
+                  {facing === 'user' ? 'Use back camera' : 'Use front camera'}
+                </Text>
+              </Pressable>
+            )}
             <Text testID="demo-loopback-status" style={styles.statusLine}>
               {callStatusLine(call)}
             </Text>
