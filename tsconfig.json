@@ -30,7 +30,8 @@
     "catalog/shaders/**/*.ts",
     "catalog/images/**/*.ts",
     "catalog/composites/**/*.ts",
-    "catalog/composites/**/*.tsx"
+    "catalog/composites/**/*.tsx",
+    "cli/**/*.ts"
   ],
   "exclude": [
     "node_modules",

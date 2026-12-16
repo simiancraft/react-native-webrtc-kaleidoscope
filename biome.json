@@ -19,6 +19,7 @@
       "plugin/src/**",
       "plugin/test/**",
       "plugin/build/**",
+      "cli/**",
       "web-driver/**",
       "*.ts",
       "*.json",

@@ -31,6 +31,9 @@
   "main": "./src/index.ts",
   "react-native": "./src/index.ts",
   "types": "./dist/src/index.d.ts",
+  "bin": {
+    "react-native-webrtc-kaleidoscope": "dist/cli/index.js"
+  },
   "browser": {
     "./dist/src/components/preset-book-menu/resolve-image-uri.js": "./dist/src/components/preset-book-menu/resolve-image-uri.web.js"
   },

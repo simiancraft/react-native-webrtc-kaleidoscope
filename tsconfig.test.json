@@ -8,6 +8,7 @@
     "src/**/*",
     "web-driver/**/*",
     "plugin/test/**/*",
+    "cli/**/*",
     "test/**/*",
     "scripts/shader-contracts.ts",
     "scripts/shader-contracts.test.ts",
