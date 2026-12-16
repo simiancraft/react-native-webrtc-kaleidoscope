@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.14/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -23,14 +23,30 @@
       "web-driver/**",
       "*.ts",
       "*.json",
+      "*.jsonc",
       "!web-driver/shaders.generated.ts"
     ]
   },
   "overrides": [
     {
       "includes": ["plugin/build/**"],
-      "linter": { "enabled": false },
-      "assist": { "enabled": false }
+      "linter": {
+        "enabled": false
+      },
+      "assist": {
+        "enabled": false
+      }
+    },
+    {
+      // Web-only files render DOM elements (<a>, <span>), where raw text is valid.
+      "includes": ["**/*.web.tsx"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noReactNativeRawText": "off"
+          }
+        }
+      }
     }
   ],
   "formatter": {
@@ -42,7 +58,16 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "preset": "recommended",
+      "correctness": {
+        // Button and Readout wrap their children in <Text>, so raw text inside them is valid.
+        "noReactNativeRawText": {
+          "level": "error",
+          "options": {
+            "skip": ["Button", "Readout"]
+          }
+        }
+      }
     }
   },
   "javascript": {

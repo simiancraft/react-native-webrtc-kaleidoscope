@@ -124,7 +124,7 @@ export const applyVideoEffectsDisposable = (
   track: MediaStreamTrack,
   effects: ReadonlyArray<EffectInput>,
 ): DisposablePipeline => {
-  if (!track || track.kind !== 'video') {
+  if (track?.kind !== 'video') {
     throw new Error('kaleidoscope: applyVideoEffects requires a video MediaStreamTrack');
   }
   if (effects.length === 0) {

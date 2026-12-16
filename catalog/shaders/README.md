@@ -91,10 +91,10 @@ plasma: uniform uSpeed: declared in the shader but missing from the contract (pl
 
 How the contract maps to GLSL:
 
-| Contract | GLSL |
-|----------|------|
-| `kind: 'float'`, `kind: 'switch'`, `number` | `float` |
-| `kind: 'color'`, `RGB` | `vec3` |
+| Contract                                                | GLSL                                                            |
+| ------------------------------------------------------- | --------------------------------------------------------------- |
+| `kind: 'float'`, `kind: 'switch'`, `number`             | `float`                                                         |
+| `kind: 'color'`, `RGB`                                  | `vec3`                                                          |
 | `kind: 'polygon'` with `points: N`, `readonly number[]` | `vec2[N]` (the type cannot carry `N`, so it accepts any length) |
 
 Every host uploads a scalar as a 32-bit float (`glUniform1f` on web and Android,
@@ -132,7 +132,7 @@ controls form renders it with one line:
 import { CompositeLayerControlPanel } from 'react-native-webrtc-kaleidoscope/preset-control-panel';
 import { CLOUDS_CONTROLS } from 'react-native-webrtc-kaleidoscope/composites/clouds';
 // inside a ControlForm + ControlSection for the layer:
-<CompositeLayerControlPanel controls={CLOUDS_CONTROLS} />
+<CompositeLayerControlPanel controls={CLOUDS_CONTROLS} />;
 ```
 
 `CompositeLayerControlPanel` maps each descriptor entry to a themed `Slider` (float) or
@@ -180,33 +180,33 @@ resolution and does **not** transfer to a phone. Rank and budget by the ratio.
 
 **Rubric** (multiples of plasma, the floor):
 
-| Tier | x plasma | Read it as |
-|------|---------:|------------|
-| CHEAP | < 5x | ship anywhere, including low-end mobile |
-| MODERATE | 5–25x | fine on most devices; one at a time on weak GPUs |
-| HEAVY | 25–100x | desktop / strong mobile; gate behind a capability check |
-| VERY-HEAVY | > 100x | desktop-class only, or accept a low frame rate |
+| Tier       | x plasma | Read it as                                              |
+| ---------- | -------: | ------------------------------------------------------- |
+| CHEAP      |     < 5x | ship anywhere, including low-end mobile                 |
+| MODERATE   |    5–25x | fine on most devices; one at a time on weak GPUs        |
+| HEAVY      |  25–100x | desktop / strong mobile; gate behind a capability check |
+| VERY-HEAVY |   > 100x | desktop-class only, or accept a low frame rate          |
 
 **Ranking** (shader:view GPU-time meter, 1920x1080, Intel UHD 770, each at its
 `.ts` default uniforms, 2026-06-14; plasma anchor held ~0.29 ms across all runs):
 
-| Shader | ms/draw | x plasma | Tier |
-|--------|--------:|---------:|------|
-| light-beams-and-motes | 142 | ~490x | VERY-HEAVY |
-| clouds | 70 | ~240x | VERY-HEAVY |
-| fireflies | 18 | ~61x | HEAVY |
-| nebula | 15 | ~51x | HEAVY |
-| corporate-blobs | 12 | ~42x | HEAVY |
-| simianlights | 11 | ~39x | HEAVY |
-| data-mesh | 6.4 | ~22x | MODERATE |
-| aurora-silk | 1.9 | ~6.5x | MODERATE |
-| neo-memphis | 1.0 | ~3.4x | CHEAP |
-| kaleidoscope | 0.96 | ~3.3x | CHEAP |
-| anamorphic-lensflare | 0.91 | ~3.1x | CHEAP |
-| godrays | 0.68 | ~2.4x | CHEAP |
-| outrun-grid | 0.53 | ~1.8x | CHEAP |
-| halftone-waves | 0.45 | ~1.6x | CHEAP |
-| plasma | 0.35 | 1x | CHEAP |
+| Shader                | ms/draw | x plasma | Tier       |
+| --------------------- | ------: | -------: | ---------- |
+| light-beams-and-motes |     142 |    ~490x | VERY-HEAVY |
+| clouds                |      70 |    ~240x | VERY-HEAVY |
+| fireflies             |      18 |     ~61x | HEAVY      |
+| nebula                |      15 |     ~51x | HEAVY      |
+| corporate-blobs       |      12 |     ~42x | HEAVY      |
+| simianlights          |      11 |     ~39x | HEAVY      |
+| data-mesh             |     6.4 |     ~22x | MODERATE   |
+| aurora-silk           |     1.9 |    ~6.5x | MODERATE   |
+| neo-memphis           |     1.0 |    ~3.4x | CHEAP      |
+| kaleidoscope          |    0.96 |    ~3.3x | CHEAP      |
+| anamorphic-lensflare  |    0.91 |    ~3.1x | CHEAP      |
+| godrays               |    0.68 |    ~2.4x | CHEAP      |
+| outrun-grid           |    0.53 |    ~1.8x | CHEAP      |
+| halftone-waves        |    0.45 |    ~1.6x | CHEAP      |
+| plasma                |    0.35 |       1x | CHEAP      |
 
 **Caveats.** The meter runs each `.frag` at full meter resolution; at runtime,
 effects render at the resolution tier (much lower) and some run reduced-resolution
