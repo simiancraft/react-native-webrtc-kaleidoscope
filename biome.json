@@ -17,6 +17,7 @@
       "demo/src/**",
       "app.plugin.js",
       "plugin/src/**",
+      "plugin/test/**",
       "plugin/build/**",
       "web-driver/**",
       "*.ts",
