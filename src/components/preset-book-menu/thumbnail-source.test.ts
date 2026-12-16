@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { thumbnailSource } from '../src/components/preset-book-menu/thumbnail-source';
+import { thumbnailSource } from './thumbnail-source';
 
 describe('thumbnailSource', () => {
   test('passes a URL or preset-name string through', () => {

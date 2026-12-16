@@ -14,7 +14,7 @@ mock.module('react-native', () => ({
   StyleSheet: { create: <T,>(styles: T): T => styles },
 }));
 
-const { PresetTile } = await import('../src/components/preset-tile');
+const { PresetTile } = await import('./index');
 
 type AnyProps = Record<string, unknown>;
 type PressState = { pressed: boolean; hovered?: boolean };
