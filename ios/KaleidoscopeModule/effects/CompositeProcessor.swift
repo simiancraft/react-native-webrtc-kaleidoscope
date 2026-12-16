@@ -816,12 +816,9 @@ public final class CompositeProcessor: NSObject, VideoFrameProcessorDelegate {
         for (name, values) in layer.uniforms {
             if CompositeProcessor.builtinNames.contains(name) { continue }
             guard let index = indices[name] else { continue }
-            switch values.count {
-            case 1, 2, 4:
-                bindings.append((index: index, value: values))
-            case 3:
-                bindings.append((index: index, value: [values[0], values[1], values[2], 0]))
-            default:
+            if let value = CompositeLayer.metalUniformValue(values) {
+                bindings.append((index: index, value: value))
+            } else {
                 os_log("composite layer %{public}@ uniform %{public}@ has unsupported length %d; skipping",
                        log: CompositeProcessor.log, type: .info, layer.shader, name, values.count)
             }

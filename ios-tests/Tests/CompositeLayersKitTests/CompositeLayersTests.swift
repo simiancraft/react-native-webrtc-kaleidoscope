@@ -136,6 +136,28 @@ final class CompositeLayersTests: XCTestCase {
   }
 
   // clear() drops the active composite (a non-composite effect taking over).
+  // Binding lengths, the same rule as CompositeFactory's uniform switch on Android.
+  func testMetalUniformValuePassesScalarsAndVectorsThrough() {
+    XCTAssertEqual(CompositeLayer.metalUniformValue([1]), [1])
+    XCTAssertEqual(CompositeLayer.metalUniformValue([1, 2]), [1, 2])
+    XCTAssertEqual(CompositeLayer.metalUniformValue([1, 2, 3, 4]), [1, 2, 3, 4])
+  }
+
+  func testMetalUniformValuePadsFloat3To16Bytes() {
+    XCTAssertEqual(CompositeLayer.metalUniformValue([0.1, 0.2, 0.3]), [0.1, 0.2, 0.3, 0])
+  }
+
+  func testMetalUniformValueBindsAVec2ArrayFlat() {
+    // light-beams-and-motes' uBeam1Poly: four corners, spvUnsafeArray<float2, 4>.
+    let poly: [Float] = [-0.2, 1.05, -0.04, 0.96, -0.14, -0.19, 1.2, 0.03]
+    XCTAssertEqual(CompositeLayer.metalUniformValue(poly), poly)
+  }
+
+  func testMetalUniformValueRejectsUnsupportedLengths() {
+    XCTAssertNil(CompositeLayer.metalUniformValue([]))
+    XCTAssertNil(CompositeLayer.metalUniformValue([1, 2, 3, 4, 5]))
+  }
+
   func testClearEmptiesStack() {
     CompositeLayers.set(#"[{"shader":"direct","target":"subject"}]"#)
     CompositeLayers.clear()

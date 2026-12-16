@@ -30,6 +30,26 @@ struct CompositeLayer {
     let blend: String? // "normal" | "additive" | nil (base = opaque)
     let source: String? // image id for an `image` layer; nil otherwise
     let uniforms: [String: [Float]] // generative-layer uniforms, by name
+
+    /// The floats to hand `setFragmentBytes` for one uniform's value, or nil when its
+    /// length has no binding. spirv-cross declares each uniform as a `constant T&`
+    /// argument: a scalar, `float2`, and `float4` take their floats as-is; a `float3`
+    /// occupies 16 bytes, so it gains one pad float; a `vec2` array is a
+    /// `spvUnsafeArray<float2, N>` with an 8-byte stride, so a flat `[x0, y0, ...]`
+    /// of even length binds as-is. The same lengths bind on Android
+    /// (CompositeFactory's uniform switch: an even length over 4 is a `vec2` array).
+    static func metalUniformValue(_ values: [Float]) -> [Float]? {
+        switch values.count {
+        case 1, 2, 4:
+            values
+        case 3:
+            values + [0]
+        case let count where count > 4 && count.isMultiple(of: 2):
+            values
+        default:
+            nil
+        }
+    }
 }
 
 enum CompositeLayers {
