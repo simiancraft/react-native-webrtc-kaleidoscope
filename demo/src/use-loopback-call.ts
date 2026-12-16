@@ -12,25 +12,9 @@ import { useEffect, useState } from 'react';
 import {
   MediaStream,
   type MediaStreamTrack as RNWebRTCMediaStreamTrack,
-  type RTCIceCandidate,
   RTCPeerConnection,
 } from 'react-native-webrtc';
 import type { LoopbackCall } from './use-loopback-call.types';
-
-// react-native-webrtc's RTCPeerConnection extends an event-target shim whose
-// types it does not ship, so addEventListener is invisible to the compiler.
-// This is the subset the hook listens to.
-type PeerEvents = {
-  addEventListener(
-    type: 'icecandidate',
-    listener: (event: { candidate: RTCIceCandidate | null }) => void,
-  ): void;
-  addEventListener(
-    type: 'track',
-    listener: (event: { track: RNWebRTCMediaStreamTrack }) => void,
-  ): void;
-};
-const events = (pc: RTCPeerConnection): PeerEvents => pc as unknown as PeerEvents;
 
 export const useLoopbackCall = (track: MediaStreamTrack | null, enabled: boolean): LoopbackCall => {
   const [call, setCall] = useState<LoopbackCall>({ status: 'off' });
@@ -45,15 +29,16 @@ export const useLoopbackCall = (track: MediaStreamTrack | null, enabled: boolean
     const callee = new RTCPeerConnection({ iceServers: [] });
     setCall({ status: 'connecting' });
 
-    events(caller).addEventListener('icecandidate', (event) => {
+    caller.addEventListener('icecandidate', (event) => {
       if (event.candidate) void callee.addIceCandidate(event.candidate);
     });
-    events(callee).addEventListener('icecandidate', (event) => {
+    callee.addEventListener('icecandidate', (event) => {
       if (event.candidate) void caller.addIceCandidate(event.candidate);
     });
-    events(callee).addEventListener('track', (event) => {
-      if (closed || event.track.kind !== 'video') return;
-      setCall({ status: 'connected', received: event.track as unknown as MediaStreamTrack });
+    callee.addEventListener('track', (event) => {
+      const received = event.track;
+      if (closed || !received || received.kind !== 'video') return;
+      setCall({ status: 'connected', received: received as unknown as MediaStreamTrack });
     });
 
     // On native the track is a react-native-webrtc instance carried across the

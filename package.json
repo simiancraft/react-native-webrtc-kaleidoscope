@@ -656,7 +656,7 @@
     "publint": "^0.3.25",
     "react": "19.3.0",
     "react-native": "0.88.2",
-    "react-native-webrtc": "^124.0.8",
+    "react-native-webrtc": "^155.0.2",
     "semantic-release": "^25.0.9",
     "typescript": "^7.0.2"
   },
