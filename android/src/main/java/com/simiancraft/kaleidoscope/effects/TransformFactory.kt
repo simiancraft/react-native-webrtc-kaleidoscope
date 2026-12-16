@@ -41,6 +41,7 @@ import com.oney.WebRTCModule.videoEffects.VideoFrameProcessorFactoryInterface
 import com.simiancraft.kaleidoscope.EffectTuning
 import com.simiancraft.kaleidoscope.gpu.Egl
 import com.simiancraft.kaleidoscope.gpu.Fbo
+import com.simiancraft.kaleidoscope.gpu.FrameLedger
 import com.simiancraft.kaleidoscope.gpu.FramePipeline
 import com.simiancraft.kaleidoscope.gpu.GlDebug
 import com.simiancraft.kaleidoscope.gpu.GlProgram
@@ -203,6 +204,7 @@ private class TransformProcessor(
             // op; rotations map the unit square onto itself, so swapping the FBO's
             // physical dims yields the rotated image with no UV clamping.
             val outputFbo = Fbo(outWidth, outHeight)
+            FrameLedger.onCreated()
             outputTextureId = outputFbo.texture
             outputFboHandle = outputFbo.framebuffer
 
@@ -257,6 +259,7 @@ private class TransformProcessor(
                 }
 
             val readyTextureId = ready.textureId
+            val homeContext = FrameLedger.currentContext()
             val outputBuffer =
                 TextureBufferImpl(
                     ready.width,
@@ -267,6 +270,7 @@ private class TransformProcessor(
                     textureHelper.handler,
                     yc,
                     Runnable {
+                        FrameLedger.onRelease(TAG, homeContext)
                         GLES30.glDeleteTextures(1, intArrayOf(readyTextureId), 0)
                     },
                 )

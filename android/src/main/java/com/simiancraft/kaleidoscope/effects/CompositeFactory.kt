@@ -48,6 +48,7 @@ import com.simiancraft.kaleidoscope.CompositeLayers
 import com.simiancraft.kaleidoscope.EffectTuning
 import com.simiancraft.kaleidoscope.gpu.Egl
 import com.simiancraft.kaleidoscope.gpu.Fbo
+import com.simiancraft.kaleidoscope.gpu.FrameLedger
 import com.simiancraft.kaleidoscope.gpu.FramePipeline
 import com.simiancraft.kaleidoscope.gpu.GlDebug
 import com.simiancraft.kaleidoscope.gpu.GlProgram
@@ -207,6 +208,7 @@ private class CompositeProcessor(
 
             // ===== Composite all layers into a fresh output texture =====
             val outputFbo = Fbo(width, height)
+            FrameLedger.onCreated()
             outputTextureId = outputFbo.texture
             outputFboHandle = outputFbo.framebuffer
 
@@ -274,6 +276,7 @@ private class CompositeProcessor(
                 }
 
             val readyTextureId = ready.textureId
+            val homeContext = FrameLedger.currentContext()
             val outputBuffer =
                 TextureBufferImpl(
                     ready.width,
@@ -284,6 +287,7 @@ private class CompositeProcessor(
                     textureHelper.handler,
                     yc,
                     Runnable {
+                        FrameLedger.onRelease(TAG, homeContext)
                         GLES30.glDeleteTextures(1, intArrayOf(readyTextureId), 0)
                     },
                 )
