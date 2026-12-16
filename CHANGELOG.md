@@ -1,3 +1,25 @@
+# [2.9.0](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.9...v2.9.0) (2026-12-16)
+
+
+### Bug Fixes
+
+* **android:** free a replaced processor's GPU resources once its frames stop ([0e74403](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/0e74403649be5e14df9df22e8e70b26f8484dc2d))
+* **android:** release chain intermediates that older peers strand ([8a86ce5](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/8a86ce5ebd6c8cfc1ad2e49ddcbb7225772ddefc))
+* **android:** stop leaking an output texture per frame during a call ([125183a](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/125183a28b06abcf950ec824d0e05a5f2284205c)), closes [#154](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/issues/154)
+* **demo:** resolve nativewind to one copy so library className applies ([cddde23](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/cddde23ca6b086a10a0635b2dc3aa8e14a1b82fa)), closes [#130](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/issues/130)
+* **ios:** bind vec2-array uniforms in generative layers ([dfe307d](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/dfe307d30bd07664d9dcc98e507e1383146d66f6))
+
+
+### Features
+
+* **android:** support the @livekit/react-native-webrtc 150.2 processor package ([82345c5](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/82345c59d1bb27a11ea42580a88754e8bc69f453))
+* **cli:** add an init command that scaffolds the preset book ([85f0700](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/85f0700e3636bb509a269c9964d95aaaae214d56))
+* **demo:** add a camera switch control on native ([445267c](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/445267cd146462f266085d774a1ad2355f6495b6))
+* **demo:** add an in-process loopback call and a debug build switch ([70362c0](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/70362c0c4b33732c1f1c4591290b8994bd9b6f82))
+* **ios:** support the @livekit/react-native-webrtc 150.2 processor names ([a84f302](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/a84f30299d4fad8a1e6292a404ea535eaee045f5))
+* **shaders:** fail check:shaders when a contract drifts from its uniforms ([ae62a5f](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/ae62a5f135d489b0955d985bd2172f3aa472f523))
+* **shaders:** scaffold a shader's contract from its uniforms ([b0a2070](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/commit/b0a2070bb03c3847e87c335b7bf4b3cd3d696c78))
+
 ## [2.8.9](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.8...v2.8.9) (2026-12-14)
 
 ## [2.8.8](https://github.com/simiancraft/react-native-webrtc-kaleidoscope/compare/v2.8.7...v2.8.8) (2026-12-06)
