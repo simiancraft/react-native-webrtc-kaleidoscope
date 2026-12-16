@@ -99,8 +99,11 @@ CI enforces freshness with `bun run check:shaders`: it regenerates and
 the build. The transpiled `.metalsrc` is intentionally NOT diffed; spirv-cross
 emits slightly different MSL across tool versions, so diffing it across
 machines would flag false drift; the Kotlin/TS copies already catch any stale
-`.frag`. The check is CI-only, so contributors who don't touch shaders need
-not install the glslang/spirv toolchain locally.
+`.frag`. Before regenerating, it runs `check:shader-contracts`, which needs no
+toolchain and fails when a shader's TypeScript contract disagrees with the
+uniforms its `.frag` declares (see `catalog/shaders/README.md`). The check is
+CI-only, so contributors who don't touch shaders need not install the
+glslang/spirv toolchain locally.
 
 Per-platform outputs (generated from the canonical `shaders/*` files; do
 not hand-edit):

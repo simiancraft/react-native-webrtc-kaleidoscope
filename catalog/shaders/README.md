@@ -51,6 +51,9 @@ background. So your `.frag`:
      range (`min`/`max`/`step` for floats), and a `doc` string. This descriptor
      is what drives the editor (see "Controls come free" below) and documents the
      uniform for editors and LLMs.
+   - Both must list exactly the `.frag`'s authored uniforms, with matching
+     types; `bun run check:shader-contracts` fails otherwise (see "The contract
+     drift gate" below).
 3. **Register the shader** (three small edits, no native `Registration` change):
    - `src/types.ts`: add `<name>: { uniforms: Partial<ShaderUniformsMap['<name>']> }`
      to `LayerShaderOptions` (the closed catalog the `KaleidoscopeLayer` discriminant
@@ -68,6 +71,57 @@ background. So your `.frag`:
 
 A new shader is now usable as a layer in any composite (`{ id, shader: '<name>',
 uniforms }`).
+
+## The contract drift gate
+
+A contract is hand-authored, so nothing in the type system ties it to the GLSL:
+add a `uniform` to the `.frag`, forget the `.ts`, and the knob silently never
+reaches the editor. `bun run check:shader-contracts`
+(`scripts/check-shader-contracts.ts`; CI runs it first in `check:shaders`, and
+`bun test` runs it through `scripts/shader-contracts.test.ts`) closes that gap.
+For every folder here except `_shared`, it reflects each `uniform` the `.frag`
+declares and diffs it, by name and type, against both halves of `<name>.ts`:
+the `<NAME>_CONTROLS` descriptor and the `<Name>Uniforms` type. Each problem
+names the shader, the uniform, and both sides:
+
+```
+plasma: uniform uScale: type mismatch (plasma.frag: float; PlasmaUniforms: vec3 (RGB))
+plasma: uniform uSpeed: declared in the shader but missing from the contract (plasma.frag: float; PLASMA_CONTROLS: absent)
+```
+
+How the contract maps to GLSL:
+
+| Contract | GLSL |
+|----------|------|
+| `kind: 'float'`, `kind: 'switch'`, `number` | `float` |
+| `kind: 'color'`, `RGB` | `vec3` |
+| `kind: 'polygon'` with `points: N`, `readonly number[]` | `vec2[N]` (the type cannot carry `N`, so it accepts any length) |
+
+Every host uploads a scalar as a 32-bit float (`glUniform1f` on web and Android,
+float bytes via `setFragmentBytes` on iOS), so an `int` or `bool` uniform has no
+contract kind and always fails the gate; declare it `float`.
+
+Uniforms the host binds itself are not options and stay out of the contract:
+`uTime` (`float`) and `uResolution` (`vec2`) on every generative shader, and
+`uTex` and `uDir` on `blur`, whose `sigma` option the host uploads to `uSigma`.
+The gate holds these in `GENERATIVE_HOST_BINDINGS` and `HOST_BINDINGS_BY_SHADER`
+(`scripts/shader-contracts.ts`), mirrored from the three hosts; a shader the host
+drives with its own program, as it does `blur`, adds its entry there.
+
+The reflection is a plain parse of the GLSL, not SPIRV-Cross, so it needs none of
+the iOS toolchain below and sees every declared uniform rather than only the ones
+the optimizer keeps. It fails closed: a uniform block, an initializer, an array
+length it cannot resolve, or a uniform inside an `#if` is an error, not a guess.
+
+### Where ranges, defaults, and semantics live
+
+Only names and types are reflectable; ranges, defaults, labels, docs, and meaning
+("this `vec3` is a color") stay authored in the TypeScript contract. An ISF-style
+JSON block in the `.frag` was considered and not adopted: the TypeScript contract
+is type-checked and feeds the editor directly, and some contracts compute their
+entries (`light-beams-and-motes` builds its beam controls with a helper), which a
+static comment block cannot express. ISF's main benefit, metadata that cannot
+drift from the uniforms, is what this gate provides without moving the metadata.
 
 ## Controls come free
 
