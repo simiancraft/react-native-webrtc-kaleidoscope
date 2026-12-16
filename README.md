@@ -80,7 +80,7 @@ The demo book ships the gallery below; **every tile is a live link**, so click o
 
 ## Quick start
 
-Two paths to a working integration: hand it to a coding agent, or wire it yourself. Either way the shape is the same: install, add the config plugin, declare a preset book, bind a track.
+Two paths to a working integration: hand it to a coding agent, or wire it yourself (the `init` command scaffolds the middle two steps). Either way the shape is the same: install, add the config plugin, declare a preset book, bind a track.
 
 ### With an agent
 
@@ -91,6 +91,16 @@ Read https://raw.githubusercontent.com/simiancraft/react-native-webrtc-kaleidosc
 and integrate react-native-webrtc-kaleidoscope into this Expo app: add the config
 plugin, create a starter preset book, and show the PresetBookMenu over my camera track.
 ```
+
+### Scaffold with `init`
+
+With the package installed, one command writes the preset book and wires the config plugin. Run it from your project root, beside `package.json`:
+
+```sh
+npx react-native-webrtc-kaleidoscope init
+```
+
+It writes `kaleidoscope.preset-book.ts`, pre-populated with the shipped presets (blur, every packaged composite, the bundled backgrounds, and two plasma shaders); delete the entries you do not want. If your config is `app.json`, it appends `"react-native-webrtc-kaleidoscope"` to `expo.plugins`. An `app.config.ts` or `app.config.js` is code, so `init` never edits it and prints the entry for you to add instead. Re-running is safe: it never overwrites an existing preset book and never adds the plugin twice. Then run `bunx expo prebuild` and [bind a track](#manually).
 
 ### Manually
 

@@ -90,6 +90,8 @@ plugin/                      # point #4 prebuild: plugin/src/{android,ios,lib} c
 app.plugin.js                # one-line shim: module.exports = require('./plugin/build')
 app.plugin.d.ts              # ConfigPlugin type for the entry above
 expo-module.config.json      # Expo Modules autolinking config
+
+cli/                         # the package bin (`npx react-native-webrtc-kaleidoscope init`): scaffolds a consumer's preset book; compiled to dist/cli/ by `bun run build`
 ```
 
 Tests sit beside what they prove, so a test's path names the entry point it covers:
