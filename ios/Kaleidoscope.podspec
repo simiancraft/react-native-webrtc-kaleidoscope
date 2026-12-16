@@ -107,10 +107,20 @@ Pod::Spec.new do |s|
   if defined?(Pod::Config)
     livekit_fork_paths << File.expand_path('../node_modules/@livekit/react-native-webrtc', Pod::Config.instance.installation_root.to_s)
   end
-  if livekit_fork_paths.any? { |path| File.directory?(path) }
+  livekit_fork_path = livekit_fork_paths.find { |path| File.directory?(path) }
+  if livekit_fork_path
     s.dependency 'livekit-react-native-webrtc'
   else
     s.dependency 'react-native-webrtc'
+  end
+
+  # @livekit/react-native-webrtc 150.2.0 and later prefix the frame-processor
+  # Objective-C names (LKRNProcessorProvider, LKRNVideoFrameProcessorDelegate).
+  # The fork's headers say which names it ships; VideoEffects.swift aliases the
+  # prefixed ones under this condition.
+  swift_conditions = '$(inherited)'
+  if livekit_fork_path && File.exist?(File.join(livekit_fork_path, 'ios/RCTWebRTC/videoEffects/LKRNProcessorProvider.h'))
+    swift_conditions += ' KALEIDOSCOPE_LKRN_VIDEO_EFFECTS'
   end
 
   # Segmentation moved from Apple Vision to MediaPipeTasksVision (declared as a
@@ -120,5 +130,6 @@ Pod::Spec.new do |s|
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
     'SWIFT_COMPILATION_MODE' => 'wholemodule',
+    'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => swift_conditions,
   }
 end
