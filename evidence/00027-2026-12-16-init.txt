@@ -1,0 +1,62 @@
+# Scratch app with only app.json (expo.plugins: ["expo-router"]) and package.json.
+$ node <pkg>/dist/cli/index.js init   # the package bin, built from this branch
+react-native-webrtc-kaleidoscope init
+  created  kaleidoscope.preset-book.ts
+  updated  app.json (added "react-native-webrtc-kaleidoscope" to expo.plugins)
+
+Next: run `npx expo prebuild` so the native build bundles the images the book
+references, then import { presets } from './kaleidoscope.preset-book'.
+exit 0
+
+$ cat app.json
+{
+  "expo": {
+    "name": "init-demo",
+    "slug": "init-demo",
+    "plugins": [
+      "expo-router",
+      "react-native-webrtc-kaleidoscope"
+    ]
+  }
+}
+
+$ head -30 kaleidoscope.preset-book.ts
+// kaleidoscope.preset-book.ts: this app's preset book, scaffolded by
+// `npx react-native-webrtc-kaleidoscope init`. This file is yours to curate;
+// re-running init never overwrites it.
+//
+// Wire the config plugin once, then rebuild native code:
+//   app.json:          { "expo": { "plugins": ["react-native-webrtc-kaleidoscope"] } }
+//   app.config.ts/js:  export default { expo: { plugins: ['react-native-webrtc-kaleidoscope'] } };
+//   then:              npx expo prebuild
+// If your react-native-webrtc fork ships its own config plugin, list it before
+// this one. Android needs minSdkVersion 24 and iOS needs a 15.0 deployment
+// target; set both with expo-build-properties (the "Configure" section of the
+// library's llms.txt has the full entry).
+//
+// The prebuild reads this file as TEXT to decide which images ship in the
+// native bundle, so:
+//   - keep this exact name, at the project root beside package.json;
+//   - keep each image layer's `source` a single named import from
+//     'react-native-webrtc-kaleidoscope/images/<category>/<leaf>', a
+//     require('./x.webp') literal, or a const bound to one (see below); no
+//     computed sources, helper functions, or re-exports;
+//   - keep an image layer's `id` equal to its image basename;
+//   - re-run `npx expo prebuild` after adding or deleting presets.
+// To opt out of a preset, delete its entry and its now-unused import.
+
+import type { KaleidoscopePresetBook } from 'react-native-webrtc-kaleidoscope';
+// Packaged multi-layer composites. Each carries its own taxonomy and thumbnail.
+import { clouds } from 'react-native-webrtc-kaleidoscope/composites/clouds';
+import { corporateBlobs } from 'react-native-webrtc-kaleidoscope/composites/corporate-blobs';
+import { fairyCave } from 'react-native-webrtc-kaleidoscope/composites/fairy-cave';
+import { fairyGrotto } from 'react-native-webrtc-kaleidoscope/composites/fairy-grotto';
+
+$ node <pkg>/dist/cli/index.js init   # second run
+react-native-webrtc-kaleidoscope init
+  kept     kaleidoscope.preset-book.ts (already exists; init never overwrites it)
+  kept     app.json (expo.plugins already lists "react-native-webrtc-kaleidoscope")
+
+Next: run `npx expo prebuild` so the native build bundles the images the book
+references, then import { presets } from './kaleidoscope.preset-book'.
+exit 0

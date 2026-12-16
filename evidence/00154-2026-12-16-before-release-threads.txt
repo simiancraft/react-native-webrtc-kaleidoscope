@@ -1,0 +1,19 @@
+# 2.8.9 code with the release-site counters (debug timing on), react-native-webrtc 124,
+# x86_64 API 34 emulator, loopback call, composite simiancraft-dark turned on at 18:48:31 UTC.
+# Each release line names the thread that dropped the frame and the EGL context current there:
+# home = the processor's own context, foreign = another context, none = EGL_NO_CONTEXT.
+# Logcat times are emulator local time (UTC-6).
+--------- beginning of main
+12-16 12:48:39.349  6588  6690 I Kaleidoscope.Frames: output textures created=1 released=0 (home=0 foreign=0 none=0) outstanding=1
+12-16 12:48:39.386  6588  6705 D Kaleidoscope.Frames: Kaleidoscope.Composite release #1 thread='EglThread' context=foreign (current=0x742bec2c7190 home=0x742bec2b5b20)
+12-16 12:48:39.459  6588  6854 D Kaleidoscope.Frames: Kaleidoscope.Composite release #2 thread='EncoderQueue - 6854' context=none (current=EGL_NO_CONTEXT home=0x742bec2b5b20)
+12-16 12:48:39.500  6588  6854 D Kaleidoscope.Frames: Kaleidoscope.Composite release #3 thread='EncoderQueue - 6854' context=none (current=EGL_NO_CONTEXT home=0x742bec2b5b20)
+12-16 12:48:39.556  6588  6854 D Kaleidoscope.Frames: Kaleidoscope.Composite release #4 thread='EncoderQueue - 6854' context=none (current=EGL_NO_CONTEXT home=0x742bec2b5b20)
+12-16 12:48:39.619  6588  6854 D Kaleidoscope.Frames: Kaleidoscope.Composite release #5 thread='EncoderQueue - 6854' context=none (current=EGL_NO_CONTEXT home=0x742bec2b5b20)
+12-16 12:48:44.354  6588  6690 I Kaleidoscope.Frames: output textures created=82 released=80 (home=0 foreign=1 none=79) outstanding=2
+12-16 12:48:49.354  6588  6690 I Kaleidoscope.Frames: output textures created=162 released=160 (home=0 foreign=1 none=159) outstanding=2
+12-16 12:48:54.417  6588  6690 I Kaleidoscope.Frames: output textures created=243 released=241 (home=0 foreign=1 none=240) outstanding=2
+12-16 12:48:58.055  6588  6854 D Kaleidoscope.Frames: Kaleidoscope.Composite release #300 thread='EncoderQueue - 6854' context=none (current=EGL_NO_CONTEXT home=0x742bec2b5b20)
+12-16 12:48:59.480  6588  6690 I Kaleidoscope.Frames: output textures created=324 released=322 (home=0 foreign=1 none=321) outstanding=2
+12-16 12:49:19.610  6588  6690 I Kaleidoscope.Frames: output textures created=646 released=644 (home=0 foreign=1 none=643) outstanding=2
+12-16 12:49:24.610  6588  6690 I Kaleidoscope.Frames: output textures created=726 released=724 (home=0 foreign=1 none=723) outstanding=2

@@ -1,0 +1,16 @@
+file: w155-logcat-stream.txt (44376 lines, --------- beginnin .. 12-16 13:35:16.713)
+  FATAL EXCEPTION                  0
+  ANR in                           0
+  UnsatisfiedLink                  0
+  refcount < 1                     0
+  GL_INVALID                       0
+  glCreateShader                   0
+  CalculatorGraph::Run() failed    0
+  Field .* not found               0
+  camera switch failed             0
+  E-level Kaleidoscope lines: 0
+  frames-stopped (IdleRelease): 12
+12-16 13:27:01.151  4090  4167 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 13:28:23.150  4090  4167 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 13:28:23.150  4090  4167 I Kaleidoscope.Transform: frames stopped; released this processor's GPU resources (op=FLIP_X)
+  last ledger: output textures created=52 deleted=48 live=4 frames released=15964 (home=5835 foreign=197 none=9932) stranded=0 orphaned=0

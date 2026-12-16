@@ -1,0 +1,201 @@
+# Release-candidate run (445267c), x86_64 API 34 emulator: Kaleidoscope (minus per-frame timing) and camera lines from the streamed logcat. Logcat times are emulator local time (UTC-6).
+12-16 13:42:00.641  3865  3995 I org.webrtc.Logging: CameraCapturer: startCapture: 1280x720@30
+12-16 13:42:00.647  3865  4006 I org.webrtc.Logging: Camera2Session: Opening camera 11
+12-16 13:42:00.667  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [blur,direct]
+12-16 13:42:00.667  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [blur,direct]
+12-16 13:42:00.711  3865  4006 I org.webrtc.Logging: CameraCapturer: Create session done. Switch state: IDLE
+12-16 13:42:00.863  3865  4006 I Kaleidoscope.Frames: output textures created=1 deleted=0 live=1 frames released=0 (home=0 foreign=0 none=0) stranded=0 orphaned=0
+12-16 13:42:05.900  3865  4020 I Kaleidoscope.Frames: output textures created=3 deleted=0 live=3 frames released=77 (home=1 foreign=76 none=0) stranded=0 orphaned=0
+12-16 13:42:10.948  3865  4020 I Kaleidoscope.Frames: output textures created=3 deleted=0 live=3 frames released=158 (home=2 foreign=156 none=0) stranded=0 orphaned=0
+12-16 13:42:15.949  3865  4020 I Kaleidoscope.Frames: output textures created=3 deleted=0 live=3 frames released=238 (home=2 foreign=236 none=0) stranded=0 orphaned=0
+12-16 13:42:20.974  3865  4020 I Kaleidoscope.Frames: output textures created=3 deleted=0 live=3 frames released=318 (home=2 foreign=316 none=0) stranded=0 orphaned=0
+12-16 13:42:25.988  3865  4020 I Kaleidoscope.Frames: output textures created=3 deleted=0 live=3 frames released=398 (home=3 foreign=395 none=0) stranded=0 orphaned=0
+12-16 13:42:31.009  3865  4407 I Kaleidoscope.Frames: output textures created=7 deleted=5 live=2 frames released=479 (home=3 foreign=412 none=64) stranded=0 orphaned=0
+12-16 13:42:36.011  3865  4407 I Kaleidoscope.Frames: output textures created=7 deleted=5 live=2 frames released=559 (home=3 foreign=413 none=143) stranded=0 orphaned=0
+12-16 13:42:41.032  3865  4407 I Kaleidoscope.Frames: output textures created=9 deleted=7 live=2 frames released=639 (home=3 foreign=415 none=221) stranded=0 orphaned=0
+12-16 13:42:46.109  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=714 (home=3 foreign=416 none=295) stranded=0 orphaned=0
+12-16 13:42:51.133  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=788 (home=3 foreign=417 none=368) stranded=0 orphaned=0
+12-16 13:42:52.229  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [image,direct]
+12-16 13:42:52.346  3865  4006 I Kaleidoscope.Composite: composite image 'simiancraft-dark' loaded; size=1280x720 aspect=1.7777778
+12-16 13:42:56.136  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=868 (home=3 foreign=418 none=447) stranded=0 orphaned=0
+12-16 13:43:01.194  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=949 (home=3 foreign=419 none=527) stranded=0 orphaned=0
+12-16 13:43:06.203  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1029 (home=3 foreign=419 none=607) stranded=0 orphaned=0
+12-16 13:43:11.257  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1110 (home=3 foreign=419 none=688) stranded=0 orphaned=0
+12-16 13:43:16.260  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1190 (home=3 foreign=419 none=768) stranded=0 orphaned=0
+12-16 13:43:21.260  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1270 (home=3 foreign=419 none=848) stranded=0 orphaned=0
+12-16 13:43:26.260  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1350 (home=3 foreign=419 none=928) stranded=0 orphaned=0
+12-16 13:43:31.262  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1430 (home=3 foreign=419 none=1008) stranded=0 orphaned=0
+12-16 13:43:36.322  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1511 (home=3 foreign=419 none=1089) stranded=0 orphaned=0
+12-16 13:43:41.384  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1592 (home=3 foreign=419 none=1170) stranded=0 orphaned=0
+12-16 13:43:46.447  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1673 (home=3 foreign=419 none=1251) stranded=0 orphaned=0
+12-16 13:43:51.520  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1754 (home=3 foreign=419 none=1332) stranded=0 orphaned=0
+12-16 13:43:56.574  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1835 (home=3 foreign=419 none=1413) stranded=0 orphaned=0
+12-16 13:44:01.575  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1915 (home=3 foreign=420 none=1492) stranded=0 orphaned=0
+12-16 13:44:06.636  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=1996 (home=3 foreign=420 none=1573) stranded=0 orphaned=0
+12-16 13:44:11.697  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2077 (home=3 foreign=420 none=1654) stranded=0 orphaned=0
+12-16 13:44:16.698  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2157 (home=3 foreign=420 none=1734) stranded=0 orphaned=0
+12-16 13:44:21.760  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2238 (home=3 foreign=420 none=1815) stranded=0 orphaned=0
+12-16 13:44:26.824  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2319 (home=3 foreign=420 none=1896) stranded=0 orphaned=0
+12-16 13:44:31.825  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2399 (home=3 foreign=420 none=1976) stranded=0 orphaned=0
+12-16 13:44:36.885  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2480 (home=3 foreign=420 none=2057) stranded=0 orphaned=0
+12-16 13:44:41.887  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2560 (home=3 foreign=420 none=2137) stranded=0 orphaned=0
+12-16 13:44:46.949  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2641 (home=3 foreign=420 none=2218) stranded=0 orphaned=0
+12-16 13:44:51.956  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2721 (home=3 foreign=420 none=2298) stranded=0 orphaned=0
+12-16 13:44:57.018  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2802 (home=3 foreign=420 none=2379) stranded=0 orphaned=0
+12-16 13:45:02.024  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2882 (home=3 foreign=420 none=2459) stranded=0 orphaned=0
+12-16 13:45:07.077  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=2961 (home=3 foreign=420 none=2538) stranded=0 orphaned=0
+12-16 13:45:12.136  3865  4407 I Kaleidoscope.Frames: output textures created=13 deleted=9 live=4 frames released=3042 (home=3 foreign=422 none=2617) stranded=0 orphaned=0
+12-16 13:45:12.864  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [image,direct]
+12-16 13:45:12.922  3865  4006 I Kaleidoscope.Composite: composite image 'simiancraft-dark' loaded; size=1280x720 aspect=1.7777778
+12-16 13:45:17.146  3865  4407 I Kaleidoscope.Frames: output textures created=19 deleted=9 live=10 frames released=3254 (home=138 foreign=425 none=2691) stranded=0 orphaned=0
+12-16 13:45:17.818  3865  4006 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 13:45:22.203  3865  4006 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=3473 (home=285 foreign=425 none=2763) stranded=0 orphaned=0
+12-16 13:45:27.210  3865  4407 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=3692 (home=430 foreign=425 none=2837) stranded=0 orphaned=0
+12-16 13:45:32.256  3865  4006 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=3933 (home=591 foreign=425 none=2917) stranded=0 orphaned=0
+12-16 13:45:37.256  3865  4006 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=4173 (home=751 foreign=425 none=2997) stranded=0 orphaned=0
+12-16 13:45:42.264  3865  4407 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=4415 (home=912 foreign=425 none=3078) stranded=0 orphaned=0
+12-16 13:45:47.266  3865  4407 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=4655 (home=1072 foreign=425 none=3158) stranded=0 orphaned=0
+12-16 13:45:52.266  3865  4407 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=4895 (home=1232 foreign=425 none=3238) stranded=0 orphaned=0
+12-16 13:45:57.313  3865  4006 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=5136 (home=1393 foreign=425 none=3318) stranded=0 orphaned=0
+12-16 13:46:02.314  3865  4006 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=5377 (home=1554 foreign=425 none=3398) stranded=0 orphaned=0
+12-16 13:46:07.315  3865  4006 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=5616 (home=1713 foreign=425 none=3478) stranded=0 orphaned=0
+12-16 13:46:12.315  3865  4006 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=5856 (home=1873 foreign=425 none=3558) stranded=0 orphaned=0
+12-16 13:46:17.318  3865  4006 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=6097 (home=2034 foreign=425 none=3638) stranded=0 orphaned=0
+12-16 13:46:22.328  3865  4407 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=6338 (home=2194 foreign=425 none=3719) stranded=0 orphaned=0
+12-16 13:46:27.376  3865  4006 I Kaleidoscope.Frames: output textures created=21 deleted=13 live=8 frames released=6579 (home=2355 foreign=425 none=3799) stranded=0 orphaned=0
+12-16 13:46:32.400  3865  4006 I Kaleidoscope.Frames: output textures created=22 deleted=14 live=8 frames released=6786 (home=2493 foreign=425 none=3868) stranded=0 orphaned=0
+12-16 13:46:34.629  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [image,direct]
+12-16 13:46:34.710  3865  4006 I Kaleidoscope.Composite: composite image 'simiancraft-dark' loaded; size=1280x720 aspect=1.7777778
+12-16 13:46:37.438  3865  4006 I Kaleidoscope.Frames: output textures created=27 deleted=14 live=13 frames released=6982 (home=2610 foreign=427 none=3945) stranded=0 orphaned=0
+12-16 13:46:39.627  3865  4006 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 13:46:39.635  3865  4006 I Kaleidoscope.Transform: frames stopped; released this processor's GPU resources (op=FLIP_X)
+12-16 13:46:39.635  3865  4006 I Kaleidoscope.Transform: frames stopped; released this processor's GPU resources (op=FLIP_Y)
+12-16 13:46:42.469  3865  4006 I Kaleidoscope.Frames: output textures created=27 deleted=22 live=5 frames released=7140 (home=2689 foreign=427 none=4024) stranded=0 orphaned=0
+12-16 13:46:47.505  3865  4006 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=7290 (home=2764 foreign=427 none=4099) stranded=0 orphaned=0
+12-16 13:46:52.512  3865  4407 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=7451 (home=2844 foreign=427 none=4180) stranded=0 orphaned=0
+12-16 13:46:57.562  3865  4006 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=7612 (home=2925 foreign=427 none=4260) stranded=0 orphaned=0
+12-16 13:47:02.564  3865  4006 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=7772 (home=3005 foreign=427 none=4340) stranded=0 orphaned=0
+12-16 13:47:07.575  3865  4407 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=7933 (home=3085 foreign=427 none=4421) stranded=0 orphaned=0
+12-16 13:47:12.575  3865  4407 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=8093 (home=3165 foreign=427 none=4501) stranded=0 orphaned=0
+12-16 13:47:17.626  3865  4006 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=8254 (home=3246 foreign=427 none=4581) stranded=0 orphaned=0
+12-16 13:47:22.628  3865  4006 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=8414 (home=3326 foreign=427 none=4661) stranded=0 orphaned=0
+12-16 13:47:27.636  3865  4407 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=8575 (home=3406 foreign=427 none=4742) stranded=0 orphaned=0
+12-16 13:47:32.637  3865  4407 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=8735 (home=3486 foreign=427 none=4822) stranded=0 orphaned=0
+12-16 13:47:37.642  3865  4407 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=8895 (home=3566 foreign=427 none=4902) stranded=0 orphaned=0
+12-16 13:47:42.689  3865  4006 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=9056 (home=3647 foreign=427 none=4982) stranded=0 orphaned=0
+12-16 13:47:47.690  3865  4006 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=9216 (home=3727 foreign=427 none=5062) stranded=0 orphaned=0
+12-16 13:47:52.766  3865  4006 I Kaleidoscope.Frames: output textures created=28 deleted=22 live=6 frames released=9369 (home=3804 foreign=427 none=5138) stranded=0 orphaned=0
+12-16 13:47:55.994  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [image,direct]
+12-16 13:47:56.037  3865  4006 I Kaleidoscope.Composite: composite image 'simiancraft-dark' loaded; size=1280x720 aspect=1.7777778
+12-16 13:47:57.821  3865  4407 I Kaleidoscope.Frames: output textures created=30 deleted=22 live=8 frames released=9500 (home=3854 foreign=428 none=5218) stranded=0 orphaned=0
+12-16 13:48:00.939  3865  4006 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 13:48:00.939  3865  4006 I Kaleidoscope.Transform: frames stopped; released this processor's GPU resources (op=ROTATE_CW)
+12-16 13:48:02.824  3865  4407 I Kaleidoscope.Frames: output textures created=30 deleted=28 live=2 frames released=9580 (home=3854 foreign=428 none=5298) stranded=0 orphaned=0
+12-16 13:48:07.824  3865  4407 I Kaleidoscope.Frames: output textures created=32 deleted=28 live=4 frames released=9660 (home=3854 foreign=428 none=5378) stranded=0 orphaned=0
+12-16 13:48:09.747  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [blur,direct]
+12-16 13:48:12.833  3865  4407 I Kaleidoscope.Frames: output textures created=32 deleted=28 live=4 frames released=9739 (home=3854 foreign=430 none=5455) stranded=0 orphaned=0
+12-16 13:48:17.851  3865  4407 I Kaleidoscope.Frames: output textures created=35 deleted=31 live=4 frames released=9817 (home=3854 foreign=430 none=5533) stranded=0 orphaned=0
+12-16 13:48:22.912  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=9886 (home=3854 foreign=430 none=5602) stranded=0 orphaned=0
+12-16 13:48:27.936  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=9966 (home=3854 foreign=433 none=5679) stranded=0 orphaned=0
+12-16 13:48:32.971  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10047 (home=3854 foreign=433 none=5760) stranded=0 orphaned=0
+12-16 13:48:38.027  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10128 (home=3854 foreign=433 none=5841) stranded=0 orphaned=0
+12-16 13:48:43.033  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10208 (home=3854 foreign=433 none=5921) stranded=0 orphaned=0
+12-16 13:48:48.089  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10289 (home=3854 foreign=433 none=6002) stranded=0 orphaned=0
+12-16 13:48:53.091  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10369 (home=3854 foreign=433 none=6082) stranded=0 orphaned=0
+12-16 13:48:58.151  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10450 (home=3854 foreign=433 none=6163) stranded=0 orphaned=0
+12-16 13:49:03.212  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10531 (home=3854 foreign=434 none=6243) stranded=0 orphaned=0
+12-16 13:49:08.275  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10612 (home=3854 foreign=434 none=6324) stranded=0 orphaned=0
+12-16 13:49:13.277  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10692 (home=3854 foreign=434 none=6404) stranded=0 orphaned=0
+12-16 13:49:18.336  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10773 (home=3854 foreign=434 none=6485) stranded=0 orphaned=0
+12-16 13:49:23.340  3865  4407 I Kaleidoscope.Frames: output textures created=39 deleted=36 live=3 frames released=10853 (home=3854 foreign=434 none=6565) stranded=0 orphaned=0
+12-16 13:49:28.404  3865  4407 I Kaleidoscope.Frames: output textures created=40 deleted=36 live=4 frames released=10927 (home=3854 foreign=435 none=6638) stranded=0 orphaned=0
+12-16 13:49:28.862  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [blur,direct]
+12-16 13:49:33.417  3865  4407 I Kaleidoscope.Frames: output textures created=45 deleted=36 live=9 frames released=11077 (home=3926 foreign=437 none=6714) stranded=0 orphaned=0
+12-16 13:49:33.814  3865  4006 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 13:49:38.438  3865  4006 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=11238 (home=4007 foreign=437 none=6794) stranded=0 orphaned=0
+12-16 13:49:43.465  3865  4407 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=11399 (home=4087 foreign=437 none=6875) stranded=0 orphaned=0
+12-16 13:49:48.468  3865  4407 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=11559 (home=4167 foreign=437 none=6955) stranded=0 orphaned=0
+12-16 13:49:53.506  3865  4006 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=11720 (home=4248 foreign=437 none=7035) stranded=0 orphaned=0
+12-16 13:49:58.525  3865  4407 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=11881 (home=4328 foreign=437 none=7116) stranded=0 orphaned=0
+12-16 13:50:03.563  3865  4006 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=12042 (home=4409 foreign=438 none=7195) stranded=0 orphaned=0
+12-16 13:50:08.563  3865  4006 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=12202 (home=4489 foreign=438 none=7275) stranded=0 orphaned=0
+12-16 13:50:13.565  3865  4006 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=12362 (home=4569 foreign=438 none=7355) stranded=0 orphaned=0
+12-16 13:50:18.587  3865  4407 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=12523 (home=4649 foreign=438 none=7436) stranded=0 orphaned=0
+12-16 13:50:23.588  3865  4407 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=12683 (home=4729 foreign=438 none=7516) stranded=0 orphaned=0
+12-16 13:50:28.626  3865  4006 I Kaleidoscope.Frames: output textures created=45 deleted=40 live=5 frames released=12844 (home=4810 foreign=438 none=7596) stranded=0 orphaned=0
+12-16 13:50:32.112  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [blur,direct]
+12-16 13:50:33.650  3865  4407 I Kaleidoscope.Frames: output textures created=47 deleted=40 live=7 frames released=12979 (home=4865 foreign=439 none=7675) stranded=0 orphaned=0
+12-16 13:50:37.064  3865  4006 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 13:50:37.064  3865  4006 I Kaleidoscope.Transform: frames stopped; released this processor's GPU resources (op=FLIP_X)
+12-16 13:50:38.711  3865  4407 I Kaleidoscope.Frames: output textures created=47 deleted=45 live=2 frames released=13060 (home=4865 foreign=439 none=7756) stranded=0 orphaned=0
+12-16 13:50:40.464  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [blur,direct]
+12-16 13:50:43.726  3865  4407 I Kaleidoscope.Frames: output textures created=52 deleted=45 live=7 frames released=13189 (home=4916 foreign=442 none=7831) stranded=0 orphaned=0
+12-16 13:50:45.443  3865  4006 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 13:50:48.751  3865  4006 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=13350 (home=4997 foreign=442 none=7911) stranded=0 orphaned=0
+12-16 13:50:53.751  3865  4006 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=13510 (home=5077 foreign=442 none=7991) stranded=0 orphaned=0
+12-16 13:50:58.773  3865  4407 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=13671 (home=5157 foreign=443 none=8071) stranded=0 orphaned=0
+12-16 13:51:03.782  3865  4407 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=13831 (home=5237 foreign=444 none=8150) stranded=0 orphaned=0
+12-16 13:51:08.838  3865  4006 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=13992 (home=5318 foreign=444 none=8230) stranded=0 orphaned=0
+12-16 13:51:13.841  3865  4407 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=14153 (home=5398 foreign=444 none=8311) stranded=0 orphaned=0
+12-16 13:51:18.876  3865  4006 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=14314 (home=5479 foreign=444 none=8391) stranded=0 orphaned=0
+12-16 13:51:23.887  3865  4006 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=14474 (home=5559 foreign=444 none=8471) stranded=0 orphaned=0
+12-16 13:51:28.899  3865  4407 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=14635 (home=5639 foreign=444 none=8552) stranded=0 orphaned=0
+12-16 13:51:33.901  3865  4407 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=14795 (home=5719 foreign=444 none=8632) stranded=0 orphaned=0
+12-16 13:51:38.903  3865  4407 I Kaleidoscope.Frames: output textures created=52 deleted=47 live=5 frames released=14955 (home=5799 foreign=445 none=8711) stranded=0 orphaned=0
+12-16 13:51:39.064  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [blur,direct]
+12-16 13:51:43.974  3865  4407 I Kaleidoscope.Frames: output textures created=55 deleted=47 live=8 frames released=15038 (home=5802 foreign=446 none=8790) stranded=0 orphaned=0
+12-16 13:51:44.064  3865  4006 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 13:51:44.096  3865  4006 I Kaleidoscope.Transform: frames stopped; released this processor's GPU resources (op=FLIP_Y)
+12-16 13:51:49.030  3865  4407 I Kaleidoscope.Frames: output textures created=56 deleted=52 live=4 frames released=15116 (home=5802 foreign=448 none=8866) stranded=0 orphaned=0
+12-16 13:51:54.090  3865  4407 I Kaleidoscope.Frames: output textures created=56 deleted=52 live=4 frames released=15191 (home=5802 foreign=448 none=8941) stranded=0 orphaned=0
+12-16 13:51:54.998  3865  3935 I Kaleidoscope.CompositeLayers: composite layers set: 2 layer(s) [image,direct]
+12-16 13:51:55.076  3865  4006 I Kaleidoscope.Composite: composite image 'simiancraft-light' loaded; size=1280x720 aspect=1.7777778
+12-16 13:51:59.136  3865  4407 I Kaleidoscope.Frames: output textures created=56 deleted=52 live=4 frames released=15272 (home=5802 foreign=448 none=9022) stranded=0 orphaned=0
+12-16 13:52:04.147  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=15352 (home=5802 foreign=448 none=9102) stranded=0 orphaned=0
+12-16 13:52:09.205  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=15431 (home=5802 foreign=449 none=9180) stranded=0 orphaned=0
+12-16 13:52:14.265  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=15512 (home=5802 foreign=449 none=9261) stranded=0 orphaned=0
+12-16 13:52:19.326  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=15593 (home=5802 foreign=449 none=9342) stranded=0 orphaned=0
+12-16 13:52:24.331  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=15673 (home=5802 foreign=449 none=9422) stranded=0 orphaned=0
+12-16 13:52:29.393  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=15754 (home=5802 foreign=449 none=9503) stranded=0 orphaned=0
+12-16 13:52:34.448  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=15835 (home=5802 foreign=449 none=9584) stranded=0 orphaned=0
+12-16 13:52:39.512  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=15916 (home=5802 foreign=449 none=9665) stranded=0 orphaned=0
+12-16 13:52:44.514  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=15996 (home=5802 foreign=449 none=9745) stranded=0 orphaned=0
+12-16 13:52:49.576  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16077 (home=5802 foreign=449 none=9826) stranded=0 orphaned=0
+12-16 13:52:50.188  3865  3995 I org.webrtc.Logging: CameraCapturer: switchCamera
+12-16 13:52:50.201  3865  4006 I org.webrtc.Logging: CameraCapturer: switchCamera internal
+12-16 13:52:50.201  3865  4006 I org.webrtc.Logging: CameraCapturer: switchCamera: Stopping session
+12-16 13:52:50.201  3865  4006 I org.webrtc.Logging: CameraCapturer: switchCamera done
+12-16 13:52:50.250  3865  4006 I org.webrtc.Logging: Camera2Session: Opening camera 10
+12-16 13:52:50.281  3865  4006 I org.webrtc.Logging: CameraCapturer: Create session done. Switch state: IN_PROGRESS
+12-16 13:52:54.624  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16157 (home=5802 foreign=449 none=9906) stranded=0 orphaned=0
+12-16 13:52:59.676  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16238 (home=5802 foreign=449 none=9987) stranded=0 orphaned=0
+12-16 13:53:04.742  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16319 (home=5802 foreign=449 none=10068) stranded=0 orphaned=0
+12-16 13:53:09.807  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16400 (home=5802 foreign=449 none=10149) stranded=0 orphaned=0
+12-16 13:53:14.808  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16480 (home=5802 foreign=449 none=10229) stranded=0 orphaned=0
+12-16 13:53:19.811  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16560 (home=5802 foreign=449 none=10309) stranded=0 orphaned=0
+12-16 13:53:24.876  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16641 (home=5802 foreign=449 none=10390) stranded=0 orphaned=0
+12-16 13:53:29.876  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16721 (home=5802 foreign=449 none=10470) stranded=0 orphaned=0
+12-16 13:53:34.935  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16802 (home=5802 foreign=450 none=10550) stranded=0 orphaned=0
+12-16 13:53:39.987  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16883 (home=5802 foreign=450 none=10631) stranded=0 orphaned=0
+12-16 13:53:44.991  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=16963 (home=5802 foreign=451 none=10710) stranded=0 orphaned=0
+12-16 13:53:49.991  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17043 (home=5802 foreign=451 none=10790) stranded=0 orphaned=0
+12-16 13:53:51.790  3865  3995 I org.webrtc.Logging: CameraCapturer: switchCamera
+12-16 13:53:51.800  3865  4006 I org.webrtc.Logging: CameraCapturer: switchCamera internal
+12-16 13:53:51.800  3865  4006 I org.webrtc.Logging: CameraCapturer: switchCamera: Stopping session
+12-16 13:53:51.800  3865  4006 I org.webrtc.Logging: CameraCapturer: switchCamera done
+12-16 13:53:51.851  3865  4006 I org.webrtc.Logging: Camera2Session: Opening camera 11
+12-16 13:53:51.893  3865  4006 I org.webrtc.Logging: CameraCapturer: Create session done. Switch state: IN_PROGRESS
+12-16 13:53:55.040  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17123 (home=5802 foreign=451 none=10870) stranded=0 orphaned=0
+12-16 13:54:00.041  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17203 (home=5802 foreign=451 none=10950) stranded=0 orphaned=0
+12-16 13:54:05.103  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17284 (home=5802 foreign=451 none=11031) stranded=0 orphaned=0
+12-16 13:54:10.107  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17364 (home=5802 foreign=451 none=11111) stranded=0 orphaned=0
+12-16 13:54:15.175  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17445 (home=5802 foreign=451 none=11192) stranded=0 orphaned=0
+12-16 13:54:20.230  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17526 (home=5802 foreign=451 none=11273) stranded=0 orphaned=0
+12-16 13:54:25.290  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17607 (home=5802 foreign=452 none=11353) stranded=0 orphaned=0
+12-16 13:54:30.357  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17688 (home=5802 foreign=452 none=11434) stranded=0 orphaned=0
+12-16 13:54:35.358  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17768 (home=5802 foreign=452 none=11514) stranded=0 orphaned=0
+12-16 13:54:40.359  3865  4407 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17848 (home=5802 foreign=452 none=11594) stranded=0 orphaned=0
+12-16 13:54:45.405  3865  4020 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=17929 (home=5802 foreign=484 none=11643) stranded=0 orphaned=0
+12-16 13:54:50.405  3865  4020 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=18009 (home=5802 foreign=564 none=11643) stranded=0 orphaned=0
+12-16 13:54:55.468  3865  4020 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=18090 (home=5805 foreign=642 none=11643) stranded=0 orphaned=0
+12-16 13:55:00.468  3865  4020 I Kaleidoscope.Frames: output textures created=60 deleted=56 live=4 frames released=18170 (home=5807 foreign=720 none=11643) stranded=0 orphaned=0

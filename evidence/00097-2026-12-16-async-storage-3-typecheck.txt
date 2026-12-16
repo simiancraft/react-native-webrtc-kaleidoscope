@@ -1,0 +1,15 @@
+# Expo SDK 58's pinned async-storage (demo/node_modules/expo/bundledNativeModules.json):
+@react-native-async-storage/async-storage: 2.2.0
+
+# The library's peer range:
+peerDependencies: >=1.23.0 (optional: true)
+
+# src/persistence/async-storage-store.ts typechecked against @react-native-async-storage/async-storage 3.2.1's published declarations
+# (npm pack 3.2.1; tsconfig extends the repo's, with a paths entry pointing the import at lib/typescript/index.d.ts)
+$ tsc -p as3check/tsconfig.json --listFiles | grep -E "async-storage|as3/"
+<async-storage@3.2.1>/lib/typescript/AsyncStorage.d.ts
+<async-storage@3.2.1>/lib/typescript/createAsyncStorage.d.ts
+<async-storage@3.2.1>/lib/typescript/AsyncStorageError.d.ts
+<async-storage@3.2.1>/lib/typescript/index.d.ts
+src/persistence/async-storage-store.ts
+exit 0

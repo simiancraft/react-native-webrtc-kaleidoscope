@@ -1,0 +1,59 @@
+# A new shader folder holding only ripple-demo.frag:
+#   3:uniform float uTime;
+#   4:uniform vec2 uResolution;
+#   5:uniform vec3 uTint;
+#   6:uniform float uSpeed;
+#   7:uniform vec2 uCenters[3];
+$ bun run scaffold:shader-contract ripple-demo
+wrote catalog/shaders/ripple-demo/ripple-demo.ts; replace its placeholder defaults, ranges, and docs
+exit 0
+
+$ cat catalog/shaders/ripple-demo/ripple-demo.ts
+// ripple-demo layer-shader contract: typed uniforms + control descriptor.
+// Scaffolded from ripple-demo.frag by `bun run scaffold:shader-contract ripple-demo`. The
+// names and types match the shader's uniforms; replace each default, range, and
+// doc with real values. `bun run check:shader-contracts` keeps names and types
+// in step with ripple-demo.frag from here on.
+import type { RGB } from '../../../src/lib/primitives.types';
+import type { UniformControl } from '../_shared/types';
+
+/** Typed uniforms for the `ripple-demo` layer shader. */
+export type RippleDemoUniforms = {
+  readonly uTint: RGB;
+  readonly uSpeed: number;
+  readonly uCenters: readonly number[];
+};
+
+/** The `ripple-demo` shader's tunable uniforms. */
+export const RIPPLE_DEMO_CONTROLS: readonly UniformControl[] = [
+  {
+    name: 'uTint',
+    kind: 'color',
+    default: [1, 1, 1],
+    doc: 'TODO: what uTint does.',
+  },
+  {
+    name: 'uSpeed',
+    kind: 'float',
+    default: 0.5,
+    min: 0,
+    max: 1,
+    step: 0.01,
+    doc: 'TODO: what uSpeed does.',
+  },
+  {
+    name: 'uCenters',
+    kind: 'polygon',
+    default: [0, 0, 0, 0, 0, 0],
+    points: 3,
+    doc: 'TODO: what uCenters does.',
+  },
+];
+$ bunx biome check catalog/shaders/ripple-demo/ripple-demo.ts
+Checked 1 file in 5ms. No fixes applied.
+$ bun run check:shader-contracts
+Shader contracts match their GLSL uniforms (17 shaders)
+exit 0
+$ bun run scaffold:shader-contract ripple-demo   # again
+catalog/shaders/ripple-demo/ripple-demo.ts already exists; not overwriting it
+exit 1

@@ -1,0 +1,6 @@
+# @livekit/react-native-webrtc 144.2.0: fresh prebuild, then :react-native-webrtc-kaleidoscope:compileReleaseKotlin
+> Task :react-native-webrtc-kaleidoscope:compileReleaseKotlin
+BUILD SUCCESSFUL in 32s
+
+# processor API the module compiled against (javap-free check: class constant pool strings)
+4com/oney/WebRTCModule/videoEffects/ProcessorProvider

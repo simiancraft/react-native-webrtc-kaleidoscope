@@ -1,0 +1,20 @@
+$ bun run check:shader-contracts   # the catalog on this branch
+Shader contracts match their GLSL uniforms (16 shaders)
+exit 0
+
+# A copy of catalog/shaders with two edits to plasma.frag: uSpeed renamed to uRate, and uScale retyped to vec2.
+#   25:uniform float uTime;       // seconds, monotonically increasing; range [0, inf)
+#   26:uniform vec2 uResolution;  // framebuffer size in pixels; both components > 0
+#   27:uniform vec3 uColorA;      // first palette color, linear-ish RGB in [0, 1]
+#   28:uniform vec3 uColorB;      // second palette color, linear-ish RGB in [0, 1]
+#   29:uniform float uRate;       // animation rate multiplier; 0 freezes the field
+#   30:uniform vec2 uScale;       // spatial frequency; higher = more, tighter cells
+$ (same gate, pointed at the edited copy)
+Shader contract drift: 6 problem(s) across 16 shader(s)
+  plasma: uniform uSpeed: in the contract but not declared in the shader (plasma.frag: absent; PLASMA_CONTROLS: float (kind 'float'))
+  plasma: uniform uScale: type mismatch (plasma.frag: vec2; PLASMA_CONTROLS: float (kind 'float'))
+  plasma: uniform uRate: declared in the shader but missing from the contract (plasma.frag: float; PLASMA_CONTROLS: absent)
+  plasma: uniform uSpeed: in the contract but not declared in the shader (plasma.frag: absent; PlasmaUniforms: float (number))
+  plasma: uniform uScale: type mismatch (plasma.frag: vec2; PlasmaUniforms: float (number))
+  plasma: uniform uRate: declared in the shader but missing from the contract (plasma.frag: float; PlasmaUniforms: absent)
+exit 1

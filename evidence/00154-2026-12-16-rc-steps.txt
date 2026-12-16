@@ -1,0 +1,14 @@
+19:42:20 +20s call on
+19:42:39 +39s composite simiancraft-dark
+19:45:01 +181s rotate 180 (two chained flips)
+19:46:23 +263s rotate 90 (output size swaps)
+19:47:44 +344s rotate 0
+19:47:57 +357s blur-high
+19:49:17 +437s flip-x
+19:50:25 +505s flip-x off, flip-y on
+19:50:33 +513s 
+19:51:32 +572s flip-y off, simiancraft-light
+19:51:40 +580s 
+19:52:43 +643s back camera
+19:53:44 +704s front camera
+19:54:37 +757s call off
