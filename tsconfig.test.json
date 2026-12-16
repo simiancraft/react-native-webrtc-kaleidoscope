@@ -12,7 +12,10 @@
     "test/**/*",
     "scripts/shader-contracts.ts",
     "scripts/shader-contracts.test.ts",
-    "scripts/check-shader-contracts.ts"
+    "scripts/check-shader-contracts.ts",
+    "scripts/shader-contract-skeleton.ts",
+    "scripts/shader-contract-skeleton.test.ts",
+    "scripts/scaffold-shader-contract.ts"
   ],
   "exclude": ["node_modules", "dist"]
 }

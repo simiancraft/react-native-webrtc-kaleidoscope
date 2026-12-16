@@ -43,7 +43,11 @@ background. So your `.frag`:
 
 1. **GLSL**: `catalog/shaders/<name>/<name>.frag`. Write the fragment against the
    contract above.
-2. **Types + control descriptor**: `catalog/shaders/<name>/<name>.ts`:
+2. **Types + control descriptor**: `catalog/shaders/<name>/<name>.ts`.
+   `bun run scaffold:shader-contract <name>` writes it from the `.frag`'s
+   uniforms (names and types filled in, placeholder defaults, ranges, and docs)
+   and never overwrites an existing one; a `uniform` no kind binds (`int`,
+   `bool`, `vec4`) is refused with its line. Then fill in:
    - `export type <Name>Uniforms = { … }` (each uniform; colors are `RGB`,
      scalars are `number`). This is the single source for the layer's view model.
    - `export const <NAME>_CONTROLS: readonly UniformControl[]`: one entry per
