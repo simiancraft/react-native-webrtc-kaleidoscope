@@ -364,6 +364,21 @@ useEffect(() => {
 
 Route the picker's `onSelect` into `setPreset`, the editor's `onPatch` into `setPatch(presetId, patch)`, and the mask panel into `setMask`; every write persists. The default store is [`@react-native-async-storage/async-storage`](https://github.com/react-native-async-storage/async-storage) (an optional peer; localStorage-backed on web). Back it with anything else (MMKV, a server) by passing a `{ load, save }` pair as the `store` prop; the stored shape is versioned and parses tolerantly, so a malformed payload reads as empty rather than throwing.
 
+## Self-view mirroring
+
+Kaleidoscope does not mirror the frame unless you ask it to (`transform({ flip: { x: true } })`). The frame it emits is the frame your peers receive, so a background image with text in it reads correctly on their side.
+
+A self-view that reads backwards is mirrored by the view that renders the local track, not by the effect:
+
+| Renderer | Mirrored by default? | Turn it off |
+|---|---|---|
+| `RTCView` (`react-native-webrtc`) | no | leave `mirror` unset, or pass `mirror={false}` |
+| `VideoTrack` / `VideoView` (`@livekit/react-native`) | no | leave `mirror` unset, or pass `mirror={false}` |
+| LiveKit web components (`@livekit/components-styles`) | yes, the local front-camera tile and the prejoin preview (`transform: rotateY(180deg)`) | override that `transform` for the local tile |
+| A plain `<video>` on web | no, unless your CSS flips it | remove the `scaleX(-1)` or `rotateY(180deg)` |
+
+Mirroring is per view, so a self-view can stay mirrored (the familiar "looking in a mirror" feel) while another view of the same track shows what peers see. Mirroring flips everything in the frame, the background included; with a background that carries text, an unmirrored self-view is the one that matches the call.
+
 ## Performance
 
 **Highly performant.** The lightweight presets (the plasma family and the simpler shaders) run at a high frame rate even on an iPhone X. Absolute frame rate is device-dependent, so the kit ships **relative** per-shader cost: each shader is annotated against a cheap baseline, so you can compare effects and keep the heavy ones in budget.

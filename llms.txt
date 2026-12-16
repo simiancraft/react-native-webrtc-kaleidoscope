@@ -545,6 +545,10 @@ Each preset supplies its editor as a `controls` component on the book entry: pac
 - **Web browser support.** Insertable Streams ship in Chromium (Chrome, Edge); Safari and Firefox lack the API and throw a clear capability error, so feature-detect before binding.
 - **Tree-shaking.** Images are per-file subpath exports and the package is `sideEffects: false`, so web bundlers drop unused ones; Metro (native) simply never imports them, and the prebuild plugin only copies what the preset book references.
 
+## Self-view mirroring
+
+Kaleidoscope does not mirror the frame unless `transform({ flip: { x: true } })` asks it to; the frame it emits is what peers receive, so background text reads correctly for them. A backwards self-view comes from the renderer. `RTCView` and LiveKit's React Native `VideoTrack` / `VideoView` mirror only when `mirror` is true (default off). LiveKit's web components mirror the local front-camera tile and prejoin preview with `transform: rotateY(180deg)`; override that CSS to show the self-view as peers see it. Mirroring is per view, and it flips the background too.
+
 ## LiveKit
 
 `@livekit/react-native` pulls in `@livekit/react-native-webrtc`, a fork that keeps the same frame-processor API; kaleidoscope works against either fork (pick one, never both), including LiveKit's prefixed WebRTC build in `@livekit/react-native-webrtc` 144.2.0 and later and its renamed processor API in 150.2.0 and later, both detected at build time. On native, bind to the local track's underlying `MediaStreamTrack`:
