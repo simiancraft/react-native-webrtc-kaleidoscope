@@ -17,5 +17,14 @@
     "catalog/composites/**/*.ts",
     "catalog/composites/**/*.tsx"
   ],
-  "exclude": ["node_modules", "dist", "demo", "android", "ios", "web-driver/test"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "demo",
+    "android",
+    "ios",
+    "web-driver/test",
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ]
 }

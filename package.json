@@ -541,6 +541,8 @@
   },
   "files": [
     "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
     "catalog",
     "dist",
     "android/src/main",

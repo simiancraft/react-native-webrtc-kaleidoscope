@@ -4,7 +4,7 @@
 // is exercised with a plain in-memory fake.
 
 import { describe, expect, test } from 'bun:test';
-import type { KaleidoscopePresetBook } from '../src/kaleidoscope.preset-book.types';
+import type { KaleidoscopePresetBook } from '../kaleidoscope.preset-book.types';
 import {
   DEFAULT_MASK,
   type KaleidoscopeStateStore,
@@ -14,7 +14,7 @@ import {
   pruneStoredState,
   type StoredKaleidoscopeState,
   serializeKaleidoscopeState,
-} from '../src/persistence/state';
+} from './state';
 
 const book = {
   aurora: {
