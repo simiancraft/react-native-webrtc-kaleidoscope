@@ -1,0 +1,9 @@
+20:26:02 +20s call on
+20:26:16 +34s composite simiancraft-dark
+20:27:29 +107s rotate 180
+20:28:33 +171s rotate 0
+20:28:48 +186s blur-high
+20:29:53 +251s back camera
+20:30:44 +302s front camera
+20:30:52 +310s simiancraft-light
+20:32:05 +383s call off

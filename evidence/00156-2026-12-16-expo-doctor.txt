@@ -1,0 +1,53 @@
+Running 20 checks on your project...
+19/20 checks passed. 1 checks failed. Possible issues detected:
+Use the --verbose flag to see more details about passed checks.
+
+✖ Check that no duplicate dependencies are installed
+Your project contains duplicate native module dependencies, which should be de-duplicated.
+Native builds may only contain one version of any given native module, and having multiple versions of a single Native module installed may lead to unexpected build errors.
+Found duplicates for expo:
+  ├─ expo@58.1.4 (at: node_modules/expo)
+  └─ expo@58.1.4 (at: ../node_modules/expo)
+Found duplicates for expo-asset:
+  ├─ expo-asset@58.0.21 (at: node_modules/expo-asset)
+  └─ expo-asset@58.0.21 (at: ../node_modules/expo-asset)
+Found duplicates for expo-constants:
+  ├─ expo-constants@58.0.16 (at: node_modules/expo-constants)
+  └─ expo-constants@58.0.16 (at: ../node_modules/expo-constants)
+Found duplicates for react:
+  ├─ react@19.3.0 (at: node_modules/react)
+  └─ react@19.3.0 (at: ../node_modules/react)
+Found duplicates for react-native:
+  ├─ react-native@0.88.2 (at: node_modules/react-native)
+  └─ react-native@0.88.2 (at: ../node_modules/react-native)
+Found duplicates for @expo/dom-webview:
+  ├─ @expo/dom-webview@58.0.2 (at: node_modules/@expo/dom-webview)
+  └─ @expo/dom-webview@58.0.2 (at: ../node_modules/@expo/dom-webview)
+Found duplicates for @expo/fingerprint:
+  ├─ @expo/fingerprint@0.22.0 (at: node_modules/@expo/fingerprint)
+  └─ @expo/fingerprint@0.22.0 (at: ../node_modules/@expo/fingerprint)
+Found duplicates for @expo/log-box:
+  ├─ @expo/log-box@58.0.16 (at: node_modules/@expo/log-box)
+  └─ @expo/log-box@58.0.16 (at: ../node_modules/@expo/log-box)
+Found duplicates for expo-file-system:
+  ├─ expo-file-system@58.0.18 (at: node_modules/expo-file-system)
+  └─ expo-file-system@58.0.18 (at: ../node_modules/expo-file-system)
+Found duplicates for expo-font:
+  ├─ expo-font@58.0.12 (at: node_modules/expo-font)
+  └─ expo-font@58.0.12 (at: ../node_modules/expo-font)
+Found duplicates for expo-keep-awake:
+  ├─ expo-keep-awake@58.0.4 (at: node_modules/expo-keep-awake)
+  └─ expo-keep-awake@58.0.4 (at: ../node_modules/expo-keep-awake)
+Found duplicates for expo-modules-core:
+  ├─ expo-modules-core@58.2.3 (at: node_modules/expo-modules-core)
+  └─ expo-modules-core@58.2.3 (at: ../node_modules/expo-modules-core)
+Found duplicates for expo-modules-jsi:
+  ├─ expo-modules-jsi@58.0.24 (at: node_modules/expo-modules-jsi)
+  └─ expo-modules-jsi@58.0.24 (at: ../node_modules/expo-modules-jsi)
+Advice:
+Your node_modules folder may be corrupted. Multiple copies of the same version exist for: expo, expo-asset, expo-constants, react, react-native, @expo/dom-webview, @expo/fingerprint, @expo/log-box, expo-file-system, expo-font, expo-keep-awake, expo-modules-core, expo-modules-jsi.
+- Try deleting your node_modules folders and reinstall your dependencies after.
+- If this error persists, delete your node_modules as well as your lockfile and reinstall.
+Resolve your dependency issues and deduplicate your dependencies. Learn more: https://expo.fyi/resolving-dependency-issues
+
+1 check failed, indicating possible issues with the project.

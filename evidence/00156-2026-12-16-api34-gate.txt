@@ -1,0 +1,16 @@
+file: api34-logcat-stream.txt (25657 lines, --------- beginnin .. 12-16 14:25:41.204)
+  FATAL EXCEPTION                  0
+  ANR in                           0
+  UnsatisfiedLink                  0
+  refcount < 1                     0
+  GL_INVALID                       0
+  glCreateShader                   0
+  CalculatorGraph::Run() failed    0
+  Field .* not found               0
+  camera switch failed             0
+  E-level Kaleidoscope lines: 0
+  frames-stopped (IdleRelease): 4
+12-16 14:21:18.914  9678  9759 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 14:22:20.412  9678  9759 I Kaleidoscope.Composite: frames stopped; released this processor's GPU resources
+12-16 14:22:20.422  9678  9759 I Kaleidoscope.Transform: frames stopped; released this processor's GPU resources (op=FLIP_X)
+  last ledger: output textures created=25 deleted=21 live=4 frames released=7241 (home=1918 foreign=103 none=5220) stranded=0 orphaned=0
