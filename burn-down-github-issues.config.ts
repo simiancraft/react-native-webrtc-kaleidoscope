@@ -54,12 +54,13 @@ export default {
     baseBranch: 'main',
     evidenceBranch: '__evidence_locker__',
     /**
-     * CI's check job, less the shader drift step: building the shaders rewrites the iOS .metalsrc
-     * files, whose spirv-cross output varies by toolchain, and would leave the lane dirty. The
-     * required CI check still runs the drift gate.
+     * CI's check job, less the shader drift step, then the demo's web export that "Build demo bundle"
+     * runs. Building the shaders rewrites the iOS .metalsrc files, whose spirv-cross output varies by
+     * toolchain, and would leave the lane dirty; the required CI check still runs the drift gate. The
+     * demo installs with npm, never bun, so the library stays a symlink inside it.
      */
     checkCommand:
-      'bun run lint && bun run typecheck && bun run typecheck:test && bun run check:react-compiler && bun run build && bun run check:package && bun run check:knip && bun test',
+      'bun run lint && bun run typecheck && bun run typecheck:test && bun run check:react-compiler && bun run build && bun run check:package && bun run check:knip && bun test && (cd demo && npm ci --no-audit --no-fund && GITHUB_PAGES=true npx expo export -p web)',
     installCommand: 'bun install --frozen-lockfile',
     conventionDocs: ['AGENTS.md', 'CONTRIBUTING.md', 'PATTERNS.md'],
     sizingScale:
@@ -72,13 +73,31 @@ export default {
     ],
     portBase: 45000,
     portSpan: 1000,
-    /** tsconfig.json declares no paths; imports are relative. */
-    pathAliases: [],
+    /**
+     * The library's own imports are relative. The demo imports it by package name, through
+     * demo/tsconfig.json's path and the package's exports; each subpath that lands in src/ resolves
+     * through the bare entry, and the rest point into catalog/, which invalidates everything anyway.
+     */
+    pathAliases: [
+      {
+        prefix: 'react-native-webrtc-kaleidoscope/preset-book-menu',
+        dir: 'src/components/preset-book-menu',
+      },
+      {
+        prefix: 'react-native-webrtc-kaleidoscope/preset-control-panel',
+        dir: 'src/components/preset-control-panel',
+      },
+      { prefix: 'react-native-webrtc-kaleidoscope/images', dir: 'catalog/images' },
+      { prefix: 'react-native-webrtc-kaleidoscope/composites', dir: 'catalog/composites' },
+      { prefix: 'react-native-webrtc-kaleidoscope/shaders', dir: 'catalog/shaders' },
+      { prefix: 'react-native-webrtc-kaleidoscope', dir: 'src' },
+    ],
     sourceExtensions: ['.ts', '.tsx', '.js', '.jsx'],
     /**
      * What every proof depends on that no TypeScript import reaches: manifests and lockfiles, type,
-     * lint, and release config, the config plugin, and the native modules, whose Kotlin and Swift
-     * the import walk cannot follow.
+     * lint, and release config, the config plugin, the native modules, whose Kotlin and Swift the
+     * import walk cannot follow, the catalog, which codegen and the prebuild plugin read by
+     * constructed path, the build scripts, and the demo's build config.
      */
     alwaysInvalidates: [
       'package.json',
@@ -97,10 +116,18 @@ export default {
       'plugin/',
       'android/',
       'ios/',
+      'catalog/',
+      'scripts/build-shaders.ts',
+      'scripts/build-plugin.ts',
+      'scripts/copy-assets.ts',
       'demo/package.json',
       'demo/package-lock.json',
       'demo/app.config.js',
       'demo/metro.config.js',
+      'demo/babel.config.js',
+      'demo/tailwind.config.js',
+      'demo/tsconfig.json',
+      'demo/bunfig.toml',
     ],
     /** semantic-release rewrites the changelog on every releasing merge; the version bump is recognized automatically. */
     releaseArtifacts: ['CHANGELOG.md'],
