@@ -5,6 +5,30 @@
  *
  *   bun run <skill-dir>/loop.ts --dry-run
  */
+import pkg from './package.json' with { type: 'json' };
+
+type ExportTarget = string | Record<string, string>;
+
+/**
+ * One alias per package export, from the specifier the demo writes to the source file its bundler
+ * reaches: the react-native condition where there is one, else the built file's source. An exact
+ * alias per subpath, since a subpath such as `composites/clouds/controls` names
+ * `clouds.controls.tsx`, which no directory prefix can express. The longest prefix wins, so
+ * `composites/wizard-tower-night` is not read as `composites/wizard-tower`.
+ */
+function exportAliases(): Array<{ prefix: string; dir: string }> {
+  return Object.entries(pkg.exports as Record<string, ExportTarget>).map(([key, target]) => {
+    const file =
+      typeof target === 'string'
+        ? target
+        : (target['react-native'] ?? target.default ?? target.require);
+    const source = file.startsWith('./dist/')
+      ? file.slice('./dist/'.length).replace(/\.js$/, '')
+      : file.slice('./'.length);
+    return { prefix: `${pkg.name}${key.slice('.'.length)}`, dir: source };
+  });
+}
+
 export default {
   /** The main-protection ruleset requires these two; Release, Codecov, and CodeQL are not required. */
   requiredChecks: ['Lint, Typecheck, Test', 'Build demo bundle'],
@@ -74,24 +98,11 @@ export default {
     portBase: 45000,
     portSpan: 1000,
     /**
-     * The library's own imports are relative. The demo imports it by package name, through
-     * demo/tsconfig.json's path and the package's exports; each subpath that lands in src/ resolves
-     * through the bare entry, and the rest point into catalog/, which invalidates everything anyway.
+     * The library's own imports are relative. The demo imports it by package name and subpath, which
+     * its bundler resolves through the package's exports, so each export is an alias to the file it
+     * names; see exportAliases below.
      */
-    pathAliases: [
-      {
-        prefix: 'react-native-webrtc-kaleidoscope/preset-book-menu',
-        dir: 'src/components/preset-book-menu',
-      },
-      {
-        prefix: 'react-native-webrtc-kaleidoscope/preset-control-panel',
-        dir: 'src/components/preset-control-panel',
-      },
-      { prefix: 'react-native-webrtc-kaleidoscope/images', dir: 'catalog/images' },
-      { prefix: 'react-native-webrtc-kaleidoscope/composites', dir: 'catalog/composites' },
-      { prefix: 'react-native-webrtc-kaleidoscope/shaders', dir: 'catalog/shaders' },
-      { prefix: 'react-native-webrtc-kaleidoscope', dir: 'src' },
-    ],
+    pathAliases: exportAliases(),
     sourceExtensions: ['.ts', '.tsx', '.js', '.jsx'],
     /**
      * What every proof depends on that no TypeScript import reaches: manifests and lockfiles, type,
@@ -122,6 +133,7 @@ export default {
       'scripts/copy-assets.ts',
       'demo/package.json',
       'demo/package-lock.json',
+      'demo/.npmrc',
       'demo/app.config.js',
       'demo/metro.config.js',
       'demo/babel.config.js',
