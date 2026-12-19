@@ -8,6 +8,7 @@
     "plugin/src/index.ts"
   ],
   "ignore": [
+    "burn-down-github-issues.config.ts",
     "demo/**",
     "web-driver/shaders.generated.ts",
     "scripts/chroma-strip.ts",
