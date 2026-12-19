@@ -84,7 +84,7 @@ export default {
      * demo installs with npm, never bun, so the library stays a symlink inside it.
      */
     checkCommand:
-      'bun run lint && bun run typecheck && bun run typecheck:test && bun run check:react-compiler && bun run build && bun run check:package && bun run check:knip && bun test && (cd demo && npm ci --no-audit --no-fund && GITHUB_PAGES=true npx expo export -p web)',
+      'bun run lint && bun run typecheck && bun run typecheck:test && bun run check:react-compiler && bun run build && bun run check:package && bun run check:knip && bun test --coverage --coverage-reporter=lcov && (cd demo && npm ci --no-audit --no-fund && GITHUB_PAGES=true npx expo export -p web)',
     installCommand: 'bun install --frozen-lockfile',
     conventionDocs: ['AGENTS.md', 'CONTRIBUTING.md', 'PATTERNS.md'],
     sizingScale:
@@ -108,7 +108,8 @@ export default {
      * What every proof depends on that no TypeScript import reaches: manifests and lockfiles, type,
      * lint, and release config, the config plugin, the native modules, whose Kotlin and Swift the
      * import walk cannot follow, the catalog, which codegen and the prebuild plugin read by
-     * constructed path, the build scripts, and the demo's build config.
+     * constructed path, the build scripts, and the demo's build config. The import walk follows no
+     * platform variant either, so every `.web.ts(x)` file and the web driver invalidate too.
      */
     alwaysInvalidates: [
       'package.json',
@@ -128,6 +129,9 @@ export default {
       'android/',
       'ios/',
       'catalog/',
+      '.web.ts',
+      '.web.tsx',
+      'web-driver/',
       'scripts/build-shaders.ts',
       'scripts/build-plugin.ts',
       'scripts/copy-assets.ts',
