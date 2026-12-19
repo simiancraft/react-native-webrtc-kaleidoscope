@@ -55,7 +55,7 @@ Scopes are optional but helpful (e.g. `fix(android): ...`, `feat(blur): ...`, `f
 
 ## Pull requests
 
-- Open a PR against `main`. CI must be green before review.
+- Open a PR against `main`. CI must be green before review; it skips draft PRs and runs when one is marked ready for review.
 - Keep the diff focused. One logical change per PR.
 - Add or update tests for any behavior change, beside the module they cover (`src/**/<module>.test.ts`, `plugin/test/`, `web-driver/test/`; root `test/` holds only cross-driver and package-manifest checks). Coverage is tracked; reductions are scrutinized.
 - Update the README or JSDoc if you change a public API surface.

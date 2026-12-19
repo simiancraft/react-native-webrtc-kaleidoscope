@@ -15,8 +15,10 @@ on:
       - 'package.json'
       - '.github/workflows/deploy-demo.yml'
   # Gate every PR on a clean demo Metro bundle; deploy still only runs on
-  # push to main so PRs do not publish to GitHub Pages.
+  # push to main so PRs do not publish to GitHub Pages. ready_for_review
+  # starts the build a draft skipped.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 # Required for actions/deploy-pages.
@@ -35,6 +37,8 @@ concurrency:
 jobs:
   build:
     name: Build demo bundle
+    # Draft pull requests skip the build; marking one ready runs it.
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
