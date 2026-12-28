@@ -642,20 +642,20 @@
     "@mediapipe/selfie_segmentation": "^0.1.1675465747"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@expo/config-plugins": "~58.0.14",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/slider": "5.2.1",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/git": "^11.0.1",
     "@semantic-release/npm": "^13.2.0",
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "@types/react": "~19.3.4",
     "eslint": "^10.17.0",
     "expo": "^58.1.4",
     "expo-asset": "~58.0.21",
     "expo-modules-core": "~58.2.3",
-    "knip": "^6.56.2",
+    "knip": "^6.59.0",
     "lefthook": "^2.3.3",
     "livekit-client": "^2.26.3",
     "nativewind": "4.2.x",
@@ -665,7 +665,7 @@
     "react-native": "0.88.2",
     "react-native-webrtc": "^155.0.2",
     "semantic-release": "^25.0.9",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "publishConfig": {
     "access": "public",
